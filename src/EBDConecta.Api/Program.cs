@@ -59,6 +59,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 
 builder.Services.AddAuthorization();
 builder.Services.AddScoped<PasswordHasher>();
+builder.Services.AddScoped<DatabaseSeeder>();
 builder.Services.AddSingleton<TokenService>();
 
 builder.Services.AddCors(options =>
@@ -93,6 +94,14 @@ if (!string.IsNullOrWhiteSpace(redisConnection))
 }
 
 var app = builder.Build();
+
+var seedTestAccounts = app.Configuration.GetValue<bool>("SeedTestAccounts");
+if (!app.Environment.IsProduction() || seedTestAccounts)
+{
+    using var scope = app.Services.CreateScope();
+    var seeder = scope.ServiceProvider.GetRequiredService<DatabaseSeeder>();
+    await seeder.SeedAsync();
+}
 
 app.UseSerilogRequestLogging();
 app.UseExceptionHandler();

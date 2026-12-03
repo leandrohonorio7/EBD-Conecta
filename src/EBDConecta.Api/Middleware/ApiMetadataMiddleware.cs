@@ -50,7 +50,8 @@ public sealed class ApiMetadataMiddleware(RequestDelegate next)
             return;
         }
 
-        if (context.Request.Method is "POST" or "PUT" or "PATCH" or "DELETE")
+        var authSessionPath = path.StartsWith("/api/v1/auth/", StringComparison.OrdinalIgnoreCase);
+        if (!authSessionPath && context.Request.Method is "POST" or "PUT" or "PATCH" or "DELETE")
         {
             var idempotencyKey = context.Request.Headers["Idempotency-Key"].ToString();
             if (!Guid.TryParse(idempotencyKey, out _))
