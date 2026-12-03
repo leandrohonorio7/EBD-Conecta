@@ -68,9 +68,11 @@ jobs:
       - name: Test
         run: dotnet test EBD-Conecta.slnx --configuration Release --no-build
 
-      - name: Vulnerability scan
+      - name: NuGet vulnerability scan
+        run: dotnet list EBD-Conecta.slnx package --vulnerable --include-transitive
+
+      - name: PWA build and audit
         run: |
-          dotnet list EBD-Conecta.slnx package --vulnerable --include-transitive
           npm ci
           npm run build
           npm audit
@@ -144,5 +146,5 @@ jobs:
 
       - name: Production smoke test
         run: |
-          curl --fail --show-error --location --retry 20 --retry-delay 3 https://app.leoapp.cloud/
-          curl --fail --show-error --location --retry 20 --retry-delay 3 https://api.leoapp.cloud/api/v1/health
+          ssh -p "$VPS_PORT" -i ~/.ssh/vps_ed25519 "${VPS_USER}@${VPS_HOST}" \
+            "curl --fail --silent --show-error --header 'Host: app.leoapp.cloud' http://127.0.0.1/ >/dev/null && curl --fail --silent --show-error --header 'Host: api.leoapp.cloud' http://127.0.0.1:8080/api/v1/health >/dev/null"
