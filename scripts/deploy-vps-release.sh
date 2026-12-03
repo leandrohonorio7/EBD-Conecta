@@ -11,6 +11,17 @@ DEBIAN_FRONTEND=noninteractive apt-get install -y docker.io docker-compose-v2 ng
 systemctl enable --now docker
 systemctl enable --now nginx
 
+install -d -m 0755 /etc/postgresql/16/main/conf.d
+echo "listen_addresses = '127.0.0.1,172.17.0.1'" > /etc/postgresql/16/main/conf.d/ebd.conf
+if ! grep -q '^host ebd_conecta_db ebd_app 172.16.0.0/12 scram-sha-256' /etc/postgresql/16/main/pg_hba.conf; then
+  echo "host ebd_conecta_db ebd_app 172.16.0.0/12 scram-sha-256" >> /etc/postgresql/16/main/pg_hba.conf
+fi
+systemctl restart postgresql@16-main
+
+if command -v ufw >/dev/null && ufw status | grep -q 'Status: active'; then
+  ufw allow from 172.16.0.0/12 to any port 5432 proto tcp
+fi
+
 install -d -m 0750 "$APP_DIR"
 install -d -m 0700 "$BACKUP_DIR"
 chmod 0600 "$ENV_FILE"
@@ -18,6 +29,8 @@ chmod 0600 "$ENV_FILE"
 POSTGRES_APP_USER=$(sed -n 's/^POSTGRES_APP_USER=//p' "$ENV_FILE")
 POSTGRES_APP_PASSWORD=$(sed -n 's/^POSTGRES_APP_PASSWORD=//p' "$ENV_FILE")
 PRODUCTION_POSTGRES_CONNECTION=$(sed -n 's/^PRODUCTION_POSTGRES_CONNECTION=//p' "$ENV_FILE")
+MIGRATION_POSTGRES_CONNECTION=$(printf '%s' "$PRODUCTION_POSTGRES_CONNECTION" | sed 's/Host=host\.docker\.internal/Host=127.0.0.1/')
+MIGRATION_POSTGRES_CONNECTION="${MIGRATION_POSTGRES_CONNECTION};Timeout=15;CommandTimeout=15"
 
 sudo -u postgres psql -v ON_ERROR_STOP=1 <<SQL
 DO \$\$
@@ -51,8 +64,9 @@ docker load -i "$APP_DIR/ebd-conecta-pwa.tar"
 
 docker run --rm \
   --network host \
-  --env "ConnectionStrings__DefaultConnection=$PRODUCTION_POSTGRES_CONNECTION" \
-  "ebd-conecta-api:$RELEASE_TAG" /app/migrations-bundle
+  --entrypoint /app/migrations-bundle \
+  --env "ConnectionStrings__DefaultConnection=$MIGRATION_POSTGRES_CONNECTION" \
+  "ebd-conecta-api:$RELEASE_TAG"
 
 RELEASE_TAG="$RELEASE_TAG" docker compose --env-file "$ENV_FILE" -f docker-compose.prod.yml up -d --remove-orphans
 
