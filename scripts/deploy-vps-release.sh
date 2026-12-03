@@ -68,6 +68,7 @@ docker run --rm \
   --env "ConnectionStrings__DefaultConnection=$MIGRATION_POSTGRES_CONNECTION" \
   "ebd-conecta-api:$RELEASE_TAG"
 
+docker rm -f ebd-conecta-api-1 ebd-conecta-pwa-1 >/dev/null 2>&1 || true
 RELEASE_TAG="$RELEASE_TAG" docker compose --env-file "$ENV_FILE" -f docker-compose.prod.yml up -d --force-recreate --remove-orphans
 
 cat > /etc/nginx/sites-available/ebd-conecta <<'NGINX'
