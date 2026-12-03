@@ -6,7 +6,7 @@ COPY tests ./tests
 RUN dotnet restore EBD-Conecta.slnx
 RUN dotnet publish src/EBDConecta.Api/EBDConecta.Api.csproj -c Release -o /app/publish --no-restore
 RUN dotnet tool install --tool-path /tools dotnet-ef --version 10.0.11
-RUN dotnet ef migrations bundle --project src/EBDConecta.Infrastructure/EBDConecta.Infrastructure.csproj --startup-project src/EBDConecta.Api/EBDConecta.Api.csproj --context EBDConectaDbContext --output /app/publish/migrations-bundle
+RUN /tools/dotnet-ef migrations bundle --project src/EBDConecta.Infrastructure/EBDConecta.Infrastructure.csproj --startup-project src/EBDConecta.Api/EBDConecta.Api.csproj --context EBDConectaDbContext --output /app/publish/migrations-bundle
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble AS runtime
 WORKDIR /app
