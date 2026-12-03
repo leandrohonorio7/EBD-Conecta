@@ -105,7 +105,7 @@ jobs:
         run: docker build -t "ebd-conecta-api:${GITHUB_SHA}" -f docker/Dockerfile.api .
 
       - name: Build PWA image
-        run: docker build --build-arg VITE_API_BASE_URL=https://api.leoapp.cloud -t "ebd-conecta-pwa:${GITHUB_SHA}" -f docker/Dockerfile.pwa .
+        run: docker build --no-cache --build-arg VITE_API_BASE_URL=https://api.leoapp.cloud -t "ebd-conecta-pwa:${GITHUB_SHA}" -f docker/Dockerfile.pwa .
 
       - name: Save Docker images
         run: |
