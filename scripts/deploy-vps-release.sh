@@ -77,6 +77,18 @@ server {
     listen [::]:80;
     server_name app.leoapp.cloud;
 
+    location = / {
+        return 301 /ebd-conecta/;
+    }
+
+    location = /conexao-igreja {
+        return 301 /ebd-conecta/;
+    }
+
+    location = /conexao-igreja/ {
+        return 301 /ebd-conecta/;
+    }
+
     location / {
         proxy_pass http://127.0.0.1:5173;
         proxy_http_version 1.1;
