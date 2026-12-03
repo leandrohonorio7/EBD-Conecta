@@ -89,6 +89,16 @@ server {
         return 301 /ebd-conecta/;
     }
 
+    location = /ebd-conecta/sw.js {
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+        proxy_pass http://127.0.0.1:5173;
+    }
+
+    location = /ebd-conecta/ {
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+        proxy_pass http://127.0.0.1:5173;
+    }
+
     location / {
         proxy_pass http://127.0.0.1:5173;
         proxy_http_version 1.1;
