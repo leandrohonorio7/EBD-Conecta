@@ -55,6 +55,19 @@ public sealed class QuizController(EBDConectaDbContext db) : ControllerBase
         return StatusCode(201, new { quiz.Id, quiz.Title });
     }
 
+    [HttpGet]
+    public async Task<IActionResult> List([FromHeader(Name = "X-Church-Id")] Guid churchId,
+        CancellationToken cancellationToken)
+    {
+        var quizzes = await db.Quizzes
+            .Where(x => x.ChurchId == churchId && x.IsActive)
+            .OrderByDescending(x => x.Id)
+            .Select(x => new { x.Id, x.Title, x.LessonId })
+            .AsNoTracking()
+            .ToListAsync(cancellationToken);
+        return Ok(quizzes);
+    }
+
     [HttpGet("{quizId:guid}")]
     public async Task<IActionResult> Get([FromHeader(Name = "X-Church-Id")] Guid churchId,
         Guid quizId,
@@ -72,7 +85,6 @@ public sealed class QuizController(EBDConectaDbContext db) : ControllerBase
                 x.Id,
                 x.Prompt,
                 Options = JsonSerializer.Deserialize<IReadOnlyCollection<string>>(x.OptionsJson, (JsonSerializerOptions?)null)!,
-                x.Feedback,
                 x.BibleReference,
                 x.Points,
                 x.Position
@@ -96,9 +108,10 @@ public sealed class QuizController(EBDConectaDbContext db) : ControllerBase
             return Problem(statusCode: 404, title: "Quiz inexistente", detail: "Quiz não encontrado nesta igreja.");
 
         var idempotencyKey = $"quiz:{request.AttemptId}";
-        var existing = await db.XpLedgers.AnyAsync(x => x.ChurchId == churchId && x.IdempotencyKey == idempotencyKey, cancellationToken);
-        if (existing)
-            return Ok(new { AttemptId = request.AttemptId, AlreadySubmitted = true });
+        var existingAttempt = await db.QuizAttempts
+            .SingleOrDefaultAsync(x => x.ChurchId == churchId && x.AttemptId == request.AttemptId, cancellationToken);
+        if (existingAttempt is not null)
+            return Ok(new { AttemptId = request.AttemptId, Correct = existingAttempt.CorrectCount, Total = existingAttempt.TotalCount, Points = existingAttempt.Points, AlreadySubmitted = true });
 
         var questions = await db.QuizQuestions.Where(x => x.QuizId == request.QuizId).OrderBy(x => x.Position).ToListAsync(cancellationToken);
         var correct = 0;
@@ -123,6 +136,14 @@ public sealed class QuizController(EBDConectaDbContext db) : ControllerBase
             return Problem(statusCode: 400, title: "Aluno não encontrado", detail: "Complete o vínculo do usuário com o aluno.");
 
         await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
+        var attempt = new QuizAttempt(churchId, student.Id, quiz.Id, request.AttemptId, correct, questions.Count, points);
+        db.QuizAttempts.Add(attempt);
+
+        for (var index = 0; index < questions.Count && index < answers.Length; index++)
+        {
+            db.QuizAnswers.Add(new QuizAnswer(attempt.Id, questions[index].Id, answers[index], answers[index] == questions[index].CorrectOptionIndex));
+        }
+
         db.XpLedgers.Add(new XpLedger(churchId, student.Id, XpEventType.Quiz, points, quiz.Id, idempotencyKey));
 
         var balance = await db.StudentXpBalances.SingleOrDefaultAsync(x => x.ChurchId == churchId && x.StudentId == student.Id, cancellationToken);
@@ -137,5 +158,35 @@ public sealed class QuizController(EBDConectaDbContext db) : ControllerBase
         await transaction.CommitAsync(cancellationToken);
 
         return Ok(new { AttemptId = request.AttemptId, Correct = correct, Total = questions.Count, Points = points, AlreadySubmitted = false });
+    }
+
+    [HttpGet("history")]
+    public async Task<IActionResult> History([FromHeader(Name = "X-Church-Id")] Guid churchId,
+        CancellationToken cancellationToken)
+    {
+        var userIdValue = User.FindFirst("sub")?.Value ?? User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+        if (!Guid.TryParse(userIdValue, out var userId))
+            return Problem(statusCode: 401, title: "Sessão inválida", detail: "Usuário não identificado.");
+
+        var student = await db.Students.SingleOrDefaultAsync(x => x.ChurchId == churchId && x.UserId == userId, cancellationToken);
+        if (student is null)
+            return Ok(Array.Empty<object>());
+
+        var history = await db.QuizAttempts
+            .Where(x => x.ChurchId == churchId && x.StudentId == student.Id)
+            .OrderByDescending(x => x.SubmittedAt)
+            .Select(x => new
+            {
+                x.AttemptId,
+                x.QuizId,
+                x.CorrectCount,
+                x.TotalCount,
+                x.Points,
+                x.SubmittedAt
+            })
+            .AsNoTracking()
+            .ToListAsync(cancellationToken);
+
+        return Ok(history);
     }
 }

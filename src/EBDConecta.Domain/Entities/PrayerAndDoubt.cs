@@ -6,6 +6,35 @@ public enum PrayerKind
     Gratitude = 1
 }
 
+public enum PrayerReactionType
+{
+    Like = 0,
+    Praying = 1
+}
+
+public sealed class PrayerReaction
+{
+    public Guid Id { get; private set; } = Guid.CreateVersion7();
+    public Guid PostId { get; private set; }
+    public Guid UserId { get; private set; }
+    public PrayerReactionType Type { get; private set; }
+    public DateTimeOffset CreatedAt { get; private set; } = DateTimeOffset.UtcNow;
+
+    private PrayerReaction() { }
+
+    public PrayerReaction(Guid postId, Guid userId, PrayerReactionType type)
+    {
+        PostId = postId;
+        UserId = userId;
+        Type = type;
+    }
+
+    public void ChangeType(PrayerReactionType type)
+    {
+        Type = type;
+    }
+}
+
 public sealed class PrayerPost
 {
     public Guid Id { get; private set; } = Guid.CreateVersion7();

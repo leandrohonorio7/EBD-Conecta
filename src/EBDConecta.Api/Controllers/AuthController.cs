@@ -178,6 +178,6 @@ public sealed class AuthController(
                     null))
             .ToListAsync(cancellationToken);
 
-        return new MeResponse(user.Id, user.DisplayName, user.Email, memberships);
+        return new MeResponse(user.Id, user.DisplayName, user.Email, user.PhotoUrl, memberships);
     }
 }

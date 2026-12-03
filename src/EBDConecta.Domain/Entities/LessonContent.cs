@@ -40,6 +40,51 @@ public sealed class Quiz
     }
 }
 
+public sealed class QuizAttempt
+{
+    public Guid Id { get; private set; } = Guid.CreateVersion7();
+    public Guid ChurchId { get; private set; }
+    public Guid StudentId { get; private set; }
+    public Guid QuizId { get; private set; }
+    public string AttemptId { get; private set; } = string.Empty;
+    public int CorrectCount { get; private set; }
+    public int TotalCount { get; private set; }
+    public int Points { get; private set; }
+    public DateTimeOffset SubmittedAt { get; private set; } = DateTimeOffset.UtcNow;
+
+    private QuizAttempt() { }
+
+    public QuizAttempt(Guid churchId, Guid studentId, Guid quizId, string attemptId, int correctCount, int totalCount, int points)
+    {
+        ChurchId = churchId;
+        StudentId = studentId;
+        QuizId = quizId;
+        AttemptId = attemptId;
+        CorrectCount = correctCount;
+        TotalCount = totalCount;
+        Points = points;
+    }
+}
+
+public sealed class QuizAnswer
+{
+    public Guid Id { get; private set; } = Guid.CreateVersion7();
+    public Guid AttemptId { get; private set; }
+    public Guid QuestionId { get; private set; }
+    public int SelectedOptionIndex { get; private set; }
+    public bool IsCorrect { get; private set; }
+
+    private QuizAnswer() { }
+
+    public QuizAnswer(Guid attemptId, Guid questionId, int selectedOptionIndex, bool isCorrect)
+    {
+        AttemptId = attemptId;
+        QuestionId = questionId;
+        SelectedOptionIndex = selectedOptionIndex;
+        IsCorrect = isCorrect;
+    }
+}
+
 public sealed class QuizQuestion
 {
     public Guid Id { get; private set; } = Guid.CreateVersion7();
