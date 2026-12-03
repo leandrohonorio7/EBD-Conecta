@@ -96,7 +96,8 @@ if (!string.IsNullOrWhiteSpace(redisConnection))
 var app = builder.Build();
 
 var seedTestAccounts = app.Configuration.GetValue<bool>("SeedTestAccounts");
-if (!app.Environment.IsProduction() || seedTestAccounts)
+if (!app.Environment.IsEnvironment("Testing")
+    && (app.Environment.IsDevelopment() || seedTestAccounts))
 {
     using var scope = app.Services.CreateScope();
     var seeder = scope.ServiceProvider.GetRequiredService<DatabaseSeeder>();
