@@ -740,13 +740,117 @@ function QuizPage() {
   )
 }
 
-function RoutedPage({ title, description }: { title: string; description: string }) {
+function FamilyPage() {
+  const [children, setChildren] = useState<Array<{ studentId: string; displayName: string; classId: string; className: string }>>([])
+  const [lesson, setLesson] = useState<{ lessonId: string; title: string; lessonDate: string; bibleReference: string; summary: string; practicalChallenge: string } | null>(null)
+  const [message, setMessage] = useState('')
+
+  useEffect(() => {
+    apiRequest<Array<{ studentId: string; displayName: string; classId: string; className: string }>>('/api/v1/family/children')
+      .then(setChildren)
+      .catch(failure => setMessage(failure instanceof Error ? failure.message : 'Não foi possível carregar os filhos'))
+    apiRequest<{ lessonId: string; title: string; lessonDate: string; bibleReference: string; summary: string; practicalChallenge: string }>('/api/v1/family/lesson')
+      .then(setLesson)
+      .catch(() => setLesson(null))
+  }, [])
+
   return (
     <>
-      <PageShell title={title} eyebrow="EBD Conecta">
-        <section className="rounded-lg border border-slate-200 bg-white p-5">
-          <p className="text-sm leading-6 text-slate-600">{description}</p>
-        </section>
+      <PageShell title="Modo família" eyebrow="Conversas em casa">
+        {message && <p className="mb-3 rounded-md bg-red-50 p-3 text-sm text-red-700">{message}</p>}
+        {children.length === 0 && <p className="rounded-lg border border-slate-200 bg-white p-4 text-sm text-slate-500">Nenhuma criança vinculada ao seu responsável.</p>}
+        {children.map(child => (
+          <article key={child.studentId} className="mb-3 rounded-lg border border-slate-200 bg-white p-4">
+            <p className="text-xs font-semibold text-indigo-700">{child.className}</p>
+            <h2 className="mt-1 font-bold">{child.displayName}</h2>
+          </article>
+        ))}
+        {lesson && (
+          <section className="mt-4 rounded-lg border border-slate-200 bg-white p-4">
+            <p className="text-xs font-semibold text-indigo-700">Lição da semana</p>
+            <h2 className="mt-1 text-lg font-bold">{lesson.title}</h2>
+            <p className="mt-2 text-sm text-slate-600">{lesson.summary}</p>
+            <p className="mt-3 text-sm font-semibold">Pergunta em família</p>
+            <p className="mt-1 rounded-md bg-amber-50 p-3 text-sm">Como podemos praticar esta lição em casa?</p>
+            <p className="mt-3 text-sm"><strong>Desafio:</strong> {lesson.practicalChallenge}</p>
+          </section>
+        )}
+      </PageShell>
+      <BottomNavigation />
+    </>
+  )
+}
+
+function PastoralPage() {
+  const [absences, setAbsences] = useState<Array<{ studentId: string; studentName: string; classId: string; className: string; consecutiveAbsences: number; lastRecordedAt: string }>>([])
+  const [doubts, setDoubts] = useState<Array<{ id: string; text: string; isAnonymous: boolean; createdAt: string }>>([])
+  const [followUps, setFollowUps] = useState<Array<{ id: string; studentId: string; studentName: string; classId: string; className: string; status: number; notes?: string | null }>>([])
+  const [message, setMessage] = useState('')
+
+  useEffect(() => {
+    apiRequest<Array<{ studentId: string; studentName: string; classId: string; className: string; consecutiveAbsences: number; lastRecordedAt: string }>>('/api/v1/pastoral/absences?minimumAbsences=2')
+      .then(setAbsences)
+      .catch(failure => setMessage(failure instanceof Error ? failure.message : 'Erro ao carregar ausências'))
+    apiRequest<Array<{ id: string; text: string; isAnonymous: boolean; createdAt: string }>>('/api/v1/doubts')
+      .then(setDoubts)
+      .catch(() => setDoubts([]))
+    apiRequest<Array<{ id: string; studentId: string; studentName: string; classId: string; className: string; status: number; notes?: string | null }>>('/api/v1/pastoral/follow-ups')
+      .then(setFollowUps)
+      .catch(() => setFollowUps([]))
+  }, [])
+
+  async function createFollowUp(studentId: string, classId: string) {
+    try {
+      await apiRequest('/api/v1/pastoral/follow-ups', { method: 'POST', body: JSON.stringify({ studentId, classId, doubtId: null, notes: null }) })
+      setMessage('Acompanhamento iniciado.')
+      const items = await apiRequest<Array<{ id: string; studentId: string; studentName: string; classId: string; className: string; status: number; notes?: string | null }>>('/api/v1/pastoral/follow-ups')
+      setFollowUps(items)
+    } catch (failure) {
+      setMessage(failure instanceof Error ? failure.message : 'Erro ao iniciar acompanhamento')
+    }
+  }
+
+  async function updateFollowUp(followUpId: string) {
+    try {
+      await apiRequest(`/api/v1/pastoral/follow-ups/${followUpId}`, { method: 'PUT', body: JSON.stringify({ status: 1, notes: 'Contato realizado.', whatsAppLink: null }) })
+      setMessage('Contato registrado.')
+    } catch (failure) {
+      setMessage(failure instanceof Error ? failure.message : 'Erro ao atualizar acompanhamento')
+    }
+  }
+
+  return (
+    <>
+      <PageShell title="Cuidado pastoral" eyebrow="Alunos e dúvidas">
+        {message && <p className="mb-3 rounded-md bg-indigo-50 p-3 text-sm text-indigo-800">{message}</p>}
+        <h2 className="font-bold">Ausências consecutivas</h2>
+        {absences.length === 0 && <p className="mt-2 rounded-lg border border-slate-200 bg-white p-4 text-sm text-slate-500">Nenhum aluno no radar atual.</p>}
+        <div className="mt-2 grid gap-2">
+          {absences.map(item => (
+            <article key={item.studentId} className="rounded-lg border border-slate-200 bg-white p-4">
+              <div className="flex items-center justify-between gap-3">
+                <div><strong>{item.studentName}</strong><p className="text-xs text-slate-500">{item.className} • {item.consecutiveAbsences} ausências</p></div>
+                <button type="button" onClick={() => createFollowUp(item.studentId, item.classId)} className="h-10 rounded-md bg-indigo-700 px-3 text-sm font-semibold text-white">Iniciar</button>
+              </div>
+            </article>
+          ))}
+        </div>
+        <h2 className="mt-5 font-bold">Acompanhamentos</h2>
+        <div className="mt-2 grid gap-2">
+          {followUps.map(item => (
+            <article key={item.id} className="rounded-lg border border-slate-200 bg-white p-4">
+              <div className="flex items-center justify-between gap-3">
+                <div><strong>{item.studentName}</strong><p className="text-xs text-slate-500">{item.className}</p></div>
+                <button type="button" onClick={() => updateFollowUp(item.id)} className="h-10 rounded-md border border-slate-200 px-3 text-sm font-semibold">Contatado</button>
+              </div>
+            </article>
+          ))}
+        </div>
+        <h2 className="mt-5 font-bold">Dúvidas enviadas</h2>
+        {doubts.length === 0 && <p className="mt-2 text-sm text-slate-500">Nenhuma dúvida pendente.</p>}
+        <div className="mt-2 grid gap-2">
+          {doubts.map(doubt => <article key={doubt.id} className="rounded-lg border border-slate-200 bg-white p-4"><p className="text-sm">{doubt.text}</p></article>)}
+        </div>
       </PageShell>
       <BottomNavigation />
     </>
@@ -764,9 +868,9 @@ function App() {
         <Route path="/quiz-da-licao" element={<QuizPage />} />
         <Route path="/mural-da-turma" element={<PrayerPage />} />
         <Route path="/perfil-e-loja" element={<StorePage />} />
-        <Route path="/modo-familia" element={<RoutedPage title="Modo família" description="Resumo da lição e perguntas para conversar em casa." />} />
+        <Route path="/modo-familia" element={<FamilyPage />} />
         <Route path="/chamada-professor" element={<TeacherAttendancePage />} />
-        <Route path="/cuidado-pastoral" element={<RoutedPage title="Cuidado pastoral" description="Alunos ausentes e dúvidas enviadas para acompanhamento." />} />
+        <Route path="/cuidado-pastoral" element={<PastoralPage />} />
         <Route path="/admin/turmas" element={<AdminClassesPage />} />
         <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>

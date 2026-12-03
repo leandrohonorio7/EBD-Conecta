@@ -27,6 +27,8 @@ public sealed class EBDConectaDbContext(DbContextOptions<EBDConectaDbContext> op
     public DbSet<PrayerPost> PrayerPosts => Set<PrayerPost>();
     public DbSet<PrayerReaction> PrayerReactions => Set<PrayerReaction>();
     public DbSet<StudentDoubt> StudentDoubts => Set<StudentDoubt>();
+    public DbSet<FamilyMembership> FamilyMemberships => Set<FamilyMembership>();
+    public DbSet<PastoralFollowUp> PastoralFollowUps => Set<PastoralFollowUp>();
     public DbSet<Reward> Rewards => Set<Reward>();
     public DbSet<RewardRedemption> RewardRedemptions => Set<RewardRedemption>();
 
@@ -210,6 +212,22 @@ public sealed class EBDConectaDbContext(DbContextOptions<EBDConectaDbContext> op
             entity.Property(x => x.Text).HasMaxLength(2000).IsRequired();
             entity.Property(x => x.TeacherResponse).HasMaxLength(2000);
             entity.HasIndex(x => new { x.ChurchId, x.ClassId, x.AnsweredAt });
+        });
+
+        modelBuilder.Entity<FamilyMembership>(entity =>
+        {
+            entity.HasKey(x => x.Id);
+            entity.HasIndex(x => new { x.ChurchId, x.ResponsibleUserId, x.StudentId }).IsUnique();
+            entity.HasIndex(x => new { x.ChurchId, x.ResponsibleUserId, x.Status });
+        });
+
+        modelBuilder.Entity<PastoralFollowUp>(entity =>
+        {
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.Notes).HasMaxLength(4000);
+            entity.Property(x => x.WhatsAppLink).HasMaxLength(2000);
+            entity.HasIndex(x => new { x.ChurchId, x.ClassId, x.Status });
+            entity.HasIndex(x => new { x.ChurchId, x.StudentId, x.DoubtId }).IsUnique();
         });
 
         modelBuilder.Entity<Reward>(entity =>

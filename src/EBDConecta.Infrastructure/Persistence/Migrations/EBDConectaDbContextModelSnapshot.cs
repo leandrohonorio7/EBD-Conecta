@@ -269,6 +269,40 @@ namespace EBDConecta.Infrastructure.Persistence.Migrations
                     b.ToTable("ClassEnrollments", "ebd");
                 });
 
+            modelBuilder.Entity("EBDConecta.Domain.Entities.FamilyMembership", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset?>("ActivatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("ChurchId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("ResponsibleUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ChurchId", "ResponsibleUserId", "Status");
+
+                    b.HasIndex("ChurchId", "ResponsibleUserId", "StudentId")
+                        .IsUnique();
+
+                    b.ToTable("FamilyMemberships", "ebd");
+                });
+
             modelBuilder.Entity("EBDConecta.Domain.Entities.Lesson", b =>
                 {
                     b.Property<Guid>("Id")
@@ -348,6 +382,54 @@ namespace EBDConecta.Infrastructure.Persistence.Migrations
                     b.HasIndex("ChurchId", "LessonId");
 
                     b.ToTable("LessonChallenges", "ebd");
+                });
+
+            modelBuilder.Entity("EBDConecta.Domain.Entities.PastoralFollowUp", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ChurchId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ClassId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("DoubtId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(4000)
+                        .HasColumnType("character varying(4000)");
+
+                    b.Property<Guid>("OwnerUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("WhatsAppLink")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ChurchId", "ClassId", "Status");
+
+                    b.HasIndex("ChurchId", "StudentId", "DoubtId")
+                        .IsUnique();
+
+                    b.ToTable("PastoralFollowUps", "ebd");
                 });
 
             modelBuilder.Entity("EBDConecta.Domain.Entities.Pill", b =>
