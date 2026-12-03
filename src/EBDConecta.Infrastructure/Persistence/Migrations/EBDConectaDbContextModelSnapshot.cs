@@ -32,6 +32,9 @@ namespace EBDConecta.Infrastructure.Persistence.Migrations
                     b.Property<bool>("BroughtBible")
                         .HasColumnType("boolean");
 
+                    b.Property<bool>("BroughtMagazine")
+                        .HasColumnType("boolean");
+
                     b.Property<Guid>("ChurchId")
                         .HasColumnType("uuid");
 
@@ -53,6 +56,9 @@ namespace EBDConecta.Infrastructure.Persistence.Migrations
 
                     b.Property<Guid>("LessonId")
                         .HasColumnType("uuid");
+
+                    b.Property<decimal?>("OfferingAmount")
+                        .HasColumnType("numeric");
 
                     b.Property<bool>("Present")
                         .HasColumnType("boolean");
@@ -344,6 +350,77 @@ namespace EBDConecta.Infrastructure.Persistence.Migrations
                     b.ToTable("LessonChallenges", "ebd");
                 });
 
+            modelBuilder.Entity("EBDConecta.Domain.Entities.Pill", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ChurchId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasMaxLength(8000)
+                        .HasColumnType("character varying(8000)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean");
+
+                    b.Property<Guid?>("LessonId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateOnly>("PublishDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ChurchId", "PublishDate");
+
+                    b.ToTable("Pills", "ebd");
+                });
+
+            modelBuilder.Entity("EBDConecta.Domain.Entities.PrayerPost", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ChurchId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ClassId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsAnonymous")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("Kind")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ChurchId", "ClassId", "CreatedAt");
+
+                    b.ToTable("PrayerPosts", "ebd");
+                });
+
             modelBuilder.Entity("EBDConecta.Domain.Entities.QrAttendanceSession", b =>
                 {
                     b.Property<Guid>("Id")
@@ -384,6 +461,78 @@ namespace EBDConecta.Infrastructure.Persistence.Migrations
                     b.HasIndex("ChurchId", "ClassId", "ExpiresAt");
 
                     b.ToTable("QrAttendanceSessions", "ebd");
+                });
+
+            modelBuilder.Entity("EBDConecta.Domain.Entities.Quiz", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ChurchId")
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean");
+
+                    b.Property<Guid>("LessonId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ChurchId", "LessonId");
+
+                    b.ToTable("Quizzes", "ebd");
+                });
+
+            modelBuilder.Entity("EBDConecta.Domain.Entities.QuizQuestion", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("BibleReference")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<int>("CorrectOptionIndex")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Feedback")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)");
+
+                    b.Property<string>("OptionsJson")
+                        .IsRequired()
+                        .HasColumnType("jsonb");
+
+                    b.Property<int>("Points")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Position")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Prompt")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<Guid>("QuizId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("QuizId", "Position")
+                        .IsUnique();
+
+                    b.ToTable("QuizQuestions", "ebd");
                 });
 
             modelBuilder.Entity("EBDConecta.Domain.Entities.RefreshToken", b =>
@@ -427,6 +576,76 @@ namespace EBDConecta.Infrastructure.Persistence.Migrations
                     b.ToTable("RefreshTokens", "ebd");
                 });
 
+            modelBuilder.Entity("EBDConecta.Domain.Entities.Reward", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ChurchId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<int>("Stock")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("XpCost")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ChurchId", "Name");
+
+                    b.ToTable("Rewards", "ebd");
+                });
+
+            modelBuilder.Entity("EBDConecta.Domain.Entities.RewardRedemption", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ChurchId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset?>("DeliveredAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTimeOffset>("RequestedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("RewardId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("XpSpent")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ChurchId", "StudentId", "RequestedAt");
+
+                    b.ToTable("RewardRedemptions", "ebd");
+                });
+
             modelBuilder.Entity("EBDConecta.Domain.Entities.Student", b =>
                 {
                     b.Property<Guid>("Id")
@@ -461,6 +680,49 @@ namespace EBDConecta.Infrastructure.Persistence.Migrations
                     b.HasIndex("ChurchId", "DisplayName");
 
                     b.ToTable("Students", "ebd");
+                });
+
+            modelBuilder.Entity("EBDConecta.Domain.Entities.StudentDoubt", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset?>("AnsweredAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("ChurchId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ClassId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsAnonymous")
+                        .HasColumnType("boolean");
+
+                    b.Property<Guid?>("LessonId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("TeacherResponse")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ChurchId", "ClassId", "AnsweredAt");
+
+                    b.ToTable("StudentDoubts", "ebd");
                 });
 
             modelBuilder.Entity("EBDConecta.Domain.Entities.StudentXpBalance", b =>

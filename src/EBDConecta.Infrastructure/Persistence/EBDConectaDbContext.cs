@@ -19,6 +19,13 @@ public sealed class EBDConectaDbContext(DbContextOptions<EBDConectaDbContext> op
     public DbSet<XpLedger> XpLedgers => Set<XpLedger>();
     public DbSet<StudentXpBalance> StudentXpBalances => Set<StudentXpBalance>();
     public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
+    public DbSet<Pill> Pills => Set<Pill>();
+    public DbSet<Quiz> Quizzes => Set<Quiz>();
+    public DbSet<QuizQuestion> QuizQuestions => Set<QuizQuestion>();
+    public DbSet<PrayerPost> PrayerPosts => Set<PrayerPost>();
+    public DbSet<StudentDoubt> StudentDoubts => Set<StudentDoubt>();
+    public DbSet<Reward> Rewards => Set<Reward>();
+    public DbSet<RewardRedemption> RewardRedemptions => Set<RewardRedemption>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -139,6 +146,61 @@ public sealed class EBDConectaDbContext(DbContextOptions<EBDConectaDbContext> op
             entity.Property(x => x.IdempotencyKey).HasMaxLength(100).IsRequired();
             entity.HasIndex(x => new { x.ChurchId, x.IdempotencyKey }).IsUnique();
             entity.HasIndex(x => new { x.ChurchId, x.StudentId, x.CreatedAt });
+        });
+
+        modelBuilder.Entity<Pill>(entity =>
+        {
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.Title).HasMaxLength(200).IsRequired();
+            entity.Property(x => x.Content).HasMaxLength(8000).IsRequired();
+            entity.HasIndex(x => new { x.ChurchId, x.PublishDate });
+        });
+
+        modelBuilder.Entity<Quiz>(entity =>
+        {
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.Title).HasMaxLength(200).IsRequired();
+            entity.HasIndex(x => new { x.ChurchId, x.LessonId });
+        });
+
+        modelBuilder.Entity<QuizQuestion>(entity =>
+        {
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.Prompt).HasMaxLength(1000).IsRequired();
+            entity.Property(x => x.OptionsJson).HasColumnType("jsonb").IsRequired();
+            entity.Property(x => x.Feedback).HasMaxLength(2000).IsRequired();
+            entity.Property(x => x.BibleReference).HasMaxLength(200).IsRequired();
+            entity.HasIndex(x => new { x.QuizId, x.Position }).IsUnique();
+        });
+
+        modelBuilder.Entity<PrayerPost>(entity =>
+        {
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.Text).HasMaxLength(2000).IsRequired();
+            entity.HasIndex(x => new { x.ChurchId, x.ClassId, x.CreatedAt });
+        });
+
+        modelBuilder.Entity<StudentDoubt>(entity =>
+        {
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.Text).HasMaxLength(2000).IsRequired();
+            entity.Property(x => x.TeacherResponse).HasMaxLength(2000);
+            entity.HasIndex(x => new { x.ChurchId, x.ClassId, x.AnsweredAt });
+        });
+
+        modelBuilder.Entity<Reward>(entity =>
+        {
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.Name).HasMaxLength(200).IsRequired();
+            entity.Property(x => x.Description).HasMaxLength(2000);
+            entity.HasIndex(x => new { x.ChurchId, x.Name });
+        });
+
+        modelBuilder.Entity<RewardRedemption>(entity =>
+        {
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.Status).HasMaxLength(32).IsRequired();
+            entity.HasIndex(x => new { x.ChurchId, x.StudentId, x.RequestedAt });
         });
 
         modelBuilder.Entity<StudentXpBalance>(entity =>

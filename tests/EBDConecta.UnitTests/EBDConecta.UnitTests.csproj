@@ -22,6 +22,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\EBDConecta.Domain\EBDConecta.Domain.csproj" />
     <ProjectReference Include="..\..\src\EBDConecta.Application\EBDConecta.Application.csproj" />
+    <ProjectReference Include="..\..\src\EBDConecta.Api\EBDConecta.Api.csproj" />
   </ItemGroup>
 
 </Project>

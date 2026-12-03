@@ -40,6 +40,26 @@ public class DomainRulesTests
     }
 
     [Fact]
+    public void Reward_ShouldConsumeStockOnce()
+    {
+        var reward = new Reward(Guid.NewGuid(), "Escolher louvor", null, 150, 2);
+
+        reward.ConsumeStock();
+
+        reward.Stock.Should().Be(1);
+    }
+
+    [Fact]
+    public void Reward_ShouldRejectStockConsumptionAtZero()
+    {
+        var reward = new Reward(Guid.NewGuid(), "Livro", null, 300, 0);
+
+        Action action = () => reward.ConsumeStock();
+
+        action.Should().Throw<InvalidOperationException>();
+    }
+
+    [Fact]
     public void XpLedger_ShouldRequireIdempotencyKey()
     {
         Action action = () => new XpLedger(

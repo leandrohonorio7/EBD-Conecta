@@ -1,7 +1,10 @@
+using EBDConecta.Api.Auth;
 using EBDConecta.Api.Middleware;
 using EBDConecta.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 using Serilog;
 using System.Text.Json;
 
@@ -26,6 +29,37 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddProblemDetails();
+
+var jwtSigningKey = builder.Configuration["Jwt:SigningKey"]
+    ?? (builder.Environment.IsEnvironment("Testing")
+        ? "integration-test-key-at-least-32-characters"
+        : null);
+var jwtIssuer = builder.Configuration["Jwt:Issuer"]
+    ?? (builder.Environment.IsEnvironment("Testing") ? "http://localhost:8080" : null);
+var jwtAudience = builder.Configuration["Jwt:Audience"]
+    ?? (builder.Environment.IsEnvironment("Testing") ? "ebd-conecta-pwa" : null);
+
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.RequireHttpsMetadata = !builder.Environment.IsDevelopment();
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidateAudience = true,
+            ValidateIssuerSigningKey = true,
+            ValidateLifetime = true,
+            ClockSkew = TimeSpan.FromMinutes(1),
+            ValidIssuer = jwtIssuer,
+            ValidAudience = jwtAudience,
+            IssuerSigningKey = new SymmetricSecurityKey(
+                System.Text.Encoding.UTF8.GetBytes(jwtSigningKey ?? throw new InvalidOperationException("Jwt:SigningKey não configurado.")))
+        };
+    });
+
+builder.Services.AddAuthorization();
+builder.Services.AddScoped<PasswordHasher>();
+builder.Services.AddSingleton<TokenService>();
 
 builder.Services.AddCors(options =>
 {
@@ -72,7 +106,11 @@ app.UseSwaggerUI(options =>
 });
 
 app.UseCors("EbdConectaWeb");
-app.UseHttpsRedirection();
+if (!app.Environment.IsEnvironment("Testing"))
+{
+    app.UseHttpsRedirection();
+}
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();

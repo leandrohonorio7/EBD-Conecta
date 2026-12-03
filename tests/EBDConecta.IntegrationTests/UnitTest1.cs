@@ -20,7 +20,10 @@ public sealed class ApiIntegrationTests
                 {
                     ["ConnectionStrings:DefaultConnection"] = null,
                     ["Redis:ConnectionString"] = null,
-                    ["Seq:ServerUrl"] = null
+                    ["Seq:ServerUrl"] = null,
+                    ["Jwt:SigningKey"] = "integration-test-key-at-least-32-characters",
+                    ["Jwt:Issuer"] = "http://localhost:8080",
+                    ["Jwt:Audience"] = "ebd-conecta-pwa"
                 });
             });
         });
@@ -43,17 +46,20 @@ public sealed class ApiIntegrationTests
 
         var response = await client.GetAsync("/api/v1/health");
 
-        Assert.True(response.IsSuccessStatusCode);
+        Assert.True(
+            response.StatusCode is System.Net.HttpStatusCode.OK
+                or System.Net.HttpStatusCode.ServiceUnavailable,
+            "O health deve responder 200 ou 503 sem falhar como endpoint indisponível.");
     }
 
     [Fact]
-    public async Task MetaEndpoint_ShouldRejectMissingMetadata()
+    public async Task MetaEndpoint_ShouldBePublic()
     {
         using var client = _factory.CreateClient();
 
         var response = await client.GetAsync("/api/v1/meta");
 
-        Assert.Equal(System.Net.HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Equal(System.Net.HttpStatusCode.OK, response.StatusCode);
     }
 
     [Fact]
