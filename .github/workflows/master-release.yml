@@ -1,0 +1,148 @@
+name: Master release to VPS
+
+on:
+  pull_request:
+    branches:
+      - master
+  push:
+    branches:
+      - master
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ebd-master
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Build, test and migration validation
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:18.7-alpine
+        env:
+          POSTGRES_DB: ebd_conecta_db
+          POSTGRES_USER: ebd_app
+          POSTGRES_PASSWORD: ebd_test_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ebd_app -d ebd_conecta_db"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+
+      redis:
+        image: redis:8.12.0-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      ConnectionStrings__DefaultConnection: Host=localhost;Port=5432;Database=ebd_conecta_db;Username=ebd_app;Password=ebd_test_password
+      Redis__ConnectionString: localhost:6379
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: src/EBDConecta.Pwa/package-lock.json
+
+      - name: Build
+        run: dotnet build EBD-Conecta.slnx --configuration Release
+
+      - name: Test
+        run: dotnet test EBD-Conecta.slnx --configuration Release --no-build
+
+      - name: Vulnerability scan
+        run: |
+          dotnet list EBD-Conecta.slnx package --vulnerable --include-transitive
+          npm ci
+          npm run build
+          npm audit
+        working-directory: src/EBDConecta.Pwa
+
+      - name: Migration bundle
+        run: |
+          dotnet tool install --global dotnet-ef --version 10.0.11
+          dotnet ef migrations bundle --project src/EBDConecta.Infrastructure/EBDConecta.Infrastructure.csproj --startup-project src/EBDConecta.Api/EBDConecta.Api.csproj --context EBDConectaDbContext --output migrations-bundle
+
+  deploy:
+    name: Deploy release to VPS
+    needs: validate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+
+    env:
+      VPS_HOST: ${{ vars.VPS_HOST }}
+      VPS_PORT: ${{ vars.VPS_PORT }}
+      VPS_USER: ${{ vars.VPS_USER }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build API image
+        run: docker build -t "ebd-conecta-api:${GITHUB_SHA}" -f docker/Dockerfile.api .
+
+      - name: Build PWA image
+        run: docker build --build-arg VITE_API_BASE_URL=https://api.leoapp.cloud -t "ebd-conecta-pwa:${GITHUB_SHA}" -f docker/Dockerfile.pwa .
+
+      - name: Save Docker images
+        run: |
+          docker save "ebd-conecta-api:${GITHUB_SHA}" -o ebd-conecta-api.tar
+          docker save "ebd-conecta-pwa:${GITHUB_SHA}" -o ebd-conecta-pwa.tar
+
+      - name: Create VPS environment
+        run: |
+          cat > .env.release <<'ENV_EOF'
+          PRODUCTION_POSTGRES_CONNECTION=${{ secrets.PRODUCTION_POSTGRES_CONNECTION }}
+          POSTGRES_APP_USER=${{ secrets.POSTGRES_APP_USER }}
+          POSTGRES_APP_PASSWORD=${{ secrets.POSTGRES_APP_PASSWORD }}
+          REDIS_PASSWORD=${{ secrets.REDIS_PASSWORD }}
+          SEQ_ADMIN_USERNAME=${{ secrets.SEQ_ADMIN_USERNAME }}
+          SEQ_ADMIN_PASSWORD=${{ secrets.SEQ_ADMIN_PASSWORD }}
+          JWT__ISSUER=https://api.leoapp.cloud
+          JWT__AUDIENCE=ebd-conecta-pwa
+          JWT__SIGNINGKEY=${{ secrets.JWT_SIGNING_KEY }}
+          RELEASE_TAG=${GITHUB_SHA}
+          ENV_EOF
+          chmod 600 .env.release
+
+      - name: Configure SSH
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.VPS_SSH_PRIVATE_KEY }}" > ~/.ssh/vps_ed25519
+          chmod 600 ~/.ssh/vps_ed25519
+          ssh-keyscan -H -p "$VPS_PORT" "$VPS_HOST" >> ~/.ssh/known_hosts
+
+      - name: Upload release
+        run: |
+          ssh -p "$VPS_PORT" -i ~/.ssh/vps_ed25519 "${VPS_USER}@${VPS_HOST}" "install -d -m 0750 /opt/ebd-conecta"
+          scp -P "$VPS_PORT" -i ~/.ssh/vps_ed25519 ebd-conecta-api.tar ebd-conecta-pwa.tar docker-compose.prod.yml scripts/deploy-vps-release.sh .env.release "${VPS_USER}@${VPS_HOST}:/opt/ebd-conecta/"
+
+      - name: Apply release
+        run: |
+          ssh -p "$VPS_PORT" -i ~/.ssh/vps_ed25519 "${VPS_USER}@${VPS_HOST}" "mv /opt/ebd-conecta/.env.release /opt/ebd-conecta/.env; mv /opt/ebd-conecta/deploy-vps-release.sh /opt/ebd-conecta/deploy-vps-release.sh; chmod 0755 /opt/ebd-conecta/deploy-vps-release.sh; RELEASE_TAG=${GITHUB_SHA} bash /opt/ebd-conecta/deploy-vps-release.sh"
+
+      - name: Production smoke test
+        run: |
+          curl --fail --show-error --location --retry 20 --retry-delay 3 https://app.leoapp.cloud/
+          curl --fail --show-error --location --retry 20 --retry-delay 3 https://api.leoapp.cloud/api/v1/health

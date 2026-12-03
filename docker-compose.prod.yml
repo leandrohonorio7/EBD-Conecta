@@ -1,0 +1,78 @@
+services:
+  api:
+    image: ebd-conecta-api:${RELEASE_TAG:-latest}
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://0.0.0.0:8080
+      ConnectionStrings__DefaultConnection: ${PRODUCTION_POSTGRES_CONNECTION}
+      Redis__ConnectionString: redis:6379,password=${REDIS_PASSWORD}
+      Seq__ServerUrl: http://seq:80
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      redis:
+        condition: service_healthy
+      seq:
+        condition: service_started
+    networks:
+      - ebd
+
+  pwa:
+    image: ebd-conecta-pwa:${RELEASE_TAG:-latest}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5173:80"
+    depends_on:
+      - api
+    networks:
+      - ebd
+
+  redis:
+    image: redis:8.12.0-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${REDIS_PASSWORD}"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD}", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - ebd
+
+  seq:
+    image: datalust/seq:2026.2.17775
+    restart: unless-stopped
+    environment:
+      ACCEPT_EULA: "Y"
+      SEQ_FIRSTRUN_ADMINUSERNAME: ${SEQ_ADMIN_USERNAME}
+      SEQ_FIRSTRUN_ADMINPASSWORD: ${SEQ_ADMIN_PASSWORD}
+    volumes:
+      - seq-data:/data
+    ports:
+      - "127.0.0.1:5341:80"
+    networks:
+      - ebd
+
+  dozzle:
+    image: amir20/dozzle:v11.6.0
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    ports:
+      - "127.0.0.1:8081:8080"
+    networks:
+      - ebd
+
+networks:
+  ebd:
+
+volumes:
+  redis-data:
+  seq-data:

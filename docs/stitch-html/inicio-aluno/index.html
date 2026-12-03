@@ -1,0 +1,303 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EBD Viva — Início</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3B5BDB',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EDF2FF',
+        'on-primary-container': '#1E3A8A',
+        'primary-dark': '#2B4ACB',
+        'on-primary-dark': '#FFFFFF',
+        'secondary': '#4C6EF5',
+        'on-secondary': '#0C0C0C',
+        'gold': '#F59F00',
+        'on-gold': '#1A1400',
+        'gold-container': '#FFF9DB',
+        'on-gold-container': '#7A4F00',
+        'success': '#2F9E44',
+        'on-success': '#07260D',
+        'success-container': '#EBFBEE',
+        'on-success-container': '#1B6E2D',
+        'pastoral': '#F76707',
+        'on-pastoral': '#1F0B00',
+        'pastoral-container': '#FFF4E6',
+        'on-pastoral-container': '#9C3B00',
+        'whatsapp': '#25D366',
+        'on-whatsapp': '#052B13',
+        'whatsapp-container': '#E7FCEB',
+        'on-whatsapp-container': '#0E6B30',
+        'error': '#E03131',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFF5F5',
+        'on-error-container': '#9B1C1C',
+        'background': '#F8F9FA',
+        'on-background': '#1A1B23',
+        'surface': '#FFFFFF',
+        'surface-container-low': '#F1F3F5',
+        'surface-container': '#E9ECEF',
+        'surface-container-high': '#DEE2E6',
+        'on-surface': '#1A1B23',
+        'on-surface-variant': '#495057',
+        'outline': '#868E96',
+        'outline-variant': '#DEE2E6',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['17px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="bg-surface px-page-margin pt-gutter-lg pb-gutter-md border-b border-outline-variant/60 flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAV-dAG8xPf7jw88AcxLh1oCwfNlbpze5nDvzLpAblLHYSIG27YZEmm-gyqvvCJKE9L2TOYt6a5-6xZe2mOOsDG2eCUrynpMf497G-c3hB35zPrmxnBaRyBLA6okzhDjp563YYyBNvnueasy4KoTMPBOW7Sa1xhYIRISTpknkmIfhg3hN4wMw9MTPYDhG1GDvn1KQJQtn0--HAuQpGe6GREenrHi2N_PPSMopFCIHtVjAFjhrc" alt="Avatar de Lucas" class="w-11 h-11 rounded-full object-cover border border-outline-variant shrink-0">
+          <div class="min-w-0">
+            <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Olá, Lucas!</h1>
+            <p data-design-text-token="label-md" class="text-label-md text-on-surface-variant">Igreja Central • Jovens</p>
+          </div>
+        </div>
+        <a href="../chamada-professor/index.html" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-surface-container-low text-on-surface-variant hover:bg-surface-container shrink-0">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">swap_horiz</span>
+          <span data-design-text-token="label-md" class="text-label-md">Modo Professor</span>
+        </a>
+      </div>
+      <div class="flex items-center gap-gutter-sm flex-wrap">
+        <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-container text-on-gold-container tabular-nums">
+          <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+          <span data-design-text-token="label-md" class="text-label-md">9 dias de leitura</span>
+        </span>
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary-container tabular-nums">
+          <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">church</span>
+          <span data-design-text-token="label-md" class="text-label-md">4 dom seguidos</span>
+        </span>
+      </div>
+    </header>
+
+    <main class="flex-1 px-page-margin py-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+      <button id="checkinBtn" type="button" onclick="openCheckinModal()" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full min-h-[48px] px-3.5 py-2.5 rounded-md bg-surface border border-primary/40 shadow-sm flex items-center justify-between gap-2 hover:bg-primary-container/30 transition-colors">
+        <span class="inline-flex items-center gap-2 text-left min-w-0">
+          <span class="w-8 h-8 rounded-md bg-primary-container text-primary flex items-center justify-center shrink-0">
+            <span id="checkinIcon" class="material-symbols-outlined text-[18px]" aria-hidden="true">qr_code_scanner</span>
+          </span>
+          <span id="checkinText" data-design-text-token="label-md" class="text-label-md text-on-surface whitespace-nowrap">Fazer Check-in na Sala (QR Code)</span>
+        </span>
+        <span id="checkinXp" class="px-2 py-0.5 rounded-full bg-gold-container text-on-gold-container text-label-sm tabular-nums shrink-0">+30 XP</span>
+      </button>
+
+      <section data-component-id="card-hero" data-component-type="card" data-component-variant="filled" class="rounded-lg p-gutter-xl bg-gradient-to-br from-primary to-primary-dark text-on-primary shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-2">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-dark text-on-primary">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">bolt</span>
+            <span data-design-text-token="label-md" class="text-label-md">Pílula de 2 min • Quarta</span>
+          </span>
+          <span data-design-text-token="label-md" class="text-label-md text-on-primary tabular-nums">4/7 dias</span>
+        </div>
+        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-primary text-balance">Ouvintes ou praticantes?</h2>
+        <div class="flex flex-col gap-1.5">
+          <div class="w-full h-2 rounded-full bg-surface/25 overflow-hidden">
+            <div class="h-full w-[58%] rounded-full bg-gold"></div>
+          </div>
+          <p data-design-text-token="label-md" class="text-label-md text-on-primary/90">Progresso semanal • Lição 04 (Tiago 2)</p>
+        </div>
+        <a href="../licao-da-semana/index.html" class="w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-md bg-surface text-primary hover:bg-primary-container transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">Ler agora (+20 XP)</span>
+        </a>
+      </section>
+
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Jornada da Semana</h2>
+          <span data-design-text-token="label-md" class="text-label-md text-on-surface-variant tabular-nums">1 de 3 concluídos</span>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <a href="../licao-da-semana/index.html" class="bg-surface rounded-lg p-gutter-lg shadow-sm border border-outline-variant/60 flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-9 h-9 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              </span>
+              <div class="min-w-0">
+                <p data-design-text-token="title-md" class="text-title-md text-on-surface">Ler texto base (Tiago 2)</p>
+                <p data-design-text-token="label-md" class="text-label-md text-on-success-container">Concluído • +20 XP</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-outline text-[20px]" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <div class="bg-surface rounded-lg p-gutter-lg shadow-sm border border-outline-variant/60 flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-9 h-9 rounded-full bg-gold-container text-on-gold-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">quiz</span>
+              </span>
+              <div class="min-w-0">
+                <p data-design-text-token="title-md" class="text-title-md text-on-surface">Quiz da Lição 04</p>
+                <p data-design-text-token="label-md" class="text-label-md text-on-surface-variant">5 perguntas rápidas</p>
+              </div>
+            </div>
+            <a href="../quiz-da-licao/index.html" class="inline-flex items-center justify-center px-3.5 py-2 rounded-md bg-gold text-on-gold hover:opacity-90 shrink-0 tabular-nums">
+              <span data-design-text-token="label-md" class="text-label-md">Jogar (+50 XP)</span>
+            </a>
+          </div>
+
+          <a href="../mural-da-turma/index.html" class="bg-surface rounded-lg p-gutter-lg shadow-sm border border-outline-variant/60 flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">volunteer_activism</span>
+              </span>
+              <div class="min-w-0">
+                <p data-design-text-token="title-md" class="text-title-md text-on-surface">Mural de Oração da Turma</p>
+                <p data-design-text-token="label-md" class="text-label-md text-primary">3 novos pedidos</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-outline text-[20px]" aria-hidden="true">chevron_right</span>
+          </a>
+        </div>
+      </section>
+
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-lg p-gutter-lg shadow-sm border border-outline-variant/60 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <span class="w-10 h-10 rounded-md bg-gold-container text-on-gold-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">emoji_events</span>
+          </span>
+          <div>
+            <p data-design-text-token="label-md" class="text-label-md text-on-surface-variant">Placar das Turmas</p>
+            <p data-design-text-token="title-md" class="text-title-md text-on-surface tabular-nums">2º lugar • Turma Jovens (1.420 XP)</p>
+          </div>
+        </div>
+        <a href="../perfil-e-loja/index.html" aria-label="Ver Lojinha e Perfil" class="text-primary">
+          <span class="material-symbols-outlined text-[22px]">chevron_right</span>
+        </a>
+      </section>
+    </main>
+
+    <nav aria-label="Navegação do Aluno" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-surface border-t border-outline-variant z-40">
+      <div class="grid grid-cols-4 h-16">
+        <a href="../inicio-aluno/index.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 text-primary">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+          <span data-design-text-token="label-md" class="text-label-md">Início</span>
+        </a>
+        <a href="../licao-da-semana/index.html" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu_book</span>
+          <span data-design-text-token="label-md" class="text-label-md">Lições</span>
+        </a>
+        <a href="../mural-da-turma/index.html" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">groups</span>
+          <span data-design-text-token="label-md" class="text-label-md">Turma</span>
+        </a>
+        <a href="../perfil-e-loja/index.html" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+          <span data-design-text-token="label-md" class="text-label-md">Perfil</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <div id="checkinModal" class="hidden fixed inset-0 z-50 bg-on-surface/60 flex items-end sm:items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="checkinModalTitle">
+    <div class="w-full max-w-sm bg-surface rounded-xl p-gutter-xl shadow-lg flex flex-col items-center text-center gap-gutter-lg">
+      <div class="w-full flex items-center justify-between">
+        <h2 id="checkinModalTitle" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Check-in na Sala</h2>
+        <button type="button" onclick="closeCheckinModal()" aria-label="Fechar" class="w-9 h-9 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <div class="w-44 h-44 rounded-lg bg-primary-container border-2 border-dashed border-primary flex flex-col items-center justify-center gap-2">
+        <span class="material-symbols-outlined text-primary text-[56px]" aria-hidden="true">qr_code_scanner</span>
+        <span data-design-text-token="label-md" class="text-label-md text-on-primary-container">Sala Turma Jovens</span>
+      </div>
+      <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Escaneie o QR Code exibido pelo professor para registrar sua presença pontual.</p>
+      <button type="button" onclick="confirmCheckin()" class="w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-md bg-primary text-on-primary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+        <span data-design-text-token="label-lg" class="text-label-lg">Confirmar Presença (+30 XP)</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    function openCheckinModal() { document.getElementById('checkinModal').classList.remove('hidden'); }
+    function closeCheckinModal() { document.getElementById('checkinModal').classList.add('hidden'); }
+    function confirmCheckin() {
+      closeCheckinModal();
+      const btn = document.getElementById('checkinBtn');
+      const icon = document.getElementById('checkinIcon');
+      const text = document.getElementById('checkinText');
+      const xp = document.getElementById('checkinXp');
+      btn.classList.remove('border-primary/40');
+      btn.classList.add('bg-success-container', 'border-success/40');
+      icon.textContent = 'check_circle';
+      icon.classList.add('text-on-success-container');
+      text.textContent = 'Presença confirmada na Turma Jovens!';
+      xp.textContent = 'Pontual';
+      xp.classList.remove('bg-gold-container', 'text-on-gold-container');
+      xp.classList.add('bg-success', 'text-surface');
+    }
+  </script>
+
+
+</body></html>

@@ -1,9 +1,10 @@
-name: Deploy prototipo to GitHub Pages
+name: Deploy Stitch HTML to GitHub Pages
 
 on:
   push:
     branches:
       - master
+      - develop
   workflow_dispatch:
 
 permissions:
@@ -26,10 +27,10 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-      - name: Upload prototipo artifact
+      - name: Upload Stitch HTML artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: prototipo
+          path: docs/stitch-html
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

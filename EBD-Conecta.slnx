@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EBDConecta.Api/EBDConecta.Api.csproj" />
+    <Project Path="src/EBDConecta.Application/EBDConecta.Application.csproj" />
+    <Project Path="src/EBDConecta.Domain/EBDConecta.Domain.csproj" />
+    <Project Path="src/EBDConecta.Infrastructure/EBDConecta.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EBDConecta.IntegrationTests/EBDConecta.IntegrationTests.csproj" />
+    <Project Path="tests/EBDConecta.UnitTests/EBDConecta.UnitTests.csproj" />
+  </Folder>
+</Solution>
