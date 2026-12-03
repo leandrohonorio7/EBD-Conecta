@@ -124,6 +124,7 @@ jobs:
           JWT__ISSUER=https://api.leoapp.cloud
           JWT__AUDIENCE=ebd-conecta-pwa
           JWT__SIGNINGKEY=${{ secrets.JWT_SIGNING_KEY }}
+          SEED_TEST_ACCOUNTS=true
           RELEASE_TAG=${GITHUB_SHA}
           ENV_EOF
           chmod 600 .env.release
@@ -147,4 +148,4 @@ jobs:
       - name: Production smoke test
         run: |
           ssh -p "$VPS_PORT" -i ~/.ssh/vps_ed25519 "${VPS_USER}@${VPS_HOST}" \
-            "curl --fail --silent --show-error --header 'Host: app.leoapp.cloud' http://127.0.0.1/ >/dev/null && curl --fail --silent --show-error --header 'Host: api.leoapp.cloud' http://127.0.0.1:8080/api/v1/health >/dev/null"
+            "curl --fail --silent --show-error --header 'Host: app.leoapp.cloud' http://127.0.0.1/ebd-conecta/ >/dev/null && curl --fail --silent --show-error --header 'Host: api.leoapp.cloud' http://127.0.0.1:8080/api/v1/health >/dev/null"

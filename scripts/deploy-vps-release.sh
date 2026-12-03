@@ -112,7 +112,7 @@ if getent hosts app.leoapp.cloud >/dev/null && getent hosts api.leoapp.cloud >/d
 fi
 
 curl --fail --silent --show-error --retry 60 --retry-delay 3 --retry-all-errors --retry-connrefused http://127.0.0.1:8080/api/v1/health >/dev/null
-curl --fail --silent --show-error --retry 60 --retry-delay 3 --retry-all-errors --retry-connrefused http://127.0.0.1:5173/ >/dev/null
+curl --fail --silent --show-error --retry 60 --retry-delay 3 --retry-all-errors --retry-connrefused http://127.0.0.1:5173/ebd-conecta/ >/dev/null
 
 find "$BACKUP_DIR" -mindepth 1 -maxdepth 1 -type f -printf '%T@ %p\n' | sort -nr | cut -d' ' -f2- | tail -n +11 | xargs -r rm -f
 
