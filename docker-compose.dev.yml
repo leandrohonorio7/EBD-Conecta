@@ -1,0 +1,98 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    env_file:
+      - .env
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://0.0.0.0:8080
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=ebd_conecta_db;Username=ebd_app;Password=${POSTGRES_PASSWORD}
+      Redis__ConnectionString: redis:6379
+      Seq__ServerUrl: http://seq:80
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - ebd
+
+  pwa:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.pwa
+      args:
+        VITE_API_BASE_URL: http://localhost:8080
+    ports:
+      - "5173:80"
+    depends_on:
+      - api
+    networks:
+      - ebd
+
+  postgres:
+    image: postgres:18.7-alpine
+    environment:
+      POSTGRES_DB: ebd_conecta_db
+      POSTGRES_USER: ebd_app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ebd_app -d ebd_conecta_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - ebd
+
+  redis:
+    image: redis:8.12.0-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - ebd
+
+  seq:
+    image: datalust/seq:2026.2.17775
+    environment:
+      ACCEPT_EULA: "Y"
+      SEQ_FIRSTRUN_ADMINUSERNAME: ${SEQ_ADMIN_USERNAME:-admin}
+      SEQ_FIRSTRUN_ADMINPASSWORD: ${SEQ_ADMIN_PASSWORD:-changeme-local}
+    volumes:
+      - seq-data:/data
+    ports:
+      - "5341:80"
+    networks:
+      - ebd
+
+  dozzle:
+    image: amir20/dozzle:v11.6.0
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    ports:
+      - "8081:8080"
+    networks:
+      - ebd
+
+networks:
+  ebd:
+
+volumes:
+  postgres-data:
+  redis-data:
+  seq-data:

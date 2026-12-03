@@ -19,6 +19,29 @@ O protótipo é instalado em `/var/www/ebd-conecta` e servido pelo Nginx em `/eb
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\conectar-vps.ps1
 ```
 
+## Implementação .NET + PWA
+
+```powershell
+dotnet restore .\EBD-Conecta.slnx
+dotnet build .\EBD-Conecta.slnx
+dotnet test .\EBD-Conecta.slnx
+```
+
+O ambiente local pode ser iniciado com Docker Compose:
+
+```powershell
+docker compose -f docker-compose.dev.yml --env-file .env up -d --build
+```
+
+Endpoints locais:
+
+- PWA: http://localhost:5173
+- API: http://localhost:8080
+- Swagger: http://localhost:8080/swagger
+- Health: http://localhost:8080/api/v1/health
+- Seq: http://localhost:5341
+- Dozzle: http://localhost:8081
+
 ## API em desenvolvimento
 
 O artefato inicial da API fica em `public/`. Os testes unitários usam Node.js sem dependências externas:

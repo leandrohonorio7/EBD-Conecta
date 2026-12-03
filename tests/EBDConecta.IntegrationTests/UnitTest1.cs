@@ -1,0 +1,72 @@
+﻿using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.Extensions.Configuration;
+
+namespace EBDConecta.IntegrationTests;
+
+public sealed class ApiIntegrationTests
+    : IClassFixture<WebApplicationFactory<Program>>
+{
+    private readonly WebApplicationFactory<Program> _factory;
+
+    public ApiIntegrationTests(WebApplicationFactory<Program> factory)
+    {
+        _factory = factory.WithWebHostBuilder(builder =>
+        {
+            builder.UseEnvironment("Testing");
+            builder.ConfigureAppConfiguration((_, configuration) =>
+            {
+                configuration.AddInMemoryCollection(new Dictionary<string, string?>
+                {
+                    ["ConnectionStrings:DefaultConnection"] = null,
+                    ["Redis:ConnectionString"] = null,
+                    ["Seq:ServerUrl"] = null
+                });
+            });
+        });
+    }
+
+    [Fact]
+    public async Task SwaggerDocument_ShouldBeAvailable()
+    {
+        using var client = _factory.CreateClient();
+
+        var response = await client.GetAsync("/swagger/v1/swagger.json");
+
+        Assert.True(response.IsSuccessStatusCode);
+    }
+
+    [Fact]
+    public async Task HealthEndpoint_ShouldBeAvailable()
+    {
+        using var client = _factory.CreateClient();
+
+        var response = await client.GetAsync("/api/v1/health");
+
+        Assert.True(response.IsSuccessStatusCode);
+    }
+
+    [Fact]
+    public async Task MetaEndpoint_ShouldRejectMissingMetadata()
+    {
+        using var client = _factory.CreateClient();
+
+        var response = await client.GetAsync("/api/v1/meta");
+
+        Assert.Equal(System.Net.HttpStatusCode.BadRequest, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task MetaEndpoint_ShouldAcceptCompleteMetadata()
+    {
+        using var client = _factory.CreateClient();
+        client.DefaultRequestHeaders.Add("X-Correlation-Id", Guid.NewGuid().ToString());
+        client.DefaultRequestHeaders.Add("X-Device-Id", Guid.NewGuid().ToString());
+        client.DefaultRequestHeaders.Add("X-Client-Version", "1.0.0");
+        client.DefaultRequestHeaders.Add("X-Platform", "web");
+
+        var response = await client.GetAsync("/api/v1/meta");
+
+        Assert.True(response.IsSuccessStatusCode);
+    }
+}

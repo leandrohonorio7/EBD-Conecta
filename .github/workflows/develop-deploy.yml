@@ -1,4 +1,4 @@
-name: Test and deploy API
+name: Develop validation
 
 on:
   push:
@@ -16,61 +16,76 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  test:
-    name: Unit tests
+  validation:
+    name: Build and test
     runs-on: ubuntu-latest
 
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+    services:
+      postgres:
+        image: postgres:18.7-alpine
+        env:
+          POSTGRES_DB: ebd_conecta_db
+          POSTGRES_USER: ebd_app
+          POSTGRES_PASSWORD: ebd_test_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ebd_app -d ebd_conecta_db"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
 
-      - name: Configure Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-
-      - name: Run unit tests
-        run: npm test
-
-  deploy:
-    name: Deploy to VPS
-    needs: test
-    if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
-    runs-on: ubuntu-latest
+      redis:
+        image: redis:8.12.0-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
 
     env:
-      VPS_HOST: ${{ vars.VPS_HOST }}
-      VPS_PORT: ${{ vars.VPS_PORT }}
-      VPS_USER: ${{ vars.VPS_USER }}
+      ConnectionStrings__DefaultConnection: Host=localhost;Port=5432;Database=ebd_conecta_db;Username=ebd_app;Password=ebd_test_password
+      Redis__ConnectionString: localhost:6379
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Create deployment artifact
-        run: |
-          tar -czf ebd-conecta-api.tar.gz -C public .
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
 
-      - name: Configure SSH
-        run: |
-          mkdir -p ~/.ssh
-          printf '%s\n' "${{ secrets.VPS_SSH_PRIVATE_KEY }}" > ~/.ssh/vps_ed25519
-          chmod 600 ~/.ssh/vps_ed25519
-          ssh-keyscan -H -p "$VPS_PORT" "$VPS_HOST" >> ~/.ssh/known_hosts
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: src/EBDConecta.Pwa/package-lock.json
 
-      - name: Upload deployment files
-        run: |
-          scp -P "$VPS_PORT" -i ~/.ssh/vps_ed25519 \
-            ebd-conecta-api.tar.gz \
-            "${VPS_USER}@${VPS_HOST}:/tmp/ebd-conecta-api.tar.gz"
-          scp -P "$VPS_PORT" -i ~/.ssh/vps_ed25519 \
-            scripts/deploy-ebd-conecta-api.sh \
-            "${VPS_USER}@${VPS_HOST}:/tmp/deploy-ebd-conecta-api.sh"
+      - name: Restore and build
+        run: dotnet build EBD-Conecta.slnx --configuration Release
 
-      - name: Deploy and verify
-        run: |
-          ssh -p "$VPS_PORT" -i ~/.ssh/vps_ed25519 "${VPS_USER}@${VPS_HOST}" \
-            "chmod 0755 /tmp/deploy-ebd-conecta-api.sh && bash /tmp/deploy-ebd-conecta-api.sh"
+      - name: Unit and integration tests
+        run: dotnet test EBD-Conecta.slnx --configuration Release --no-build
 
-          curl --fail --show-error --location \
-            https://lsee.leoapp.cloud/ebd-conecta/
+      - name: NuGet vulnerability scan
+        run: dotnet list EBD-Conecta.slnx package --vulnerable --include-transitive
+
+      - name: Install EF tool
+        run: dotnet tool install --global dotnet-ef --version 10.0.11
+
+      - name: Validate migration bundle
+        run: dotnet ef migrations bundle --project src/EBDConecta.Infrastructure/EBDConecta.Infrastructure.csproj --startup-project src/EBDConecta.Api/EBDConecta.Api.csproj --context EBDConectaDbContext --output migrations-bundle
+
+      - name: Install PWA dependencies
+        run: npm ci
+        working-directory: src/EBDConecta.Pwa
+
+      - name: PWA build and audit
+        run: |
+          npm run build
+          npm audit
+        working-directory: src/EBDConecta.Pwa

@@ -1,0 +1,35 @@
+# .NET
+**/bin/
+**/obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+TestResults/
+coverage/
+
+# Node.js
+node_modules/
+**/dist/
+.vite/
+.npm/
+
+# Environment and local credentials
+.env
+.env.*
+!.env.example
+ACESSOS_E_SENHAS.local.md
+**/*.pfx
+**/*.pem
+**/*.key
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Deployment artifacts
+*.tar.gz
+publish/
+migrations-bundle
