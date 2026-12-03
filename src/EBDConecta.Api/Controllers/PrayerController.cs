@@ -164,6 +164,35 @@ public sealed class PrayerController(EBDConectaDbContext db) : ControllerBase
         return Ok(participants);
     }
 
+    [HttpGet("/api/v1/doubts")]
+    [Authorize(Roles = "Admin,Teacher")]
+    public async Task<IActionResult> ListDoubts([FromHeader(Name = "X-Church-Id")] Guid churchId,
+        [FromQuery] Guid? classId,
+        CancellationToken cancellationToken)
+    {
+        var query = db.StudentDoubts.Where(x => x.ChurchId == churchId);
+        if (classId is Guid selectedClassId)
+            query = query.Where(x => x.ClassId == selectedClassId);
+
+        var doubts = await query
+            .OrderByDescending(x => x.CreatedAt)
+            .Select(x => new
+            {
+                x.Id,
+                x.ClassId,
+                x.LessonId,
+                x.Text,
+                x.IsAnonymous,
+                x.TeacherResponse,
+                x.AnsweredAt,
+                x.CreatedAt
+            })
+            .AsNoTracking()
+            .ToListAsync(cancellationToken);
+
+        return Ok(doubts);
+    }
+
     [HttpPost("/api/v1/doubts")]
     public async Task<IActionResult> CreateDoubt([FromHeader(Name = "X-Church-Id")] Guid churchId,
         [FromBody] CreateDoubtRequest request,
