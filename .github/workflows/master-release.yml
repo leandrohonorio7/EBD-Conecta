@@ -124,7 +124,7 @@ jobs:
           JWT__ISSUER=https://api.leoapp.cloud
           JWT__AUDIENCE=ebd-conecta-pwa
           JWT__SIGNINGKEY=${{ secrets.JWT_SIGNING_KEY }}
-          SEED_TEST_ACCOUNTS=true
+          SeedTestAccounts=true
           RELEASE_TAG=${GITHUB_SHA}
           ENV_EOF
           chmod 600 .env.release
