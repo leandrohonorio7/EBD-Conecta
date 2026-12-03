@@ -1,0 +1,318 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EBD Viva — Home do Aluno</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3B5BDB',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DDE1FF',
+        'on-primary-container': '#001355',
+        'primary-soft': '#F0EFFF',
+        'primary-dark': '#0736BA',
+        'amber-gold': '#F59F00',
+        'on-amber-gold': '#2A1800',
+        'amber-container': '#FFEEDE',
+        'on-amber-container': '#462A00',
+        'presence-green': '#2F9E44',
+        'on-presence-green': '#242424',
+        'presence-container': '#EBFBEE',
+        'on-presence-container': '#002106',
+        'pastoral-orange': '#F76707',
+        'on-pastoral-orange': '#2D2D2D',
+        'pastoral-container': '#FFF4E6',
+        'on-pastoral-container': '#462A00',
+        'whatsapp-green': '#25D366',
+        'on-whatsapp-green': '#002106',
+        'surface': '#F8F9FA',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#F0F1F2',
+        'on-surface': '#191C1D',
+        'on-surface-variant': '#5C5F60',
+        'outline': '#8F9192',
+        'outline-variant': '#E1E3E4',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Be Vietnam Pro"', 'sans-serif'],
+        'headline': ['"Be Vietnam Pro"', 'sans-serif'],
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Cabeçalho -->
+    <header class="px-lg pt-xl pb-md flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-md min-w-0">
+        <div class="w-11 h-11 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-headline text-title-md shrink-0">
+          LM
+        </div>
+        <div class="flex flex-col min-w-0">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface truncate">
+            Olá, Lucas!
+          </h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">
+            Igreja Central • Turma Jovens
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-col items-end gap-xs shrink-0">
+        <div class="flex items-center gap-xs">
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-amber-container text-on-amber-container font-label text-label-md tabular-nums">
+            <span class="material-symbols-outlined text-amber-gold text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+            <span data-design-text-token="label-md">9 dias</span>
+          </span>
+        </div>
+        <a href="../5._chamada_r_pida_professor/code.html" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-surface-card border border-outline-variant text-on-surface-variant font-label text-label-sm hover:text-primary hover:border-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">swap_horiz</span>
+          <span data-design-text-token="label-sm">Modo Professor</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-1 px-lg pb-24 flex flex-col gap-xl">
+
+      <!-- Card Principal (gradiente azul-índigo) -->
+      <section class="rounded-lg p-xl bg-gradient-to-br from-primary to-primary-dark text-on-primary shadow-md flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-sm">
+          <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-on-primary/15 text-on-primary font-label text-label-sm">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-sm">Devocional de Quarta • 3 min</span>
+          </span>
+        </div>
+
+        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-primary text-balance">
+          Ouvintes ou praticantes?
+        </h2>
+
+        <div class="flex flex-col gap-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-primary-container">3 de 6 dias concluídos</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary tabular-nums">50%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-on-primary/20 overflow-hidden">
+            <div class="h-full w-1/2 rounded-full bg-amber-gold"></div>
+          </div>
+        </div>
+
+        <a href="../3._li_o_da_semana/code.html" class="mt-xs w-full inline-flex items-center justify-center gap-sm px-lg py-md rounded-md bg-surface-card text-primary font-label text-label-lg shadow-sm hover:bg-primary-soft active:scale-[0.98] transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Ler Devocional (+20 XP)</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </section>
+
+      <!-- Seção Jornada da Semana -->
+      <section class="flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">
+            Jornada da Semana
+          </h2>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+            Lição 04
+          </span>
+        </div>
+
+        <div class="flex flex-col gap-md">
+          <!-- Item 1: Concluído -->
+          <article class="bg-surface-card rounded-lg p-lg shadow-[0_2px_10px_rgba(25,28,29,0.05)] border border-outline-variant/60 flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md min-w-0">
+              <div class="w-10 h-10 rounded-full bg-presence-container text-presence-green flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">
+                  Ler texto base (Tiago 2)
+                </h3>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-presence-container tabular-nums">
+                  Concluído • +15 XP
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 2: Quiz -->
+          <article class="bg-surface-card rounded-lg p-lg shadow-[0_2px_10px_rgba(25,28,29,0.05)] border border-outline-variant/60 flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md min-w-0">
+              <div class="w-10 h-10 rounded-full bg-amber-container text-amber-gold flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">quiz</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">
+                  Quiz da Lição 04
+                </h3>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                  5 perguntas rápidas
+                </span>
+              </div>
+            </div>
+            <a href="../4._quiz_interativo/code.html" data-component-id="button-amber" data-component-type="button" data-component-variant="secondary" class="shrink-0 inline-flex items-center justify-center px-lg py-sm rounded-full bg-amber-gold text-on-amber-gold font-label text-label-md shadow-sm hover:opacity-90 active:scale-[0.98] transition-opacity duration-state-change">
+              <span data-design-text-token="label-md">Jogar (+50 XP)</span>
+            </a>
+          </article>
+
+          <!-- Item 3: Enviar dúvida -->
+          <button type="button" onclick="openDoubtModal()" class="w-full text-left bg-surface-card rounded-lg p-lg shadow-[0_2px_10px_rgba(25,28,29,0.05)] border border-outline-variant/60 flex items-center justify-between gap-md hover:border-primary transition-colors duration-state-change">
+            <div class="flex items-center gap-md min-w-0">
+              <div class="w-10 h-10 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">chat_bubble_outline</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">
+                  Enviar dúvida para a aula de domingo
+                </h3>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">
+                  +10 XP
+                </span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-outline shrink-0" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Card Ranking das Turmas -->
+      <section class="bg-surface-card rounded-lg p-lg shadow-[0_2px_10px_rgba(25,28,29,0.05)] border border-outline-variant/60 flex items-center justify-between gap-md">
+        <div class="flex items-center gap-md">
+          <div class="w-11 h-11 rounded-md bg-amber-container text-amber-gold flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">emoji_events</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+              Ranking das Turmas
+            </span>
+            <p data-design-text-token="title-md" class="font-headline text-title-md text-on-surface tabular-nums">
+              2º lugar • Turma Jovens — 1.420 XP esta semana
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Barra de navegação inferior fixa (Aluno) -->
+    <nav aria-label="Navegação do aluno" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-surface-card border-t border-outline-variant px-lg py-sm grid grid-cols-4 gap-xs">
+      <a href="../2._home_do_aluno/code.html" aria-current="page" class="flex flex-col items-center justify-center gap-xs py-xs text-primary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Início</span>
+      </a>
+      <a href="../3._li_o_da_semana/code.html" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu_book</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Lições</span>
+      </a>
+      <button type="button" onclick="showToast(&#39;Turma Jovens • 2º lugar com 1.420 XP&#39;)" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">groups</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Turma</span>
+      </button>
+      <button type="button" onclick="showToast(&#39;Lucas M. • Ofensiva de 9 dias&#39;)" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Perfil</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal de Dúvida -->
+  <div id="doubt-modal" class="hidden fixed inset-0 z-50 bg-on-surface/50 flex items-end sm:items-center justify-center p-lg">
+    <div class="bg-surface-card rounded-lg p-xl w-full max-w-md flex flex-col gap-md shadow-lg">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-title-lg text-on-surface">Enviar dúvida ao professor</h2>
+        <button type="button" onclick="closeDoubtModal()" aria-label="Fechar" class="text-on-surface-variant">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <textarea id="doubt-input" rows="3" placeholder="Escreva sua pergunta sobre Tiago 2..." class="w-full rounded-md bg-surface border border-outline-variant p-md font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"></textarea>
+      <button type="button" onclick="submitDoubt()" class="w-full py-md rounded-md bg-primary text-on-primary font-label text-label-lg">
+        Enviar dúvida (+10 XP)
+      </button>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-on-surface text-surface-card px-lg py-sm rounded-full font-label text-label-md shadow-md whitespace-nowrap"></div>
+
+  <script>
+    function openDoubtModal() {
+      document.getElementById('doubt-modal').classList.remove('hidden');
+    }
+    function closeDoubtModal() {
+      document.getElementById('doubt-modal').classList.add('hidden');
+    }
+    function submitDoubt() {
+      closeDoubtModal();
+      showToast('Dúvida enviada para o professor! +10 XP');
+    }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+  </script>
+
+
+</body></html>

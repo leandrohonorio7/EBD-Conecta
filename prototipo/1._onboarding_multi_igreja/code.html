@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EBD Viva — Conecte-se à sua Escola Bíblica</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3B5BDB',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DDE1FF',
+        'on-primary-container': '#001355',
+        'primary-soft': '#F0EFFF',
+        'primary-dark': '#0736BA',
+        'amber-gold': '#F59F00',
+        'on-amber-gold': '#2A1800',
+        'amber-container': '#FFEEDE',
+        'on-amber-container': '#462A00',
+        'presence-green': '#2F9E44',
+        'on-presence-green': '#242424',
+        'presence-container': '#EBFBEE',
+        'on-presence-container': '#002106',
+        'pastoral-orange': '#F76707',
+        'on-pastoral-orange': '#2D2D2D',
+        'pastoral-container': '#FFF4E6',
+        'on-pastoral-container': '#462A00',
+        'whatsapp-green': '#25D366',
+        'on-whatsapp-green': '#002106',
+        'surface': '#F8F9FA',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#F0F1F2',
+        'on-surface': '#191C1D',
+        'on-surface-variant': '#5C5F60',
+        'outline': '#8F9192',
+        'outline-variant': '#E1E3E4',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Be Vietnam Pro"', 'sans-serif'],
+        'headline': ['"Be Vietnam Pro"', 'sans-serif'],
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col justify-between px-lg py-2xl max-w-md mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Topo e Saudação -->
+    <header class="flex flex-col items-center text-center gap-lg pt-lg">
+      <!-- Ícone estilizado de Bíblia aberta com brilho azul e dourado -->
+      <div class="relative flex items-center justify-center w-24 h-24 rounded-xl bg-primary-soft border border-primary-container shadow-sm">
+        <div class="absolute -top-1.5 -right-1.5 w-7 h-7 rounded-full bg-amber-container flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-amber-gold text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+        </div>
+        <svg width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M26 14C21 10.5 13 9.5 7 11V38C13 36.5 21 37.5 26 41C31 37.5 39 36.5 45 38V11C39 9.5 31 10.5 26 14Z" fill="#FFFFFF" stroke="#3B5BDB" stroke-width="2.5" stroke-linejoin="round"></path>
+          <path d="M26 14V41" stroke="#3B5BDB" stroke-width="2.5" stroke-linecap="round"></path>
+          <path d="M12 17.5C15.5 16.8 19.5 17.3 22 18.8" stroke="#3B5BDB" stroke-width="2" stroke-linecap="round"></path>
+          <path d="M12 23.5C15.5 22.8 19.5 23.3 22 24.8" stroke="#93A6FF" stroke-width="2" stroke-linecap="round"></path>
+          <path d="M30 18.8C32.5 17.3 36.5 16.8 40 17.5" stroke="#3B5BDB" stroke-width="2" stroke-linecap="round"></path>
+          <path d="M30 24.8C32.5 23.3 36.5 22.8 40 23.5" stroke="#93A6FF" stroke-width="2" stroke-linecap="round"></path>
+          <path d="M26 4V7.5" stroke="#F59F00" stroke-width="2.5" stroke-linecap="round"></path>
+          <path d="M18.5 6.5L20.5 9" stroke="#F59F00" stroke-width="2.2" stroke-linecap="round"></path>
+          <path d="M33.5 6.5L31.5 9" stroke="#F59F00" stroke-width="2.2" stroke-linecap="round"></path>
+        </svg>
+      </div>
+
+      <div class="flex flex-col gap-sm">
+        <span class="inline-flex items-center justify-center self-center px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md">
+          EBD Viva
+        </span>
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-sm" class="font-display text-display-sm text-on-surface text-balance">
+          Conecte-se à sua Escola Bíblica
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty max-w-xs mx-auto">
+          Digite o código da sua igreja ou escaneie o QR Code para acessar sua turma.
+        </p>
+      </div>
+    </header>
+
+    <!-- Card branco central -->
+    <main class="my-xl">
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card rounded-lg p-xl shadow-[0_2px_12px_rgba(25,28,29,0.06)] border border-outline-variant/60 flex flex-col gap-lg">
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Código da igreja</span>
+          <input id="church-code" type="text" placeholder="Ex: EBD-4829" aria-describedby="church-code-hint" class="w-full px-lg py-md rounded-md bg-surface border border-outline-variant font-mono text-mono-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none uppercase transition-colors duration-state-change">
+          <span id="church-code-hint" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            Código disponível com o secretário ou professor da EBD.
+          </span>
+        </label>
+
+        <a href="../2._home_do_aluno/code.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-sm px-xl py-md rounded-md bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-primary-dark active:scale-[0.98] transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Entrar na minha Igreja</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
+
+        <div class="flex items-center gap-md">
+          <div class="h-px flex-1 bg-outline-variant"></div>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">ou</span>
+          <div class="h-px flex-1 bg-outline-variant"></div>
+        </div>
+
+        <button type="button" onclick="openQrModal()" data-component-id="button-with-icon" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-sm px-lg py-md rounded-md bg-surface-card text-primary border border-outline-variant font-label text-label-lg hover:bg-primary-soft active:scale-[0.98] transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_camera</span>
+          <span data-design-text-token="label-lg">Escanear QR Code da Igreja</span>
+        </button>
+      </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="flex flex-col items-center gap-md text-center pb-sm">
+      <a href="../5._chamada_r_pida_professor/code.html" class="inline-flex items-center gap-xs px-lg py-sm rounded-full bg-surface-subtle text-on-surface font-label text-label-md hover:bg-primary-soft hover:text-primary transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">school</span>
+        <span data-design-text-token="label-md">Acesso Professor (Demo)</span>
+      </a>
+      <button type="button" onclick="showToast(&#39;Cadastro gratuito disponível para coordenadores de EBD.&#39;)" class="font-body text-body-sm text-primary hover:underline">
+        Cadastrar minha igreja gratuitamente
+      </button>
+    </footer>
+  </div>
+
+  <!-- Modal Simulado de QR Code -->
+  <div id="qr-modal" class="hidden fixed inset-0 z-50 bg-on-surface/50 flex items-center justify-center p-lg">
+    <div class="bg-surface-card rounded-lg p-xl w-full max-w-xs flex flex-col items-center text-center gap-lg shadow-lg">
+      <div class="w-40 h-40 rounded-lg bg-surface border-2 border-dashed border-primary flex flex-col items-center justify-center gap-sm">
+        <span class="material-symbols-outlined text-primary text-[40px]" aria-hidden="true">qr_code_scanner</span>
+        <span class="font-mono text-mono-md text-primary">EBD-4829</span>
+      </div>
+      <div class="flex flex-col gap-xs">
+        <h2 class="font-headline text-title-md text-on-surface">Igreja Central detectada</h2>
+        <p class="font-body text-body-sm text-on-surface-variant">Turma Jovens • Domingo 09h</p>
+      </div>
+      <div class="flex flex-col gap-sm w-full">
+        <a href="../2._home_do_aluno/code.html" class="w-full py-md rounded-md bg-primary text-on-primary font-label text-label-lg text-center">
+          Confirmar acesso
+        </a>
+        <button type="button" onclick="closeQrModal()" class="w-full py-sm rounded-md text-on-surface-variant font-label text-label-md">
+          Cancelar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-xl left-1/2 -translate-x-1/2 z-50 bg-on-surface text-surface-card px-lg py-sm rounded-full font-label text-label-md shadow-md whitespace-nowrap"></div>
+
+  <script>
+    function openQrModal() {
+      document.getElementById('qr-modal').classList.remove('hidden');
+    }
+    function closeQrModal() {
+      document.getElementById('qr-modal').classList.add('hidden');
+    }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+  </script>
+
+
+</body></html>

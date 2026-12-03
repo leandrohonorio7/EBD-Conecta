@@ -1,0 +1,391 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EBD Viva — Chamada Rápida (Professor)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3B5BDB',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DDE1FF',
+        'on-primary-container': '#001355',
+        'primary-soft': '#F0EFFF',
+        'primary-dark': '#0736BA',
+        'amber-gold': '#F59F00',
+        'on-amber-gold': '#2A1800',
+        'amber-container': '#FFEEDE',
+        'on-amber-container': '#462A00',
+        'presence-green': '#2F9E44',
+        'on-presence-green': '#242424',
+        'presence-container': '#EBFBEE',
+        'on-presence-container': '#002106',
+        'pastoral-orange': '#F76707',
+        'on-pastoral-orange': '#2D2D2D',
+        'pastoral-container': '#FFF4E6',
+        'on-pastoral-container': '#462A00',
+        'whatsapp-green': '#25D366',
+        'on-whatsapp-green': '#002106',
+        'surface': '#F8F9FA',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#F0F1F2',
+        'on-surface': '#191C1D',
+        'on-surface-variant': '#5C5F60',
+        'outline': '#8F9192',
+        'outline-variant': '#E1E3E4',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Be Vietnam Pro"', 'sans-serif'],
+        'headline': ['"Be Vietnam Pro"', 'sans-serif'],
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Cabeçalho -->
+    <header class="px-lg pt-xl pb-md flex flex-col gap-sm">
+      <div class="flex items-start justify-between gap-sm">
+        <div class="flex flex-col">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+            Chamada • Turma Jovens
+          </h1>
+          <div class="flex items-center gap-sm mt-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+              Dom, 06 Dez
+            </span>
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-presence-container text-on-presence-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-presence-green text-[14px]" aria-hidden="true">cloud_done</span>
+              <span data-design-text-token="label-sm">Salvo offline</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="flex flex-col items-end gap-xs shrink-0">
+          <a href="../2._home_do_aluno/code.html" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-surface-card border border-outline-variant text-on-surface-variant font-label text-label-sm hover:text-primary hover:border-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">swap_horiz</span>
+            <span data-design-text-token="label-sm">Modo Aluno</span>
+          </a>
+          <button type="button" onclick="openVisitorModal()" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-primary-soft text-primary font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-md">+ Visitante</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Conteúdo -->
+    <main class="flex-1 px-lg pb-40 flex flex-col gap-lg">
+
+      <!-- 3 mini-cards de resumo -->
+      <section class="grid grid-cols-3 gap-sm items-stretch">
+        <div class="bg-surface-card rounded-lg p-md shadow-[0_2px_10px_rgba(25,28,29,0.05)] border border-outline-variant/60 flex flex-col items-center text-center justify-center gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Presentes</span>
+          <span id="stat-present" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-presence-container tabular-nums">16/22</span>
+        </div>
+        <div class="bg-surface-card rounded-lg p-md shadow-[0_2px_10px_rgba(25,28,29,0.05)] border border-outline-variant/60 flex flex-col items-center text-center justify-center gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Visitantes</span>
+          <span id="stat-visitors" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-pastoral-container tabular-nums">2</span>
+        </div>
+        <div class="bg-surface-card rounded-lg p-md shadow-[0_2px_10px_rgba(25,28,29,0.05)] border border-outline-variant/60 flex flex-col items-center text-center justify-center gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Bíblias</span>
+          <span id="stat-bibles" data-design-text-token="title-lg" class="font-headline text-title-lg text-primary tabular-nums">13</span>
+        </div>
+      </section>
+
+      <!-- Campo de busca -->
+      <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex items-center">
+        <span class="sr-only">Buscar aluno</span>
+        <span aria-hidden="true" class="material-symbols-outlined absolute left-md text-outline text-[20px]">search</span>
+        <input id="student-search" type="search" oninput="filterStudents(this.value)" placeholder="Buscar aluno..." class="w-full pl-3xl pr-lg py-md rounded-md bg-surface-card border border-outline-variant font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change">
+      </label>
+
+      <!-- Lista de 6 alunos -->
+      <section id="student-list" class="flex flex-col gap-sm">
+
+        <!-- Aluno 1 -->
+        <article class="student-row bg-surface-card rounded-lg p-md shadow-[0_2px_10px_rgba(25,28,29,0.04)] border border-outline-variant/60 flex items-center justify-between gap-md" data-name="lucas mendes">
+          <div class="flex items-center gap-md min-w-0">
+            <div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-md shrink-0">LM</div>
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface truncate">Lucas Mendes</span>
+          </div>
+          <div class="flex items-center gap-sm shrink-0">
+            <button type="button" onclick="toggleBible(this)" aria-label="Bíblia trazida" data-active="true" class="w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">menu_book</span>
+            </button>
+            <button type="button" onclick="togglePresence(this)" aria-label="Marcar presença" data-present="true" class="w-9 h-9 rounded-full bg-presence-green text-on-presence-green flex items-center justify-center transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Aluno 2 -->
+        <article class="student-row bg-surface-card rounded-lg p-md shadow-[0_2px_10px_rgba(25,28,29,0.04)] border border-outline-variant/60 flex items-center justify-between gap-md" data-name="mariana silva">
+          <div class="flex items-center gap-md min-w-0">
+            <div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-md shrink-0">MS</div>
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface truncate">Mariana Silva</span>
+          </div>
+          <div class="flex items-center gap-sm shrink-0">
+            <button type="button" onclick="toggleBible(this)" aria-label="Bíblia trazida" data-active="true" class="w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">menu_book</span>
+            </button>
+            <button type="button" onclick="togglePresence(this)" aria-label="Marcar presença" data-present="true" class="w-9 h-9 rounded-full bg-presence-green text-on-presence-green flex items-center justify-center transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Aluno 3 (Visitante) -->
+        <article class="student-row bg-surface-card rounded-lg p-md shadow-[0_2px_10px_rgba(25,28,29,0.04)] border border-outline-variant/60 flex items-center justify-between gap-md" data-name="rafael costa visitante">
+          <div class="flex items-center gap-md min-w-0">
+            <div class="w-10 h-10 rounded-full bg-pastoral-container text-on-pastoral-container flex items-center justify-center font-label text-label-md shrink-0">RC</div>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface truncate">Rafael Costa</span>
+              <span class="self-start px-sm py-0.5 rounded-full bg-pastoral-container text-on-pastoral-container font-label text-label-sm">
+                Visitante
+              </span>
+            </div>
+          </div>
+          <div class="flex items-center gap-sm shrink-0">
+            <button type="button" onclick="toggleBible(this)" aria-label="Bíblia trazida" data-active="false" class="w-9 h-9 rounded-full bg-surface-subtle text-outline flex items-center justify-center transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">menu_book</span>
+            </button>
+            <button type="button" onclick="togglePresence(this)" aria-label="Marcar presença" data-present="true" class="w-9 h-9 rounded-full bg-presence-green text-on-presence-green flex items-center justify-center transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Aluno 4 -->
+        <article class="student-row bg-surface-card rounded-lg p-md shadow-[0_2px_10px_rgba(25,28,29,0.04)] border border-outline-variant/60 flex items-center justify-between gap-md" data-name="beatriz almeida">
+          <div class="flex items-center gap-md min-w-0">
+            <div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-md shrink-0">BA</div>
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface truncate">Beatriz Almeida</span>
+          </div>
+          <div class="flex items-center gap-sm shrink-0">
+            <button type="button" onclick="toggleBible(this)" aria-label="Bíblia trazida" data-active="true" class="w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">menu_book</span>
+            </button>
+            <button type="button" onclick="togglePresence(this)" aria-label="Marcar presença" data-present="true" class="w-9 h-9 rounded-full bg-presence-green text-on-presence-green flex items-center justify-center transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Aluno 5 (Ausente) -->
+        <article class="student-row bg-surface-card rounded-lg p-md shadow-[0_2px_10px_rgba(25,28,29,0.04)] border border-outline-variant/60 flex items-center justify-between gap-md" data-name="gabriel oliveira">
+          <div class="flex items-center gap-md min-w-0">
+            <div class="w-10 h-10 rounded-full bg-surface-subtle text-on-surface-variant flex items-center justify-center font-label text-label-md shrink-0">GO</div>
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface truncate">Gabriel Oliveira</span>
+          </div>
+          <div class="flex items-center gap-sm shrink-0">
+            <button type="button" onclick="toggleBible(this)" aria-label="Bíblia trazida" data-active="false" class="w-9 h-9 rounded-full bg-surface-subtle text-outline flex items-center justify-center transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">menu_book</span>
+            </button>
+            <button type="button" onclick="togglePresence(this)" aria-label="Marcar presença" data-present="false" class="w-9 h-9 rounded-full bg-surface-subtle text-outline flex items-center justify-center transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Aluno 6 -->
+        <article class="student-row bg-surface-card rounded-lg p-md shadow-[0_2px_10px_rgba(25,28,29,0.04)] border border-outline-variant/60 flex items-center justify-between gap-md" data-name="tiago pereira">
+          <div class="flex items-center gap-md min-w-0">
+            <div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-md shrink-0">TP</div>
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface truncate">Tiago Pereira</span>
+          </div>
+          <div class="flex items-center gap-sm shrink-0">
+            <button type="button" onclick="toggleBible(this)" aria-label="Bíblia trazida" data-active="false" class="w-9 h-9 rounded-full bg-surface-subtle text-outline flex items-center justify-center transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">menu_book</span>
+            </button>
+            <button type="button" onclick="togglePresence(this)" aria-label="Marcar presença" data-present="false" class="w-9 h-9 rounded-full bg-surface-subtle text-outline flex items-center justify-center transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+            </button>
+          </div>
+        </article>
+
+      </section>
+    </main>
+
+    <!-- Botão fixo acima da navegação -->
+    <div class="fixed bottom-16 left-1/2 -translate-x-1/2 w-full max-w-md z-20 px-lg py-sm bg-surface/95 border-t border-outline-variant/60">
+      <button id="finish-btn" type="button" onclick="showToast(&#39;Chamada finalizada e salva offline!&#39;)" class="w-full inline-flex items-center justify-center gap-sm px-xl py-md rounded-md bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-primary-dark active:scale-[0.98] transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">done_all</span>
+        <span id="finish-btn-text" data-design-text-token="label-lg">Finalizar Chamada (16 presentes)</span>
+      </button>
+    </div>
+
+    <!-- Barra de navegação inferior fixa (Professor) -->
+    <nav aria-label="Navegação do professor" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-surface-card border-t border-outline-variant px-lg py-sm grid grid-cols-4 gap-xs">
+      <a href="../5._chamada_r_pida_professor/code.html" aria-current="page" class="flex flex-col items-center justify-center gap-xs py-xs text-primary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">fact_check</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Chamada</span>
+      </a>
+      <button type="button" onclick="showToast(&#39;Guia do Professor • Lição 04&#39;)" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu_book</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Lições</span>
+      </button>
+      <a href="../6._cuidado_pastoral_professor/code.html" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">favorite_border</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Cuidado</span>
+      </a>
+      <button type="button" onclick="showToast(&#39;Prof. Daniel • Turma Jovens&#39;)" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Perfil</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal Visitante -->
+  <div id="visitor-modal" class="hidden fixed inset-0 z-50 bg-on-surface/50 flex items-end sm:items-center justify-center p-lg">
+    <div class="bg-surface-card rounded-lg p-xl w-full max-w-md flex flex-col gap-md shadow-lg">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-title-lg text-on-surface">Adicionar Visitante</h2>
+        <button type="button" onclick="closeVisitorModal()" aria-label="Fechar" class="text-on-surface-variant">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <input id="visitor-name" type="text" placeholder="Nome completo do visitante" class="w-full rounded-md bg-surface border border-outline-variant p-md font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+      <button type="button" onclick="addVisitor()" class="w-full py-md rounded-md bg-primary text-on-primary font-label text-label-lg">
+        Confirmar visitante
+      </button>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden fixed bottom-36 left-1/2 -translate-x-1/2 z-50 bg-on-surface text-surface-card px-lg py-sm rounded-full font-label text-label-md shadow-md whitespace-nowrap"></div>
+
+  <script>
+    let presentCount = 16;
+    let bibleCount = 13;
+    let visitorCount = 2;
+
+    function updateCounters() {
+      document.getElementById('stat-present').textContent = `${presentCount}/22`;
+      document.getElementById('stat-bibles').textContent = `${bibleCount}`;
+      document.getElementById('stat-visitors').textContent = `${visitorCount}`;
+      document.getElementById('finish-btn-text').textContent = `Finalizar Chamada (${presentCount} presentes)`;
+    }
+
+    function togglePresence(btn) {
+      const isPresent = btn.dataset.present === 'true';
+      btn.dataset.present = isPresent ? 'false' : 'true';
+      if (isPresent) {
+        btn.classList.remove('bg-presence-green', 'text-on-presence-green');
+        btn.classList.add('bg-surface-subtle', 'text-outline');
+        presentCount = Math.max(0, presentCount - 1);
+      } else {
+        btn.classList.remove('bg-surface-subtle', 'text-outline');
+        btn.classList.add('bg-presence-green', 'text-on-presence-green');
+        presentCount += 1;
+      }
+      updateCounters();
+    }
+
+    function toggleBible(btn) {
+      const isActive = btn.dataset.active === 'true';
+      btn.dataset.active = isActive ? 'false' : 'true';
+      if (isActive) {
+        btn.classList.remove('bg-primary-soft', 'text-primary');
+        btn.classList.add('bg-surface-subtle', 'text-outline');
+        bibleCount = Math.max(0, bibleCount - 1);
+      } else {
+        btn.classList.remove('bg-surface-subtle', 'text-outline');
+        btn.classList.add('bg-primary-soft', 'text-primary');
+        bibleCount += 1;
+      }
+      updateCounters();
+    }
+
+    function filterStudents(query) {
+      const q = query.toLowerCase().trim();
+      document.querySelectorAll('.student-row').forEach(row => {
+        row.style.display = row.dataset.name.includes(q) ? 'flex' : 'none';
+      });
+    }
+
+    function openVisitorModal() {
+      document.getElementById('visitor-modal').classList.remove('hidden');
+    }
+    function closeVisitorModal() {
+      document.getElementById('visitor-modal').classList.add('hidden');
+    }
+    function addVisitor() {
+      visitorCount += 1;
+      presentCount += 1;
+      updateCounters();
+      closeVisitorModal();
+      showToast('Visitante registrado na chamada!');
+    }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2500);
+    }
+  </script>
+
+
+</body></html>

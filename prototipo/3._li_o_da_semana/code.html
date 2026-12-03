@@ -1,0 +1,314 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EBD Viva — Lição da Semana</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3B5BDB',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DDE1FF',
+        'on-primary-container': '#001355',
+        'primary-soft': '#F0EFFF',
+        'primary-dark': '#0736BA',
+        'amber-gold': '#F59F00',
+        'on-amber-gold': '#2A1800',
+        'amber-container': '#FFEEDE',
+        'on-amber-container': '#462A00',
+        'presence-green': '#2F9E44',
+        'on-presence-green': '#242424',
+        'presence-container': '#EBFBEE',
+        'on-presence-container': '#002106',
+        'pastoral-orange': '#F76707',
+        'on-pastoral-orange': '#2D2D2D',
+        'pastoral-container': '#FFF4E6',
+        'on-pastoral-container': '#462A00',
+        'whatsapp-green': '#25D366',
+        'on-whatsapp-green': '#002106',
+        'surface': '#F8F9FA',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#F0F1F2',
+        'on-surface': '#191C1D',
+        'on-surface-variant': '#5C5F60',
+        'outline': '#8F9192',
+        'outline-variant': '#E1E3E4',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Be Vietnam Pro"', 'sans-serif'],
+        'headline': ['"Be Vietnam Pro"', 'sans-serif'],
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Cabeçalho Contextual -->
+    <header class="sticky top-0 z-20 bg-surface/95 border-b border-outline-variant/60 px-lg py-md flex items-center justify-between gap-sm">
+      <a href="../2._home_do_aluno/code.html" aria-label="Voltar para Início" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-card border border-outline-variant text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back_ios_new</span>
+      </a>
+
+      <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">
+        Lição 04 • Jovens
+      </h1>
+
+      <button type="button" onclick="toggleFontSize()" aria-label="Ajustar tamanho da fonte" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-card border border-outline-variant text-on-surface font-headline text-label-lg hover:bg-primary-soft hover:text-primary transition-colors duration-state-change">
+        Aa
+      </button>
+    </header>
+
+    <!-- Conteúdo -->
+    <main class="flex-1 px-lg pt-lg pb-40 flex flex-col gap-lg">
+
+      <!-- Card de capa azul-índigo -->
+      <section class="rounded-lg p-xl bg-gradient-to-br from-primary to-primary-dark text-on-primary shadow-md flex flex-col gap-sm">
+        <span class="self-start inline-flex items-center gap-xs px-md py-xs rounded-full bg-on-primary/15 text-on-primary font-label text-label-sm">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">calendar_today</span>
+          <span data-design-text-token="label-sm">Domingo, 06 Dez</span>
+        </span>
+        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-primary text-balance">
+          Fé que se vê na prática
+        </h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-primary-container">
+          Texto base: Tiago 2:14-26
+        </p>
+      </section>
+
+      <!-- Card Texto Bíblico Integrado -->
+      <article class="bg-surface-card rounded-lg p-lg shadow-[0_2px_10px_rgba(25,28,29,0.05)] border border-outline-variant/60 flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">auto_stories</span>
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">
+              Texto Bíblico Integrado
+            </h3>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Tiago 2:14-17</span>
+        </div>
+
+        <blockquote id="bible-text" class="font-body text-body-lg text-on-surface leading-relaxed text-pretty border-l-2 border-primary pl-md">
+          &#34;De que adianta, meus irmãos, alguém dizer que tem fé, se não tem obras? Acaso a fé pode salvá-lo? Se um irmão ou uma irmã estiver necessitando de roupas e do alimento de cada dia e um de vocês lhe disser: &#39;Vá em paz, aqueça-se e alimente-se até satisfazer-se&#39;, sem porém lhe dar nada, de que adianta isso? Assim também a fé, por si só, se não for acompanhada de obras, está morta.&#34;
+        </blockquote>
+
+        <button type="button" onclick="showToast(&#39;Abrindo capítulo completo: Tiago 2 (NVI)&#39;)" class="self-start inline-flex items-center gap-xs font-label text-label-md text-primary hover:underline">
+          <span>Ler capítulo completo (NVI)</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+        </button>
+      </article>
+
+      <!-- Card Resumo da Lição -->
+      <article class="bg-surface-card rounded-lg p-lg shadow-[0_2px_10px_rgba(25,28,29,0.05)] border border-outline-variant/60 flex flex-col gap-md">
+        <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">
+          Resumo da Lição
+        </h3>
+        <div id="summary-text" class="flex flex-col gap-sm font-body text-body-md text-on-surface-variant text-pretty">
+          <p>
+            Tiago não coloca fé e obras em oposição; pelo contrário, ele mostra que a fé viva sempre produz frutos visíveis no amor ao próximo.
+          </p>
+          <p>
+            Quando a igreja cuida das necessidades reais ao seu redor, o evangelho se torna palpável na escola, no trabalho e na família.
+          </p>
+        </div>
+        <ul class="flex flex-col gap-sm pt-xs">
+          <li class="flex items-start gap-sm">
+            <span class="material-symbols-outlined text-primary text-[18px] mt-0.5 shrink-0" aria-hidden="true">check</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">A salvação é pela graça, e as obras são a evidência dessa nova vida.</span>
+          </li>
+          <li class="flex items-start gap-sm">
+            <span class="material-symbols-outlined text-primary text-[18px] mt-0.5 shrink-0" aria-hidden="true">check</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Empatia sem atitude concreta não reflete o coração de Cristo.</span>
+          </li>
+          <li class="flex items-start gap-sm">
+            <span class="material-symbols-outlined text-primary text-[18px] mt-0.5 shrink-0" aria-hidden="true">check</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Pequenos gestos diários fortalecem o testemunho da turma.</span>
+          </li>
+        </ul>
+      </article>
+
+      <!-- Card de destaque: Desafio Prático da Semana -->
+      <article class="rounded-lg p-lg bg-primary-soft border border-primary/40 flex flex-col gap-md">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">flag</span>
+          <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-primary-container">
+            Desafio Prático da Semana
+          </h3>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-primary-container text-pretty">
+          Escolha uma pessoa da sua rotina esta semana para ajudar de forma concreta.
+        </p>
+        <button id="challenge-btn" type="button" onclick="acceptChallenge()" class="w-full inline-flex items-center justify-center gap-sm px-lg py-md rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">task_alt</span>
+          <span id="challenge-btn-text" data-design-text-token="label-lg">Marcar desafio como aceito</span>
+        </button>
+      </article>
+
+    </main>
+
+    <!-- Rodapé fixo acima da navegação -->
+    <div class="fixed bottom-16 left-1/2 -translate-x-1/2 w-full max-w-md z-20 px-lg py-sm bg-surface/95 border-t border-outline-variant/60">
+      <button type="button" onclick="openDoubtModal()" class="w-full inline-flex items-center justify-center gap-sm px-lg py-md rounded-md bg-surface-card border border-primary text-primary font-label text-label-lg hover:bg-primary-soft transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat_bubble_outline</span>
+        <span data-design-text-token="label-lg">Enviar uma dúvida para o professor</span>
+      </button>
+    </div>
+
+    <!-- Barra de navegação inferior fixa (Aluno) -->
+    <nav aria-label="Navegação do aluno" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-surface-card border-t border-outline-variant px-lg py-sm grid grid-cols-4 gap-xs">
+      <a href="../2._home_do_aluno/code.html" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Início</span>
+      </a>
+      <a href="../3._li_o_da_semana/code.html" aria-current="page" class="flex flex-col items-center justify-center gap-xs py-xs text-primary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">menu_book</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Lições</span>
+      </a>
+      <button type="button" onclick="showToast(&#39;Turma Jovens • 2º lugar com 1.420 XP&#39;)" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">groups</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Turma</span>
+      </button>
+      <button type="button" onclick="showToast(&#39;Lucas M. • Ofensiva de 9 dias&#39;)" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Perfil</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal Dúvida -->
+  <div id="doubt-modal" class="hidden fixed inset-0 z-50 bg-on-surface/50 flex items-end sm:items-center justify-center p-lg">
+    <div class="bg-surface-card rounded-lg p-xl w-full max-w-md flex flex-col gap-md shadow-lg">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-title-lg text-on-surface">Enviar dúvida para o professor</h2>
+        <button type="button" onclick="closeDoubtModal()" aria-label="Fechar" class="text-on-surface-variant">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <textarea rows="3" placeholder="Qual sua dúvida sobre a Lição 04?" class="w-full rounded-md bg-surface border border-outline-variant p-md font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"></textarea>
+      <button type="button" onclick="submitDoubt()" class="w-full py-md rounded-md bg-primary text-on-primary font-label text-label-lg">
+        Enviar para aula de domingo
+      </button>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden fixed bottom-36 left-1/2 -translate-x-1/2 z-50 bg-on-surface text-surface-card px-lg py-sm rounded-full font-label text-label-md shadow-md whitespace-nowrap"></div>
+
+  <script>
+    let largeFont = false;
+    function toggleFontSize() {
+      largeFont = !largeFont;
+      const bible = document.getElementById('bible-text');
+      const summary = document.getElementById('summary-text');
+      if (largeFont) {
+        bible.classList.remove('text-body-lg');
+        bible.classList.add('text-title-lg');
+        summary.classList.remove('text-body-md');
+        summary.classList.add('text-body-lg');
+        showToast('Fonte ampliada para leitura');
+      } else {
+        bible.classList.remove('text-title-lg');
+        bible.classList.add('text-body-lg');
+        summary.classList.remove('text-body-lg');
+        summary.classList.add('text-body-md');
+        showToast('Fonte no tamanho padrão');
+      }
+    }
+
+    let accepted = false;
+    function acceptChallenge() {
+      accepted = !accepted;
+      const btn = document.getElementById('challenge-btn');
+      const txt = document.getElementById('challenge-btn-text');
+      if (accepted) {
+        btn.classList.remove('bg-primary', 'text-on-primary');
+        btn.classList.add('bg-presence-container', 'text-on-presence-container', 'border', 'border-presence-green');
+        txt.textContent = 'Desafio aceito! (+15 XP)';
+      } else {
+        btn.classList.add('bg-primary', 'text-on-primary');
+        btn.classList.remove('bg-presence-container', 'text-on-presence-container', 'border', 'border-presence-green');
+        txt.textContent = 'Marcar desafio como aceito';
+      }
+    }
+
+    function openDoubtModal() {
+      document.getElementById('doubt-modal').classList.remove('hidden');
+    }
+    function closeDoubtModal() {
+      document.getElementById('doubt-modal').classList.add('hidden');
+    }
+    function submitDoubt() {
+      closeDoubtModal();
+      showToast('Dúvida enviada para o professor!');
+    }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2500);
+    }
+  </script>
+
+
+</body></html>
