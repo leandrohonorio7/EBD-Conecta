@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
+  base: '/ebd-conecta/',
   plugins: [
     react(),
     tailwindcss(),
@@ -17,10 +18,11 @@ export default defineConfig({
         theme_color: '#3154c9',
         background_color: '#f8fafc',
         display: 'standalone',
-        start_url: '/',
+        start_url: '/ebd-conecta/',
+        scope: '/ebd-conecta/',
         icons: [
           {
-            src: '/pwa-icon.svg',
+            src: 'pwa-icon.svg',
             sizes: 'any',
             type: 'image/svg+xml',
             purpose: 'any maskable'

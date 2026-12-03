@@ -59,13 +59,17 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 
 builder.Services.AddAuthorization();
 builder.Services.AddScoped<PasswordHasher>();
+builder.Services.AddScoped<DatabaseSeeder>();
 builder.Services.AddSingleton<TokenService>();
 
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("EbdConectaWeb", policy =>
         policy
-            .WithOrigins("http://localhost:5173", "https://app.leoapp.cloud")
+            .WithOrigins(
+                "http://localhost:5173",
+                "https://app.leoapp.cloud",
+                "https://lsee.leoapp.cloud")
             .AllowAnyHeader()
             .AllowAnyMethod());
 });
@@ -94,8 +98,18 @@ if (!string.IsNullOrWhiteSpace(redisConnection))
 
 var app = builder.Build();
 
+var seedTestAccounts = app.Configuration.GetValue<bool>("SeedTestAccounts");
+if (!app.Environment.IsEnvironment("Testing")
+    && (app.Environment.IsDevelopment() || seedTestAccounts))
+{
+    using var scope = app.Services.CreateScope();
+    var seeder = scope.ServiceProvider.GetRequiredService<DatabaseSeeder>();
+    await seeder.SeedAsync();
+}
+
 app.UseSerilogRequestLogging();
 app.UseExceptionHandler();
+app.UseCors("EbdConectaWeb");
 app.UseMiddleware<ApiMetadataMiddleware>();
 
 app.UseSwagger();
@@ -105,7 +119,6 @@ app.UseSwaggerUI(options =>
     options.SwaggerEndpoint("/swagger/v1/swagger.json", "EBD-Conecta API v1");
 });
 
-app.UseCors("EbdConectaWeb");
 if (!app.Environment.IsEnvironment("Testing"))
 {
     app.UseHttpsRedirection();

@@ -11,7 +11,8 @@ public sealed class ApiMetadataMiddleware(RequestDelegate next)
     public async Task InvokeAsync(HttpContext context)
     {
         var path = context.Request.Path.Value ?? string.Empty;
-        if (!path.StartsWith("/api/v1/", StringComparison.OrdinalIgnoreCase)
+        if (HttpMethods.IsOptions(context.Request.Method)
+            || !path.StartsWith("/api/v1/", StringComparison.OrdinalIgnoreCase)
             || path.Equals("/api/v1/health", StringComparison.OrdinalIgnoreCase)
             || path.Equals("/api/v1/meta", StringComparison.OrdinalIgnoreCase))
         {
@@ -50,7 +51,8 @@ public sealed class ApiMetadataMiddleware(RequestDelegate next)
             return;
         }
 
-        if (context.Request.Method is "POST" or "PUT" or "PATCH" or "DELETE")
+        var authSessionPath = path.StartsWith("/api/v1/auth/", StringComparison.OrdinalIgnoreCase);
+        if (!authSessionPath && context.Request.Method is "POST" or "PUT" or "PATCH" or "DELETE")
         {
             var idempotencyKey = context.Request.Headers["Idempotency-Key"].ToString();
             if (!Guid.TryParse(idempotencyKey, out _))
