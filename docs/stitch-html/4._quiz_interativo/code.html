@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="pt-BR"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EBD Viva â€” Quiz da LiÃ§Ã£o 04</title>
+  <title>EBD Viva — Quiz da Lição 04</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -135,12 +135,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </span>
     </header>
 
-    <!-- Pergunta e OpÃ§Ãµes -->
+    <!-- Pergunta e Opções -->
     <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
       <section class="bg-surface rounded-lg p-gutter-xl shadow-sm border border-outline-variant/60 flex flex-col gap-gutter-md">
-        <span class="self-start px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container text-label-md">LiÃ§Ã£o 04 â€¢ Tiago</span>
+        <span class="self-start px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container text-label-md">Lição 04 • Tiago</span>
         <h1 id="questionText" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface text-balance">
-          Qual Ã© o principal argumento de Tiago ao comparar fÃ© e obras?
+          Qual é o principal argumento de Tiago ao comparar fé e obras?
         </h1>
       </section>
 
@@ -148,14 +148,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <button type="button" onclick="selectOption(0)" class="quiz-opt w-full text-left p-gutter-lg rounded-lg bg-surface border border-outline-variant shadow-sm flex items-center justify-between gap-gutter-md hover:bg-surface-container-low transition-colors">
           <div class="flex items-center gap-gutter-md">
             <span class="w-8 h-8 rounded-full bg-surface-container text-on-surface font-headline text-label-lg flex items-center justify-center shrink-0">A</span>
-            <span data-design-text-token="body-md" class="text-body-md text-on-surface">As obras substituem a fÃ© para alcanÃ§ar a graÃ§a.</span>
+            <span data-design-text-token="body-md" class="text-body-md text-on-surface">As obras substituem a fé para alcançar a graça.</span>
           </div>
         </button>
 
         <button type="button" onclick="selectOption(1)" class="quiz-opt w-full text-left p-gutter-lg rounded-lg bg-success-container border-2 border-success shadow-sm flex items-center justify-between gap-gutter-md transition-colors">
           <div class="flex items-center gap-gutter-md">
             <span class="w-8 h-8 rounded-full bg-on-success-container text-surface font-headline text-label-lg flex items-center justify-center shrink-0">B</span>
-            <span data-design-text-token="title-md" class="text-title-md text-on-success-container">A fÃ© verdadeira se comprova naturalmente atravÃ©s das obras.</span>
+            <span data-design-text-token="title-md" class="text-title-md text-on-success-container">A fé verdadeira se comprova naturalmente através das obras.</span>
           </div>
           <span class="material-symbols-outlined text-on-success-container text-[22px] shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
         </button>
@@ -163,14 +163,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <button type="button" onclick="selectOption(2)" class="quiz-opt w-full text-left p-gutter-lg rounded-lg bg-surface border border-outline-variant shadow-sm flex items-center justify-between gap-gutter-md hover:bg-surface-container-low transition-colors">
           <div class="flex items-center gap-gutter-md">
             <span class="w-8 h-8 rounded-full bg-surface-container text-on-surface font-headline text-label-lg flex items-center justify-center shrink-0">C</span>
-            <span data-design-text-token="body-md" class="text-body-md text-on-surface">Apenas lÃ­deres da igreja precisam praticar boas obras.</span>
+            <span data-design-text-token="body-md" class="text-body-md text-on-surface">Apenas líderes da igreja precisam praticar boas obras.</span>
           </div>
         </button>
 
         <button type="button" onclick="selectOption(3)" class="quiz-opt w-full text-left p-gutter-lg rounded-lg bg-surface border border-outline-variant shadow-sm flex items-center justify-between gap-gutter-md hover:bg-surface-container-low transition-colors">
           <div class="flex items-center gap-gutter-md">
             <span class="w-8 h-8 rounded-full bg-surface-container text-on-surface font-headline text-label-lg flex items-center justify-center shrink-0">D</span>
-            <span data-design-text-token="body-md" class="text-body-md text-on-surface">FÃ© e obras sÃ£o caminhos completamente separados.</span>
+            <span data-design-text-token="body-md" class="text-body-md text-on-surface">Fé e obras são caminhos completamente separados.</span>
           </div>
         </button>
       </div>
@@ -183,12 +183,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="material-symbols-outlined text-on-success-container text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
           <div>
             <p id="feedbackTitle" data-design-text-token="title-md" class="text-title-md text-on-success-container">Resposta correta! +30 XP para a Turma Jovens</p>
-            <p id="feedbackRef" data-design-text-token="label-md" class="text-label-md text-on-success-container">ReferÃªncia: Tiago 2:17-18</p>
+            <p id="feedbackRef" data-design-text-token="label-md" class="text-label-md text-on-success-container">Referência: Tiago 2:17-18</p>
           </div>
         </div>
       </div>
       <button id="nextBtn" type="button" onclick="nextQuestion()" class="w-full min-h-[48px] px-5 py-3 rounded-md bg-on-success-container text-surface font-body flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
-        <span data-design-text-token="label-lg" class="text-label-lg">PrÃ³xima Pergunta</span>
+        <span data-design-text-token="label-lg" class="text-label-lg">Próxima Pergunta</span>
         <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
       </button>
     </footer>
@@ -202,19 +202,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         document.getElementById('progressLabel').textContent = '4 de 5';
         document.getElementById('progressBar').style.width = '80%';
         document.getElementById('xpCounter').textContent = '+120 XP';
-        document.getElementById('questionText').textContent = 'Qual personagem do Antigo Testamento Tiago cita como exemplo de fÃ© ativa?';
+        document.getElementById('questionText').textContent = 'Qual personagem do Antigo Testamento Tiago cita como exemplo de fé ativa?';
         const texts = [
-          'Davi, ao tocar harpa no palÃ¡cio.',
-          'AbraÃ£o, ao confiar plenamente em Deus.',
-          'SalomÃ£o, ao construir o templo.',
-          'Jonas, ao fugir para TÃ¡rsis.'
+          'Davi, ao tocar harpa no palácio.',
+          'Abraão, ao confiar plenamente em Deus.',
+          'Salomão, ao construir o templo.',
+          'Jonas, ao fugir para Társis.'
         ];
         const btns = document.querySelectorAll('.quiz-opt');
         btns.forEach((b, i) => {
           const spans = b.querySelectorAll('span');
           spans[1].textContent = texts[i];
         });
-        document.getElementById('feedbackRef').textContent = 'ReferÃªncia: Tiago 2:21-23';
+        document.getElementById('feedbackRef').textContent = 'Referência: Tiago 2:21-23';
       } else {
         window.location.href = '../2._home_do_aluno/code.html';
       }

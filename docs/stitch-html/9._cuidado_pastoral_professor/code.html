@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="pt-BR"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EBD Viva â€” Cuidado Pastoral</title>
+  <title>EBD Viva — Cuidado Pastoral</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -114,7 +114,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </head>
 <body class="bg-background text-on-background font-body antialiased">
   <div class="min-h-[884px] max-w-md mx-auto flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
-    <!-- CabeÃ§alho -->
+    <!-- Cabeçalho -->
     <header class="bg-surface px-page-margin pt-gutter-lg pb-gutter-md border-b border-outline-variant/60 flex flex-col gap-gutter-md sticky top-0 z-30">
       <div class="flex items-center justify-between">
         <div>
@@ -132,7 +132,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span data-design-text-token="label-lg" class="text-label-lg">Alertas (3)</span>
         </button>
         <button role="tab" aria-selected="false" onclick="document.getElementById(&#39;duvidasSection&#39;).scrollIntoView({behavior:&#39;smooth&#39;})" class="min-h-[40px] px-3 py-2 rounded-sm text-on-surface-variant hover:text-on-surface">
-          <span data-design-text-token="label-lg" class="text-label-lg">DÃºvidas (4)</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">Dúvidas (4)</span>
         </button>
       </div>
     </header>
@@ -142,7 +142,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="rounded-lg p-gutter-lg bg-pastoral-container border border-pastoral/30 flex items-start gap-gutter-md">
         <span class="material-symbols-outlined text-on-pastoral-container text-[22px] mt-0.5 shrink-0" aria-hidden="true">notifications_active</span>
         <p data-design-text-token="body-md" class="text-body-md text-on-pastoral-container">
-          Alunos ausentes hÃ¡ 2 ou mais domingos. Envie uma mensagem acolhedora.
+          Alunos ausentes há 2 ou mais domingos. Envie uma mensagem acolhedora.
         </p>
       </div>
 
@@ -156,7 +156,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <h2 data-design-text-token="title-md" class="text-title-md text-on-surface">Pedro Oliveira</h2>
               </div>
             </div>
-            <span class="px-2.5 py-1 rounded-full bg-pastoral-container text-on-pastoral-container text-label-md">Ausente hÃ¡ 2 domingos</span>
+            <span class="px-2.5 py-1 rounded-full bg-pastoral-container text-on-pastoral-container text-label-md">Ausente há 2 domingos</span>
           </div>
           <div class="flex items-center justify-between gap-2 pt-2 border-t border-outline-variant/50">
             <button type="button" onclick="openWaModal(&#39;Pedro Oliveira&#39;)" class="flex-1 min-h-[44px] px-4 py-2.5 rounded-md bg-whatsapp text-on-whatsapp flex items-center justify-center gap-1.5 hover:opacity-90">
@@ -177,7 +177,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <h2 data-design-text-token="title-md" class="text-title-md text-on-surface">Julia Lima</h2>
               </div>
             </div>
-            <span class="px-2.5 py-1 rounded-full bg-pastoral-container text-on-pastoral-container text-label-md">Ausente hÃ¡ 2 domingos</span>
+            <span class="px-2.5 py-1 rounded-full bg-pastoral-container text-on-pastoral-container text-label-md">Ausente há 2 domingos</span>
           </div>
           <div class="flex items-center justify-between gap-2 pt-2 border-t border-outline-variant/50">
             <button type="button" onclick="openWaModal(&#39;Julia Lima&#39;)" class="flex-1 min-h-[44px] px-4 py-2.5 rounded-md bg-whatsapp text-on-whatsapp flex items-center justify-center gap-1.5 hover:opacity-90">
@@ -191,17 +191,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </article>
       </section>
 
-      <!-- SeÃ§Ã£o Inferior: DÃºvidas enviadas para domingo -->
+      <!-- Seção Inferior: Dúvidas enviadas para domingo -->
       <section id="duvidasSection" class="flex flex-col gap-gutter-md pt-gutter-sm">
-        <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">DÃºvidas enviadas para domingo</h2>
+        <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Dúvidas enviadas para domingo</h2>
 
         <article class="bg-surface rounded-lg p-gutter-lg shadow-sm border border-outline-variant/60 flex flex-col gap-gutter-md">
           <div class="flex items-center justify-between">
-            <span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant text-label-md">AnÃ´nimo</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant text-label-md">Anônimo</span>
             <span data-design-text-token="label-md" class="text-label-md text-on-surface-variant">Hoje</span>
           </div>
           <p data-design-text-token="body-md" class="text-body-md text-on-surface">
-            Como saber se estou ajudando por amor verdadeiro ou sÃ³ por obrigaÃ§Ã£o?
+            Como saber se estou ajudando por amor verdadeiro ou só por obrigação?
           </p>
           <button type="button" onclick="markAnswered(this)" class="self-start min-h-[40px] px-4 py-2 rounded-md bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors">
             <span data-design-text-token="label-md" class="text-label-md">Marcar como respondida</span>
@@ -214,7 +214,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span data-design-text-token="label-md" class="text-label-md text-on-surface-variant">Ontem</span>
           </div>
           <p data-design-text-token="body-md" class="text-body-md text-on-surface">
-            Paulo e Tiago se contradizem sobre fÃ© e obras ou falam de Ã¢ngulos diferentes?
+            Paulo e Tiago se contradizem sobre fé e obras ou falam de ângulos diferentes?
           </p>
           <button type="button" onclick="markAnswered(this)" class="self-start min-h-[40px] px-4 py-2 rounded-md bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors">
             <span data-design-text-token="label-md" class="text-label-md">Marcar como respondida</span>
@@ -223,8 +223,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
     </main>
 
-    <!-- NavegaÃ§Ã£o Inferior Fixa (Professor) -->
-    <nav aria-label="NavegaÃ§Ã£o do Professor" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-surface border-t border-outline-variant z-40">
+    <!-- Navegação Inferior Fixa (Professor) -->
+    <nav aria-label="Navegação do Professor" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-surface border-t border-outline-variant z-40">
       <div class="grid grid-cols-4 h-16">
         <a href="../8._chamada_r_pida_professor/code.html" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
           <span class="material-symbols-outlined text-[22px]" aria-hidden="true">fact_check</span>
@@ -232,7 +232,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </a>
         <a href="../3._li_o_da_semana/code.html" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
           <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu_book</span>
-          <span data-design-text-token="label-md" class="text-label-md">LiÃ§Ãµes</span>
+          <span data-design-text-token="label-md" class="text-label-md">Lições</span>
         </a>
         <a href="../9._cuidado_pastoral_professor/code.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 text-primary">
           <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
@@ -263,18 +263,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <script>
     function openWaModal(name) {
-      document.getElementById('waPreview').textContent = `Oi ${name}! Sentimos sua falta na Turma Jovens neste domingo. Tudo bem por aÃ­? Estamos orando por vocÃª!`;
+      document.getElementById('waPreview').textContent = `Oi ${name}! Sentimos sua falta na Turma Jovens neste domingo. Tudo bem por aí? Estamos orando por você!`;
       document.getElementById('waModal').classList.remove('hidden');
     }
     function closeWaModal() { document.getElementById('waModal').classList.add('hidden'); }
     function markContacted(btn) {
-      btn.querySelector('span').textContent = 'Contatado âœ“';
+      btn.querySelector('span').textContent = 'Contatado ✓';
       btn.classList.remove('text-primary');
       btn.classList.add('text-on-success-container');
     }
     function markAnswered(btn) {
       btn.className = 'self-start min-h-[40px] px-4 py-2 rounded-md bg-success-container text-on-success-container';
-      btn.querySelector('span').textContent = 'Respondida âœ“';
+      btn.querySelector('span').textContent = 'Respondida ✓';
     }
   </script>
 

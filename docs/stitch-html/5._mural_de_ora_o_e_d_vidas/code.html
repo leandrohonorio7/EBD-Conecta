@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="pt-BR"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EBD Viva â€” Turma Jovens</title>
+  <title>EBD Viva — Turma Jovens</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -114,28 +114,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </head>
 <body class="bg-background text-on-background font-body antialiased">
   <div class="min-h-[884px] max-w-md mx-auto flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
-    <!-- CabeÃ§alho com Abas Segmentadas -->
+    <!-- Cabeçalho com Abas Segmentadas -->
     <header class="bg-surface px-page-margin pt-gutter-lg pb-gutter-md border-b border-outline-variant/60 flex flex-col gap-gutter-md sticky top-0 z-30">
       <div class="flex items-center justify-between">
         <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Turma Jovens</h1>
         <span data-design-text-token="label-md" class="text-label-md text-on-surface-variant">22 membros</span>
       </div>
 
-      <div role="tablist" aria-label="SeÃ§Ãµes da turma" class="grid grid-cols-2 p-1 rounded-md bg-surface-container">
+      <div role="tablist" aria-label="Seções da turma" class="grid grid-cols-2 p-1 rounded-md bg-surface-container">
         <button role="tab" id="tabOracao" aria-selected="true" aria-controls="panelOracao" onclick="switchTab(&#39;oracao&#39;)" class="min-h-[40px] px-3 py-2 rounded-sm bg-surface text-primary shadow-sm transition-colors duration-state-change">
-          <span data-design-text-token="label-lg" class="text-label-lg">Mural de OraÃ§Ã£o</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">Mural de Oração</span>
         </button>
         <button role="tab" id="tabDuvidas" aria-selected="false" aria-controls="panelDuvidas" onclick="switchTab(&#39;duvidas&#39;)" class="min-h-[40px] px-3 py-2 rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
-          <span data-design-text-token="label-lg" class="text-label-lg">DÃºvidas da Aula</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">Dúvidas da Aula</span>
         </button>
       </div>
     </header>
 
     <main class="flex-1 px-page-margin py-gutter-lg pb-24 flex flex-col gap-gutter-lg">
-      <!-- Painel 1: Mural de OraÃ§Ã£o -->
+      <!-- Painel 1: Mural de Oração -->
       <div id="panelOracao" role="tabpanel" aria-labelledby="tabOracao" class="flex flex-col gap-gutter-lg">
         <button type="button" onclick="openModal(&#39;prayerModal&#39;)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-[48px] px-5 py-3 rounded-md bg-primary text-on-primary flex items-center justify-center gap-2 hover:bg-primary-dark transition-colors">
-          <span data-design-text-token="label-lg" class="text-label-lg">+ Deixar pedido de oraÃ§Ã£o ou gratidÃ£o</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">+ Deixar pedido de oração ou gratidão</span>
         </button>
 
         <div id="prayerFeed" class="flex flex-col gap-gutter-md">
@@ -145,16 +145,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="flex items-center gap-gutter-sm">
                 <img src="https://lh3.googleusercontent.com/aida/ALJJyrASZRgVpv0aOogBYT38nXqNHS47WX_QiX05_jpttyN8Gs-w4PFQBDS1-iaa4-3n6Pn2afGarVj6v01_MmL2AQoe4xqUEA7nTZhV4LqocgNswf66qu0MO3GnvH_ZzpQeUJ6G-rEgIqb69KXX5SGCwfDnisdGoXtGHw1XBNwLb7VKXHoaPYN4yKIQBLSqwCdMBi4t3vsxWWWblQJYmqyYnmMd7VlGoOTjyCwPucm4_KJQCFvg" alt="Avatar de Ana Paula" class="w-9 h-9 rounded-full object-cover">
                 <div>
-                  <h2 data-design-text-token="title-md" class="text-title-md text-on-surface">Ana Paula â€¢ HÃ¡ 2h</h2>
+                  <h2 data-design-text-token="title-md" class="text-title-md text-on-surface">Ana Paula • Há 2h</h2>
                 </div>
               </div>
               <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container text-label-md">Pedido</span>
             </header>
-            <p data-design-text-token="body-md" class="text-body-md text-on-surface">Orem pela cirurgia da minha mÃ£e nesta sexta-feira.</p>
+            <p data-design-text-token="body-md" class="text-body-md text-on-surface">Orem pela cirurgia da minha mãe nesta sexta-feira.</p>
             <footer class="pt-2 border-t border-outline-variant/50">
               <button type="button" onclick="togglePray(this, 12)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-primary text-on-primary text-label-md tabular-nums">
                 <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">volunteer_activism</span>
-                <span>Estou orando por vocÃª (12)</span>
+                <span>Estou orando por você (12)</span>
               </button>
             </footer>
           </article>
@@ -165,12 +165,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="flex items-center gap-gutter-sm">
                 <img src="https://lh3.googleusercontent.com/aida/ALJJyrAv6-iFaO6u7ZBeGeZDSKVx3tSS1SQH2CY4Aw4YKQDCyT0DkpBifiUCWfNnCQcLpqP8WiwnsAqyB4jllJ-kklrv1OBW9VXXaq1rNh0-9ElRpgz_71nAo4GC84lPRuWJyLdsRY3omyZqDPp-DS7QQBjxqM6Iz2ihP1TVfR4ZxRMG2qCzHIvlo903MpLNXbZcOTZspAY66ia61nfC79akYTZJpgyjILx_p-Wxpr4ZqBzolmg2Ibg" alt="Avatar de Mateus R." class="w-9 h-9 rounded-full object-cover">
                 <div>
-                  <h2 data-design-text-token="title-md" class="text-title-md text-on-surface">Mateus R. â€¢ Ontem</h2>
+                  <h2 data-design-text-token="title-md" class="text-title-md text-on-surface">Mateus R. • Ontem</h2>
                 </div>
               </div>
-              <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container text-label-md">GratidÃ£o</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container text-label-md">Gratidão</span>
             </header>
-            <p data-design-text-token="body-md" class="text-body-md text-on-surface">Consegui o emprego que estÃ¡vamos orando!</p>
+            <p data-design-text-token="body-md" class="text-body-md text-on-surface">Consegui o emprego que estávamos orando!</p>
             <footer class="pt-2 border-t border-outline-variant/50">
               <button type="button" onclick="toggleCelebrate(this, 18)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-success-container text-on-success-container text-label-md tabular-nums hover:opacity-90">
                 <span class="material-symbols-outlined text-[18px]" aria-hidden="true">celebration</span>
@@ -185,7 +185,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="flex items-center gap-gutter-sm">
                 <img src="https://lh3.googleusercontent.com/aida/ALJJyrAV-dAG8xPf7jw88AcxLh1oCwfNlbpze5nDvzLpAblLHYSIG27YZEmm-gyqvvCJKE9L2TOYt6a5-6xZe2mOOsDG2eCUrynpMf497G-c3hB35zPrmxnBaRyBLA6okzhDjp563YYyBNvnueasy4KoTMPBOW7Sa1xhYIRISTpknkmIfhg3hN4wMw9MTPYDhG1GDvn1KQJQtn0--HAuQpGe6GREenrHi2N_PPSMopFCIHtVjAFjhrc" alt="Avatar de Lucas" class="w-9 h-9 rounded-full object-cover">
                 <div>
-                  <h2 data-design-text-token="title-md" class="text-title-md text-on-surface">Lucas S. â€¢ HÃ¡ 2 dias</h2>
+                  <h2 data-design-text-token="title-md" class="text-title-md text-on-surface">Lucas S. • Há 2 dias</h2>
                 </div>
               </div>
               <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container text-label-md">Pedido</span>
@@ -194,33 +194,33 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <footer class="pt-2 border-t border-outline-variant/50">
               <button type="button" onclick="togglePray(this, 7)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-surface-container-low text-on-surface text-label-md tabular-nums hover:bg-primary-container hover:text-on-primary-container">
                 <span class="material-symbols-outlined text-[18px]" aria-hidden="true">volunteer_activism</span>
-                <span>Estou orando por vocÃª (7)</span>
+                <span>Estou orando por você (7)</span>
               </button>
             </footer>
           </article>
         </div>
 
-        <!-- PrÃ©via discreta da aba DÃºvidas -->
+        <!-- Prévia discreta da aba Dúvidas -->
         <section class="bg-surface-container-low rounded-lg p-gutter-lg border border-outline-variant/60 flex flex-col gap-gutter-sm">
-          <p data-design-text-token="label-md" class="text-label-md text-on-surface-variant">Caixinha de DÃºvidas</p>
+          <p data-design-text-token="label-md" class="text-label-md text-on-surface-variant">Caixinha de Dúvidas</p>
           <button type="button" onclick="switchTab(&#39;duvidas&#39;)" class="w-full min-h-[44px] px-4 py-2.5 rounded-md bg-surface border border-outline-variant text-primary flex items-center justify-center gap-2 hover:bg-primary-container/30">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help_outline</span>
-            <span data-design-text-token="label-lg" class="text-label-lg">Enviar pergunta anÃ´nima para o professor responder no domingo</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Enviar pergunta anônima para o professor responder no domingo</span>
           </button>
         </section>
       </div>
 
-      <!-- Painel 2: DÃºvidas da Aula (oculto inicialmente) -->
+      <!-- Painel 2: Dúvidas da Aula (oculto inicialmente) -->
       <div id="panelDuvidas" role="tabpanel" aria-labelledby="tabDuvidas" class="hidden flex-col gap-gutter-lg">
         <section class="bg-surface rounded-lg p-gutter-lg shadow-sm border border-outline-variant/60 flex flex-col gap-gutter-md">
-          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Caixinha de DÃºvidas</h2>
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Caixinha de Dúvidas</h2>
           <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">
-            Envie sua dÃºvida sobre Tiago 2 ou qualquer tema bÃ­blico. VocÃª pode escolher enviar de forma anÃ´nima.
+            Envie sua dúvida sobre Tiago 2 ou qualquer tema bíblico. Você pode escolher enviar de forma anônima.
           </p>
           <textarea id="questionInput" rows="3" placeholder="Escreva sua pergunta para domingo..." class="w-full p-3 rounded-md bg-surface-container-low border border-outline-variant text-body-md text-on-surface focus:bg-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary outline-none"></textarea>
           <label class="flex items-center gap-2">
             <input type="checkbox" checked class="rounded text-primary focus:ring-primary">
-            <span data-design-text-token="body-md" class="text-body-md text-on-surface">Enviar como anÃ´nimo</span>
+            <span data-design-text-token="body-md" class="text-body-md text-on-surface">Enviar como anônimo</span>
           </label>
           <button type="button" onclick="sendQuestion()" class="w-full min-h-[48px] px-5 py-3 rounded-md bg-primary text-on-primary">
             <span data-design-text-token="label-lg" class="text-label-lg">Enviar pergunta ao professor</span>
@@ -229,16 +229,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </main>
 
-    <!-- NavegaÃ§Ã£o Inferior Fixa (Aluno) -->
-    <nav aria-label="NavegaÃ§Ã£o do Aluno" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-surface border-t border-outline-variant z-40">
+    <!-- Navegação Inferior Fixa (Aluno) -->
+    <nav aria-label="Navegação do Aluno" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-surface border-t border-outline-variant z-40">
       <div class="grid grid-cols-4 h-16">
         <a href="../2._home_do_aluno/code.html" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
           <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
-          <span data-design-text-token="label-md" class="text-label-md">InÃ­cio</span>
+          <span data-design-text-token="label-md" class="text-label-md">Início</span>
         </a>
         <a href="../3._li_o_da_semana/code.html" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
           <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu_book</span>
-          <span data-design-text-token="label-md" class="text-label-md">LiÃ§Ãµes</span>
+          <span data-design-text-token="label-md" class="text-label-md">Lições</span>
         </a>
         <a href="../5._mural_de_ora_o_e_d_vidas/code.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 text-primary">
           <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">groups</span>
@@ -256,7 +256,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <div id="prayerModal" class="hidden fixed inset-0 z-50 bg-on-surface/60 flex items-end sm:items-center justify-center p-4" role="dialog" aria-modal="true">
     <div class="w-full max-w-sm bg-surface rounded-xl p-gutter-xl shadow-lg flex flex-col gap-gutter-md">
       <div class="flex items-center justify-between">
-        <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Novo pedido ou gratidÃ£o</h2>
+        <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Novo pedido ou gratidão</h2>
         <button type="button" onclick="closeModal(&#39;prayerModal&#39;)" aria-label="Fechar" class="w-9 h-9 rounded-full bg-surface-container-low flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">close</span></button>
       </div>
       <textarea id="prayerText" rows="3" placeholder="Compartilhe com sua turma..." class="w-full p-3 rounded-md bg-surface-container-low border border-outline-variant text-body-md text-on-surface focus-visible:ring-2 focus-visible:ring-primary outline-none"></textarea>
@@ -289,11 +289,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (active) {
         btn.classList.remove('bg-primary', 'text-on-primary');
         btn.classList.add('bg-surface-container-low', 'text-on-surface');
-        btn.querySelector('span:last-child').textContent = `Estou orando por vocÃª (${count - 1})`;
+        btn.querySelector('span:last-child').textContent = `Estou orando por você (${count - 1})`;
       } else {
         btn.classList.add('bg-primary', 'text-on-primary');
         btn.classList.remove('bg-surface-container-low', 'text-on-surface');
-        btn.querySelector('span:last-child').textContent = `Estou orando por vocÃª (${count + 1})`;
+        btn.querySelector('span:last-child').textContent = `Estou orando por você (${count + 1})`;
       }
     }
     function toggleCelebrate(btn, count) {
