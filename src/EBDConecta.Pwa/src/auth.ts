@@ -9,6 +9,7 @@ export type AuthUser = {
   id: string
   displayName: string
   email: string
+  photoUrl?: string | null
   memberships: Membership[]
 }
 

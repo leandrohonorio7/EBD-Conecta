@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
-import { ArrowRight, BookOpen, House, LogOut, MessageCircle, UserRound, Users } from 'lucide-react'
-import { apiRequest, clearSession, getSession, saveSession, type AuthSession } from './auth'
+import { ArrowRight, BookOpen, Heart, House, LogOut, MessageCircle, ThumbsUp, UserRound, Users } from 'lucide-react'
+import { apiRequest, clearSession, getApiBaseUrl, getSession, saveSession, type AuthSession } from './auth'
 import { queueAttendance, syncPendingAttendance, type OfflineAttendanceItem } from './offlineAttendance'
 
 const navItems = [
@@ -423,8 +423,17 @@ function LessonPage() {
   )
 }
 
+type PrayerPost = {
+  id: string
+  kind: number
+  text: string
+  isAnonymous: boolean
+  author: { name?: string | null; photoUrl?: string | null }
+  reactions: { likeCount: number; prayingCount: number; currentUserReaction?: number | null }
+}
+
 function PrayerPage() {
-  const [posts, setPosts] = useState<Array<{ id: string; kind: number; text: string; isAnonymous: boolean }>>([])
+  const [posts, setPosts] = useState<PrayerPost[]>([])
   const [text, setText] = useState('')
   const [kind, setKind] = useState<'Prayer' | 'Gratitude'>('Prayer')
   const [anonymous, setAnonymous] = useState(false)
@@ -435,6 +444,34 @@ function PrayerPage() {
   }
 
   useEffect(() => { loadPosts() }, [])
+
+  async function setReaction(postId: string, type: 0 | 1) {
+    try {
+      await apiRequest(`/api/v1/prayers/${postId}/reaction`, { method: 'PUT', body: JSON.stringify({ type }) })
+      await loadPosts()
+    } catch (failure) {
+      setMessage(failure instanceof Error ? failure.message : 'Erro ao reagir')
+    }
+  }
+
+  async function removeReaction(postId: string) {
+    try {
+      await apiRequest(`/api/v1/prayers/${postId}/reaction`, { method: 'DELETE' })
+      await loadPosts()
+    } catch (failure) {
+      setMessage(failure instanceof Error ? failure.message : 'Erro ao remover reação')
+    }
+  }
+
+  async function openParticipants(postId: string) {
+    try {
+      const participants = await apiRequest<Array<{ userId: string; displayName: string; photoUrl?: string | null; type: number }>>(`/api/v1/prayers/${postId}/reactions`)
+      const names = participants.map(participant => `${participant.displayName}${participant.type === 1 ? ' (Em oração)' : ' (Curtir)'}`).join('\n')
+      window.alert(names || 'Ninguém interagiu ainda.')
+    } catch (failure) {
+      setMessage(failure instanceof Error ? failure.message : 'Erro ao carregar participantes')
+    }
+  }
 
   async function submit(event: FormEvent) {
     event.preventDefault()
@@ -460,8 +497,32 @@ function PrayerPage() {
           <label className="mt-3 flex items-center gap-2 text-sm"><input type="checkbox" checked={anonymous} onChange={event => setAnonymous(event.target.checked)} /> Enviar anonimamente</label>
           <button type="submit" className="mt-3 h-11 w-full rounded-md bg-indigo-700 font-semibold text-white">Publicar</button>
         </form>
-        <div className="mt-4 grid gap-2">
-          {posts.map(post => <article key={post.id} className="rounded-lg border border-slate-200 bg-white p-4"><p className="text-xs font-semibold text-indigo-700">{post.kind === 1 ? 'GratidÃ£o' : 'Pedido de oraÃ§Ã£o'}</p><p className="mt-2 text-sm">{post.text}</p></article>)}
+        <div className="mt-4 grid gap-3">
+          {posts.map(post => (
+            <article key={post.id} className="rounded-lg border border-slate-200 bg-white p-4">
+              <div className="flex items-center gap-3">
+                {!post.isAnonymous && post.author.photoUrl
+                  ? <img src={`${getApiBaseUrl()}${post.author.photoUrl}`} alt="" className="h-10 w-10 rounded-full object-cover" />
+                  : <div className="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-100 text-indigo-700"><UserRound size={20} /></div>}
+                <div>
+                  <p className="text-xs font-semibold text-indigo-700">{post.kind === 1 ? 'Gratidão' : 'Pedido de oração'}</p>
+                  <p className="text-sm font-semibold">{post.isAnonymous ? 'Público anônimo' : post.author.name ?? 'Membro da igreja'}</p>
+                </div>
+              </div>
+              <p className="mt-3 text-sm leading-6">{post.text}</p>
+              <div className="mt-4 flex items-center gap-2 border-t border-slate-100 pt-3">
+                <button type="button" onClick={() => post.reactions.currentUserReaction === 0 ? removeReaction(post.id) : setReaction(post.id, 0)} className={`flex h-10 items-center gap-2 rounded-md px-3 text-sm font-semibold ${post.reactions.currentUserReaction === 0 ? 'bg-indigo-700 text-white' : 'bg-slate-100 text-slate-700'}`}>
+                  <ThumbsUp size={17} /> Curtir <span>{post.reactions.likeCount}</span>
+                </button>
+                <button type="button" onClick={() => post.reactions.currentUserReaction === 1 ? removeReaction(post.id) : setReaction(post.id, 1)} className={`flex h-10 items-center gap-2 rounded-md px-3 text-sm font-semibold ${post.reactions.currentUserReaction === 1 ? 'bg-rose-600 text-white' : 'bg-slate-100 text-slate-700'}`}>
+                  <Heart size={17} /> Em oração <span>{post.reactions.prayingCount}</span>
+                </button>
+              </div>
+              {(post.reactions.likeCount + post.reactions.prayingCount) > 0 && (
+                <button type="button" onClick={() => openParticipants(post.id)} className="mt-3 text-sm font-semibold text-indigo-700">Ver quem interagiu</button>
+              )}
+            </article>
+          ))}
         </div>
       </PageShell>
       <BottomNavigation />
@@ -470,10 +531,20 @@ function PrayerPage() {
 }
 
 function StorePage() {
+  const session = getSession()
   const [rewards, setRewards] = useState<Array<{ id: string; name: string; description?: string; xpCost: number; stock: number }>>([])
   const [message, setMessage] = useState('')
+  const [photoUrl, setPhotoUrl] = useState(session?.user.photoUrl ?? null)
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null)
+  const [uploading, setUploading] = useState(false)
+  const [quizHistory, setQuizHistory] = useState<Array<{ attemptId: string; quizId: string; correctCount: number; totalCount: number; points: number; submittedAt: string }>>([])
 
-  useEffect(() => { apiRequest<Array<{ id: string; name: string; description?: string; xpCost: number; stock: number }>>('/api/v1/rewards').then(setRewards).catch(failure => setMessage(failure instanceof Error ? failure.message : 'Erro ao carregar loja')) }, [])
+  useEffect(() => {
+    apiRequest<Array<{ id: string; name: string; description?: string; xpCost: number; stock: number }>>('/api/v1/rewards').then(setRewards).catch(failure => setMessage(failure instanceof Error ? failure.message : 'Erro ao carregar loja'))
+    apiRequest<Array<{ attemptId: string; quizId: string; correctCount: number; totalCount: number; points: number; submittedAt: string }>>('/api/v1/quizzes/history')
+      .then(setQuizHistory)
+      .catch(() => setQuizHistory([]))
+  }, [])
 
   async function redeem(rewardId: string) {
     try {
@@ -482,13 +553,187 @@ function StorePage() {
     } catch (failure) { setMessage(failure instanceof Error ? failure.message : 'Erro ao resgatar') }
   }
 
+  async function uploadPhoto(file: File) {
+    if (file.size > 2 * 1024 * 1024) {
+      setMessage('Selecione uma imagem de até 2 MB.')
+      return
+    }
+    setUploading(true)
+    setMessage('')
+    try {
+      const form = new FormData()
+      form.append('file', file)
+      const result = await apiRequest<{ photoUrl: string }>('/api/v1/profile/photo', { method: 'POST', body: form })
+      setPhotoUrl(result.photoUrl)
+      setPreviewUrl(null)
+      if (session) {
+        saveSession({ ...session, user: { ...session.user, photoUrl: result.photoUrl } })
+      }
+      setMessage('Foto atualizada.')
+    } catch (failure) {
+      setMessage(failure instanceof Error ? failure.message : 'Erro ao enviar foto')
+    } finally {
+      setUploading(false)
+    }
+  }
+
+  async function removePhoto() {
+    setUploading(true)
+    setMessage('')
+    try {
+      await apiRequest('/api/v1/profile/photo', { method: 'DELETE' })
+      setPhotoUrl(null)
+      setPreviewUrl(null)
+      if (session) saveSession({ ...session, user: { ...session.user, photoUrl: null } })
+      setMessage('Foto removida.')
+    } catch (failure) {
+      setMessage(failure instanceof Error ? failure.message : 'Erro ao remover foto')
+    } finally {
+      setUploading(false)
+    }
+  }
+
   return (
     <>
       <PageShell title="Perfil e loja" eyebrow="Saldo de XP">
-        {message && <p className="mb-3 rounded-md bg-indigo-50 p-3 text-sm">{message}</p>}
+        {message && <p className="mb-3 rounded-md bg-indigo-50 p-3 text-sm" role="status">{message}</p>}
+        {session && (
+          <section className="mb-5 rounded-lg border border-slate-200 bg-white p-4">
+            <div className="flex items-center gap-4">
+              {previewUrl || photoUrl
+                ? <img src={previewUrl ?? `${getApiBaseUrl()}${photoUrl}`} alt={`Foto de ${session.user.displayName}`} className="h-20 w-20 rounded-full object-cover" />
+                : <div className="flex h-20 w-20 items-center justify-center rounded-full bg-indigo-100 text-indigo-700"><UserRound size={36} /></div>}
+              <div className="min-w-0 flex-1">
+                <h2 className="truncate font-bold">{session.user.displayName}</h2>
+                <p className="mt-1 truncate text-sm text-slate-500">{session.user.email}</p>
+              </div>
+            </div>
+            <div className="mt-4 flex gap-2">
+              <label className="flex h-10 cursor-pointer items-center justify-center rounded-md bg-indigo-700 px-3 text-sm font-semibold text-white">
+                {uploading ? 'Aguarde...' : 'Alterar foto'}
+                <input type="file" accept="image/jpeg,image/png,image/webp" className="hidden" disabled={uploading} onChange={event => {
+                  const file = event.target.files?.[0]
+                  if (!file) return
+                  setPreviewUrl(URL.createObjectURL(file))
+                  void uploadPhoto(file)
+                }} />
+              </label>
+              {photoUrl && <button type="button" disabled={uploading} onClick={removePhoto} className="h-10 rounded-md border border-slate-200 px-3 text-sm font-semibold text-slate-600">Remover</button>}
+            </div>
+          </section>
+        )}
+        {quizHistory.length > 0 && (
+          <section className="mb-5 rounded-lg border border-slate-200 bg-white p-4">
+            <h2 className="font-bold">Histórico de quizzes</h2>
+            <div className="mt-3 grid gap-2">
+              {quizHistory.slice(0, 5).map(item => (
+                <article key={item.attemptId} className="flex items-center justify-between rounded-md bg-slate-50 px-3 py-2 text-sm">
+                  <span>{item.correctCount}/{item.totalCount} acertos</span>
+                  <strong className="text-indigo-700">{item.points} XP</strong>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+        <h2 className="mb-3 font-bold">Loja da turma</h2>
         <div className="grid gap-3">
           {rewards.map(reward => <article key={reward.id} className="rounded-lg border border-slate-200 bg-white p-4"><h2 className="font-bold">{reward.name}</h2>{reward.description && <p className="mt-1 text-sm text-slate-500">{reward.description}</p>}<div className="mt-3 flex items-center justify-between"><span className="text-sm font-semibold text-indigo-700">{reward.xpCost} XP</span><button type="button" onClick={() => redeem(reward.id)} className="rounded-md bg-amber-500 px-3 py-2 text-sm font-bold">Resgatar</button></div></article>)}
         </div>
+      </PageShell>
+      <BottomNavigation />
+    </>
+  )
+}
+
+function QuizPage() {
+  const [quizzes, setQuizzes] = useState<Array<{ id: string; title: string; lessonId: string }>>([])
+  const [selectedId, setSelectedId] = useState('')
+  const [quiz, setQuiz] = useState<{ id: string; title: string; questions: Array<{ id: string; prompt: string; options: string[]; bibleReference: string; points: number }> } | null>(null)
+  const [answers, setAnswers] = useState<Record<string, number>>({})
+  const [result, setResult] = useState<{ correct: number; total: number; points: number; alreadySubmitted: boolean } | null>(null)
+  const [message, setMessage] = useState('')
+  const [loading, setLoading] = useState(false)
+
+  useEffect(() => {
+    apiRequest<Array<{ id: string; title: string; lessonId: string }>>('/api/v1/quizzes')
+      .then(items => {
+        setQuizzes(items)
+        if (items.length) setSelectedId(items[0].id)
+      })
+      .catch(failure => setMessage(failure instanceof Error ? failure.message : 'Erro ao carregar quizzes'))
+  }, [])
+
+  useEffect(() => {
+    if (!selectedId) return
+    setQuiz(null)
+    setAnswers({})
+    setResult(null)
+    apiRequest<{ id: string; title: string; questions: Array<{ id: string; prompt: string; options: string[]; bibleReference: string; points: number }> }>(`/api/v1/quizzes/${selectedId}`)
+      .then(setQuiz)
+      .catch(failure => setMessage(failure instanceof Error ? failure.message : 'Erro ao carregar quiz'))
+  }, [selectedId])
+
+  async function submit() {
+    if (!quiz) return
+    if (quiz.questions.some(question => answers[question.id] === undefined)) {
+      setMessage('Responda todas as perguntas.')
+      return
+    }
+    setLoading(true)
+    setMessage('')
+    try {
+      const result = await apiRequest<{ correct: number; total: number; points: number; alreadySubmitted: boolean }>('/api/v1/quizzes/submit', {
+        method: 'POST',
+        body: JSON.stringify({ quizId: quiz.id, attemptId: crypto.randomUUID(), answers: quiz.questions.map(question => answers[question.id]) })
+      })
+      setResult(result)
+    } catch (failure) {
+      setMessage(failure instanceof Error ? failure.message : 'Erro ao enviar respostas')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return (
+    <>
+      <PageShell title="Quiz da lição" eyebrow="Aprendizagem bíblica">
+        {message && <p className="mb-3 rounded-md bg-red-50 p-3 text-sm text-red-700">{message}</p>}
+        {quizzes.length > 0 && (
+          <label className="block text-sm font-semibold" htmlFor="quiz-select">Selecione o quiz
+            <select id="quiz-select" value={selectedId} onChange={event => setSelectedId(event.target.value)} className="mt-2 h-12 w-full rounded-md border border-slate-300 bg-white px-3">
+              {quizzes.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}
+            </select>
+          </label>
+        )}
+        {quiz && !result && (
+          <div className="mt-4 grid gap-4">
+            {quiz.questions.map((question, questionIndex) => (
+              <section key={question.id} className="rounded-lg border border-slate-200 bg-white p-4">
+                <p className="text-xs font-semibold text-indigo-700">Pergunta {questionIndex + 1}</p>
+                <h2 className="mt-1 font-bold">{question.prompt}</h2>
+                <div className="mt-3 grid gap-2">
+                  {question.options.map((option, optionIndex) => (
+                    <label key={optionIndex} className={`flex min-h-11 items-center gap-3 rounded-md border px-3 text-sm ${answers[question.id] === optionIndex ? 'border-indigo-700 bg-indigo-50' : 'border-slate-200'}`}>
+                      <input type="radio" name={question.id} checked={answers[question.id] === optionIndex} onChange={() => setAnswers(current => ({ ...current, [question.id]: optionIndex }))} />
+                      {option}
+                    </label>
+                  ))}
+                </div>
+              </section>
+            ))}
+            <button type="button" disabled={loading} onClick={submit} className="h-12 rounded-md bg-indigo-700 font-semibold text-white disabled:opacity-60">{loading ? 'Aguarde...' : 'Enviar respostas'}</button>
+          </div>
+        )}
+        {result && (
+          <section className="rounded-lg border border-slate-200 bg-white p-5 text-center">
+            <p className="text-sm font-semibold text-indigo-700">Resultado</p>
+            <h2 className="mt-2 text-3xl font-bold">{result.correct}/{result.total}</h2>
+            <p className="mt-2 text-sm text-slate-600">{result.points} XP conquistados</p>
+            {result.alreadySubmitted && <p className="mt-2 text-xs text-slate-500">Esta tentativa já havia sido enviada.</p>}
+            <button type="button" onClick={() => { setResult(null); setAnswers({}) }} className="mt-5 h-11 rounded-md border border-slate-200 px-4 text-sm font-semibold">Responder novamente</button>
+          </section>
+        )}
+        {!quizzes.length && !message && <p className="rounded-lg border border-slate-200 bg-white p-4 text-sm text-slate-500">Nenhum quiz publicado pela igreja.</p>}
       </PageShell>
       <BottomNavigation />
     </>
@@ -516,7 +761,7 @@ function App() {
         <Route path="/login" element={<ConnectionPage />} />
         <Route path="/inicio-aluno" element={<StudentHome />} />
         <Route path="/licao-da-semana" element={<LessonPage />} />
-        <Route path="/quiz-da-licao" element={<RoutedPage title="Quiz da liÃ§Ã£o" description="Perguntas e feedback bÃ­blico do conteÃºdo da semana." />} />
+        <Route path="/quiz-da-licao" element={<QuizPage />} />
         <Route path="/mural-da-turma" element={<PrayerPage />} />
         <Route path="/perfil-e-loja" element={<StorePage />} />
         <Route path="/modo-familia" element={<RoutedPage title="Modo famÃ­lia" description="Resumo da liÃ§Ã£o e perguntas para conversar em casa." />} />

@@ -7,7 +7,11 @@ using Microsoft.EntityFrameworkCore;
 namespace EBDConecta.Api.Controllers;
 
 public sealed record CreatePrayerRequest(Guid ClassId, PrayerKind Kind, string Text, bool IsAnonymous);
-public sealed record PrayerResponse(Guid Id, Guid ClassId, PrayerKind Kind, string Text, bool IsAnonymous, DateTimeOffset CreatedAt);
+public sealed record PrayerAuthorResponse(string? Name, string? PhotoUrl);
+public sealed record PrayerReactionSummary(int LikeCount, int PrayingCount, PrayerReactionType? CurrentUserReaction);
+public sealed record PrayerResponse(Guid Id, Guid ClassId, PrayerKind Kind, string Text, bool IsAnonymous, DateTimeOffset CreatedAt, PrayerAuthorResponse Author, PrayerReactionSummary Reactions);
+public sealed record PrayerReactionParticipantResponse(Guid UserId, string DisplayName, string? PhotoUrl, PrayerReactionType Type);
+public sealed record PrayerReactionRequest(PrayerReactionType Type);
 public sealed record CreateDoubtRequest(Guid ClassId, Guid? LessonId, string Text, bool IsAnonymous);
 public sealed record RespondDoubtRequest(string Response);
 
@@ -24,14 +28,44 @@ public sealed class PrayerController(EBDConectaDbContext db) : ControllerBase
         var query = db.PrayerPosts.Where(x => x.ChurchId == churchId);
         if (classId is Guid selectedClassId) query = query.Where(x => x.ClassId == selectedClassId);
 
+        var userIdValue = User.FindFirst("sub")?.Value ?? User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+        Guid.TryParse(userIdValue, out var userId);
+
         var posts = await query
             .OrderByDescending(x => x.CreatedAt)
-            .Select(x => new PrayerResponse(x.Id, x.ClassId, x.Kind,
-                x.IsAnonymous ? "Pedido anônimo" : x.Text, x.IsAnonymous, x.CreatedAt))
             .AsNoTracking()
             .ToListAsync(cancellationToken);
 
-        return Ok(posts);
+        var postIds = posts.Select(x => x.Id).ToArray();
+        var reactions = await db.PrayerReactions
+            .Where(x => postIds.Contains(x.PostId))
+            .ToListAsync(cancellationToken);
+        var authorIds = posts.Where(x => !x.IsAnonymous).Select(x => x.UserId).Distinct().ToArray();
+        var authors = await db.Users
+            .Where(x => authorIds.Contains(x.Id))
+            .Select(x => new { x.Id, x.DisplayName, x.PhotoUrl })
+            .ToListAsync(cancellationToken);
+
+        var response = posts.Select(post =>
+        {
+            var postReactions = reactions.Where(x => x.PostId == post.Id).ToList();
+            var author = post.IsAnonymous ? null : authors.SingleOrDefault(x => x.Id == post.UserId);
+            var current = postReactions.SingleOrDefault(x => x.UserId == userId)?.Type;
+            return new PrayerResponse(
+                post.Id,
+                post.ClassId,
+                post.Kind,
+                post.IsAnonymous ? (post.Kind == PrayerKind.Prayer ? "Pedido anônimo" : "Gratidão anônima") : post.Text,
+                post.IsAnonymous,
+                post.CreatedAt,
+                new PrayerAuthorResponse(author?.DisplayName, author?.PhotoUrl),
+                new PrayerReactionSummary(
+                    postReactions.Count(x => x.Type == PrayerReactionType.Like),
+                    postReactions.Count(x => x.Type == PrayerReactionType.Praying),
+                    current));
+        }).ToList();
+
+        return Ok(response);
     }
 
     [HttpPost]
@@ -47,8 +81,84 @@ public sealed class PrayerController(EBDConectaDbContext db) : ControllerBase
         db.PrayerPosts.Add(post);
         await db.SaveChangesAsync(cancellationToken);
 
+        var author = post.IsAnonymous ? null : await db.Users.SingleOrDefaultAsync(x => x.Id == userId, cancellationToken);
         return StatusCode(201, new PrayerResponse(post.Id, post.ClassId, post.Kind,
-            post.IsAnonymous ? "Pedido anônimo" : post.Text, post.IsAnonymous, post.CreatedAt));
+            post.IsAnonymous ? (post.Kind == PrayerKind.Prayer ? "Pedido anônimo" : "Gratidão anônima") : post.Text,
+            post.IsAnonymous, post.CreatedAt,
+            new PrayerAuthorResponse(author?.DisplayName, author?.PhotoUrl),
+            new PrayerReactionSummary(0, 0, null)));
+    }
+
+    [HttpPut("{postId:guid}/reaction")]
+    [ProducesResponseType(200)]
+    public async Task<IActionResult> SetReaction(Guid postId,
+        [FromHeader(Name = "X-Church-Id")] Guid churchId,
+        [FromBody] PrayerReactionRequest request,
+        CancellationToken cancellationToken)
+    {
+        var post = await db.PrayerPosts.SingleOrDefaultAsync(x => x.Id == postId && x.ChurchId == churchId, cancellationToken);
+        if (post is null)
+            return Problem(statusCode: 404, title: "Mensagem inexistente", detail: "A mensagem não foi encontrada nesta igreja.");
+
+        var userIdValue = User.FindFirst("sub")?.Value ?? User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+        if (!Guid.TryParse(userIdValue, out var userId))
+            return Problem(statusCode: 401, title: "Sessão inválida", detail: "Usuário não identificado.");
+
+        var reaction = await db.PrayerReactions.SingleOrDefaultAsync(x => x.PostId == postId && x.UserId == userId, cancellationToken);
+        if (reaction is null)
+        {
+            reaction = new PrayerReaction(postId, userId, request.Type);
+            db.PrayerReactions.Add(reaction);
+        }
+        else
+        {
+            reaction.ChangeType(request.Type);
+        }
+
+        await db.SaveChangesAsync(cancellationToken);
+        return Ok(new { postId, type = request.Type });
+    }
+
+    [HttpDelete("{postId:guid}/reaction")]
+    [ProducesResponseType(204)]
+    public async Task<IActionResult> RemoveReaction(Guid postId,
+        [FromHeader(Name = "X-Church-Id")] Guid churchId,
+        CancellationToken cancellationToken)
+    {
+        var postExists = await db.PrayerPosts.AnyAsync(x => x.Id == postId && x.ChurchId == churchId, cancellationToken);
+        if (!postExists)
+            return Problem(statusCode: 404, title: "Mensagem inexistente", detail: "A mensagem não foi encontrada nesta igreja.");
+
+        var userIdValue = User.FindFirst("sub")?.Value ?? User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+        if (!Guid.TryParse(userIdValue, out var userId))
+            return Problem(statusCode: 401, title: "Sessão inválida", detail: "Usuário não identificado.");
+
+        var reaction = await db.PrayerReactions.SingleOrDefaultAsync(x => x.PostId == postId && x.UserId == userId, cancellationToken);
+        if (reaction is not null)
+        {
+            db.PrayerReactions.Remove(reaction);
+            await db.SaveChangesAsync(cancellationToken);
+        }
+        return NoContent();
+    }
+
+    [HttpGet("{postId:guid}/reactions")]
+    public async Task<IActionResult> ListReactions(Guid postId,
+        [FromHeader(Name = "X-Church-Id")] Guid churchId,
+        CancellationToken cancellationToken)
+    {
+        var post = await db.PrayerPosts.AsNoTracking().SingleOrDefaultAsync(x => x.Id == postId && x.ChurchId == churchId, cancellationToken);
+        if (post is null)
+            return Problem(statusCode: 404, title: "Mensagem inexistente", detail: "A mensagem não foi encontrada nesta igreja.");
+
+        var participants = await db.PrayerReactions
+            .Where(x => x.PostId == postId)
+            .Join(db.Users, reaction => reaction.UserId, user => user.Id,
+                (reaction, user) => new PrayerReactionParticipantResponse(user.Id, user.DisplayName, user.PhotoUrl, reaction.Type))
+            .AsNoTracking()
+            .ToListAsync(cancellationToken);
+
+        return Ok(participants);
     }
 
     [HttpPost("/api/v1/doubts")]

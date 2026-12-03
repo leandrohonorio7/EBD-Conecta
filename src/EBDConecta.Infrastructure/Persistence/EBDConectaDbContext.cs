@@ -22,7 +22,10 @@ public sealed class EBDConectaDbContext(DbContextOptions<EBDConectaDbContext> op
     public DbSet<Pill> Pills => Set<Pill>();
     public DbSet<Quiz> Quizzes => Set<Quiz>();
     public DbSet<QuizQuestion> QuizQuestions => Set<QuizQuestion>();
+    public DbSet<QuizAttempt> QuizAttempts => Set<QuizAttempt>();
+    public DbSet<QuizAnswer> QuizAnswers => Set<QuizAnswer>();
     public DbSet<PrayerPost> PrayerPosts => Set<PrayerPost>();
+    public DbSet<PrayerReaction> PrayerReactions => Set<PrayerReaction>();
     public DbSet<StudentDoubt> StudentDoubts => Set<StudentDoubt>();
     public DbSet<Reward> Rewards => Set<Reward>();
     public DbSet<RewardRedemption> RewardRedemptions => Set<RewardRedemption>();
@@ -163,6 +166,20 @@ public sealed class EBDConectaDbContext(DbContextOptions<EBDConectaDbContext> op
             entity.HasIndex(x => new { x.ChurchId, x.LessonId });
         });
 
+        modelBuilder.Entity<QuizAttempt>(entity =>
+        {
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.AttemptId).HasMaxLength(100).IsRequired();
+            entity.HasIndex(x => new { x.ChurchId, x.AttemptId }).IsUnique();
+            entity.HasIndex(x => new { x.ChurchId, x.StudentId, x.SubmittedAt });
+        });
+
+        modelBuilder.Entity<QuizAnswer>(entity =>
+        {
+            entity.HasKey(x => x.Id);
+            entity.HasIndex(x => new { x.AttemptId, x.QuestionId }).IsUnique();
+        });
+
         modelBuilder.Entity<QuizQuestion>(entity =>
         {
             entity.HasKey(x => x.Id);
@@ -178,6 +195,13 @@ public sealed class EBDConectaDbContext(DbContextOptions<EBDConectaDbContext> op
             entity.HasKey(x => x.Id);
             entity.Property(x => x.Text).HasMaxLength(2000).IsRequired();
             entity.HasIndex(x => new { x.ChurchId, x.ClassId, x.CreatedAt });
+        });
+
+        modelBuilder.Entity<PrayerReaction>(entity =>
+        {
+            entity.HasKey(x => x.Id);
+            entity.HasIndex(x => new { x.PostId, x.UserId }).IsUnique();
+            entity.HasIndex(x => new { x.PostId, x.Type });
         });
 
         modelBuilder.Entity<StudentDoubt>(entity =>
