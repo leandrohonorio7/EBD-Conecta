@@ -125,7 +125,7 @@ jobs:
           JWT__AUDIENCE=ebd-conecta-pwa
           JWT__SIGNINGKEY=${{ secrets.JWT_SIGNING_KEY }}
           SeedTestAccounts=true
-          RELEASE_TAG=${GITHUB_SHA}
+          RELEASE_TAG=${{ github.sha }}
           ENV_EOF
           chmod 600 .env.release
 
