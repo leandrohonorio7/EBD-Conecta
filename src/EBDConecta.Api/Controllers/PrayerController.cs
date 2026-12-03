@@ -151,6 +151,9 @@ public sealed class PrayerController(EBDConectaDbContext db) : ControllerBase
         if (post is null)
             return Problem(statusCode: 404, title: "Mensagem inexistente", detail: "A mensagem não foi encontrada nesta igreja.");
 
+        if (post.IsAnonymous)
+            return Ok(Array.Empty<PrayerReactionParticipantResponse>());
+
         var participants = await db.PrayerReactions
             .Where(x => x.PostId == postId)
             .Join(db.Users, reaction => reaction.UserId, user => user.Id,

@@ -12,6 +12,7 @@ public sealed class ApiMetadataMiddleware(RequestDelegate next)
     {
         var path = context.Request.Path.Value ?? string.Empty;
         if (HttpMethods.IsOptions(context.Request.Method)
+            || (HttpMethods.IsGet(context.Request.Method) && path.StartsWith("/api/v1/profile/photo/", StringComparison.OrdinalIgnoreCase))
             || !path.StartsWith("/api/v1/", StringComparison.OrdinalIgnoreCase)
             || path.Equals("/api/v1/health", StringComparison.OrdinalIgnoreCase)
             || path.Equals("/api/v1/meta", StringComparison.OrdinalIgnoreCase))
