@@ -40,7 +40,7 @@ public sealed class DatabaseSeeder(
             new { Id = Guid.Parse("d6a329d1-d1c5-40cf-a2e2-dfd1e9f6d104"), Name = "Beatriz Costa", Email = "beatriz@ebdconecta.local", Password = "EBD@Aluno2026!", Role = MembershipRole.Student },
             new { Id = Guid.Parse("76c9e7af-e3e3-4a18-9612-ebd0a7ebd105"), Name = "Mateus Rocha", Email = "mateus@ebdconecta.local", Password = "EBD@Aluno2026!", Role = MembershipRole.Student },
             new { Id = Guid.Parse("f3eb5f78-0b30-4fd7-af5e-f17898ebd106"), Name = "Ana Paula", Email = "ana@ebdconecta.local", Password = "EBD@Aluno2026!", Role = MembershipRole.Student },
-            new { Id = Guid.Parse("b7c5fc2d-e955-47cb-9bf1-a6b98ebd107"), Name = "Gabriel Mendes", Email = "gabriel@ebdconecta.local", Password = "EBD@Aluno2026!", Role = MembershipRole.Student }
+            new { Id = Guid.Parse("b7c5fc2d-e955-47cb-9bf1-a6b98ebd1070"), Name = "Gabriel Mendes", Email = "gabriel@ebdconecta.local", Password = "EBD@Aluno2026!", Role = MembershipRole.Student }
         };
 
         var usersById = new Dictionary<Guid, User>();
