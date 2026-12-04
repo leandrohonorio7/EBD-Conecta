@@ -94,4 +94,10 @@ public class DomainRulesTests
         post.IsAnonymous.Should().BeTrue();
         post.Text.Should().Be("Pedido privado");
     }
+
+    [Fact]
+    public void MembershipRole_ShouldIncludePastor()
+    {
+        MembershipRole.Pastor.ToString().Should().Be("Pastor");
+    }
 }

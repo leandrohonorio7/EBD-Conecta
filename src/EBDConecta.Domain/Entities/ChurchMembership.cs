@@ -4,7 +4,8 @@ public enum MembershipRole
 {
     Student = 0,
     Teacher = 1,
-    Admin = 2
+    Admin = 2,
+    Pastor = 3
 }
 
 public sealed class ChurchMembership : TenantEntity

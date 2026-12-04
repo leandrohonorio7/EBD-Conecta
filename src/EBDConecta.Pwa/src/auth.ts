@@ -1,7 +1,7 @@
 export type Membership = {
   churchId: string
   churchName: string
-  role: 'Student' | 'Teacher' | 'Admin' | 'SystemAdmin'
+  role: 'Student' | 'Teacher' | 'Admin' | 'Pastor' | 'SystemAdmin'
   classId?: string | null
   className?: string | null
 }

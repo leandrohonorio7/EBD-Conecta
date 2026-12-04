@@ -164,13 +164,37 @@ public sealed class PrayerController(EBDConectaDbContext db) : ControllerBase
         if (post.IsAnonymous)
             return Ok(Array.Empty<PrayerReactionParticipantResponse>());
 
-        var participants = await db.PrayerReactions
+        var reactions = await db.PrayerReactions
             .Where(x => x.PostId == postId)
-            .Join(db.Users, reaction => reaction.UserId, user => user.Id,
-                (reaction, user) => new PrayerReactionParticipantResponse(user.Id, user.DisplayName, user.PhotoUrl, reaction.Type, reaction.CreatedAt))
-            .AsNoTracking()
             .OrderByDescending(x => x.CreatedAt)
+            .Select(x => new { x.UserId, x.Type, x.CreatedAt })
+            .AsNoTracking()
             .ToListAsync(cancellationToken);
+
+        if (reactions.Count == 0)
+            return Ok(Array.Empty<PrayerReactionParticipantResponse>());
+
+        var userIds = reactions.Select(x => x.UserId).Distinct().ToArray();
+        var users = await db.Users
+            .Where(x => userIds.Contains(x.Id) && x.IsActive)
+            .Select(x => new { x.Id, x.DisplayName, x.PhotoUrl })
+            .AsNoTracking()
+            .ToListAsync(cancellationToken);
+        var usersById = users.ToDictionary(x => x.Id);
+
+        var participants = reactions
+            .Where(reaction => usersById.ContainsKey(reaction.UserId))
+            .Select(reaction =>
+            {
+                var user = usersById[reaction.UserId];
+                return new PrayerReactionParticipantResponse(
+                    user.Id,
+                    user.DisplayName,
+                    user.PhotoUrl,
+                    reaction.Type,
+                    reaction.CreatedAt);
+            })
+            .ToList();
 
         return Ok(participants);
     }
