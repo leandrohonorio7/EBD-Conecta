@@ -30,6 +30,8 @@ public sealed class ProfileController(
             return Problem(statusCode: 400, title: "Foto inválida", detail: "Selecione uma imagem de até 2 MB.");
         if (!AllowedContentTypes.Contains(file.ContentType))
             return Problem(statusCode: 400, title: "Formato inválido", detail: "Use JPEG, PNG ou WebP.");
+        if (!await HasSupportedImageSignatureAsync(file, cancellationToken))
+            return Problem(statusCode: 400, title: "Formato inválido", detail: "O conteúdo enviado não é uma imagem JPEG, PNG ou WebP.");
 
         var userIdValue = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? User.FindFirstValue("sub");
         if (!Guid.TryParse(userIdValue, out var userId))
@@ -123,5 +125,22 @@ public sealed class ProfileController(
         }
 
         return NotFound();
+    }
+
+    private static async Task<bool> HasSupportedImageSignatureAsync(IFormFile file, CancellationToken cancellationToken)
+    {
+            await using var stream = file.OpenReadStream();
+            var signature = new byte[12];
+            var bytesRead = await stream.ReadAsync(signature.AsMemory(0, signature.Length), cancellationToken);
+
+            var jpeg = bytesRead >= 3 && signature[0] == 0xFF && signature[1] == 0xD8 && signature[2] == 0xFF;
+            var png = bytesRead >= 8
+                && signature[0] == 0x89 && signature[1] == 0x50 && signature[2] == 0x4E && signature[3] == 0x47
+                && signature[4] == 0x0D && signature[5] == 0x0A && signature[6] == 0x1A && signature[7] == 0x0A;
+            var webp = bytesRead >= 12
+                && signature[0] == 0x52 && signature[1] == 0x49 && signature[2] == 0x46 && signature[3] == 0x46
+                && signature[8] == 0x57 && signature[9] == 0x45 && signature[10] == 0x42 && signature[11] == 0x50;
+
+            return jpeg || png || webp;
     }
 }

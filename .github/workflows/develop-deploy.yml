@@ -87,5 +87,6 @@ jobs:
       - name: PWA build and audit
         run: |
           npm run build
+          npm run test:coverage
           npm audit
         working-directory: src/EBDConecta.Pwa

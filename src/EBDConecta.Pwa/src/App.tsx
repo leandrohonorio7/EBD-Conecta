@@ -1,8 +1,10 @@
-import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
+import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { ArrowRight, BookOpen, Heart, House, LogOut, MessageCircle, ThumbsUp, UserRound, Users } from 'lucide-react'
 import { apiRequest, clearSession, getApiBaseUrl, getSession, saveSession, type AuthSession } from './auth'
 import { queueAttendance, syncPendingAttendance, type OfflineAttendanceItem } from './offlineAttendance'
+import { ReactionModal } from './ReactionModal'
+import type { ReactionParticipant } from './reactionInteractions'
 
 const navItems = [
   { path: '/inicio-aluno', label: 'Início', icon: House },
@@ -438,6 +440,10 @@ function PrayerPage() {
   const [kind, setKind] = useState<'Prayer' | 'Gratitude'>('Prayer')
   const [anonymous, setAnonymous] = useState(false)
   const [message, setMessage] = useState('')
+  const [selectedReactionPost, setSelectedReactionPost] = useState<{ id: string; name: string; isAnonymous: boolean } | null>(null)
+  const [reactionParticipants, setReactionParticipants] = useState<ReactionParticipant[]>([])
+  const [reactionLoading, setReactionLoading] = useState(false)
+  const [reactionError, setReactionError] = useState('')
 
   async function loadPosts() {
     try { setPosts(await apiRequest('/api/v1/prayers')) } catch (failure) { setMessage(failure instanceof Error ? failure.message : 'Erro ao carregar mural') }
@@ -449,6 +455,7 @@ function PrayerPage() {
     try {
       await apiRequest(`/api/v1/prayers/${postId}/reaction`, { method: 'PUT', body: JSON.stringify({ type }) })
       await loadPosts()
+      if (selectedReactionPost?.id === postId) await loadReactionParticipants(postId)
     } catch (failure) {
       setMessage(failure instanceof Error ? failure.message : 'Erro ao reagir')
     }
@@ -458,27 +465,47 @@ function PrayerPage() {
     try {
       await apiRequest(`/api/v1/prayers/${postId}/reaction`, { method: 'DELETE' })
       await loadPosts()
+      if (selectedReactionPost?.id === postId) await loadReactionParticipants(postId)
     } catch (failure) {
       setMessage(failure instanceof Error ? failure.message : 'Erro ao remover reação')
     }
   }
 
-  async function openParticipants(postId: string) {
+  async function loadReactionParticipants(postId: string) {
+    setReactionLoading(true)
+    setReactionError('')
     try {
-      const participants = await apiRequest<Array<{ userId: string; displayName: string; photoUrl?: string | null; type: number }>>(`/api/v1/prayers/${postId}/reactions`)
-      const names = participants.map(participant => `${participant.displayName}${participant.type === 1 ? ' (Em oração)' : ' (Curtir)'}`).join('\n')
-      window.alert(names || 'Ninguém interagiu ainda.')
+      const participants = await apiRequest<ReactionParticipant[]>(`/api/v1/prayers/${postId}/reactions`)
+      setReactionParticipants(participants)
     } catch (failure) {
-      setMessage(failure instanceof Error ? failure.message : 'Erro ao carregar participantes')
+      setReactionError(failure instanceof Error ? failure.message : 'Erro ao carregar participantes')
+    } finally {
+      setReactionLoading(false)
     }
   }
+
+  async function openParticipants(post: PrayerPost) {
+    setSelectedReactionPost({
+      id: post.id,
+      name: post.isAnonymous ? 'Público anônimo' : post.author.name ?? 'Membro da igreja',
+      isAnonymous: post.isAnonymous
+    })
+    setReactionParticipants([])
+    await loadReactionParticipants(post.id)
+  }
+
+  const closeReactionModal = useCallback(() => setSelectedReactionPost(null), [])
 
   async function submit(event: FormEvent) {
     event.preventDefault()
     const session = getSession()
     const membership = session?.user.memberships[0]
     try {
-      await apiRequest('/api/v1/prayers', { method: 'POST', body: JSON.stringify({ classId: membership?.churchId, kind: kind === 'Prayer' ? 0 : 1, text, isAnonymous: anonymous }) })
+      if (!membership?.classId) {
+        setMessage('Sua conta não está vinculada a uma turma.')
+        return
+      }
+      await apiRequest('/api/v1/prayers', { method: 'POST', body: JSON.stringify({ classId: membership.classId, kind: kind === 'Prayer' ? 0 : 1, text, isAnonymous: anonymous }) })
       setText('')
       await loadPosts()
     } catch (failure) { setMessage(failure instanceof Error ? failure.message : 'Erro ao publicar') }
@@ -519,13 +546,27 @@ function PrayerPage() {
                 </button>
               </div>
               {(post.reactions.likeCount + post.reactions.prayingCount) > 0 && (
-                <button type="button" onClick={() => openParticipants(post.id)} className="mt-3 text-sm font-semibold text-indigo-700">Ver quem interagiu</button>
+                <button type="button" onClick={() => void openParticipants(post)} className="mt-3 min-h-11 text-sm font-semibold text-indigo-700">Ver quem interagiu</button>
               )}
             </article>
           ))}
         </div>
       </PageShell>
       <BottomNavigation />
+      {selectedReactionPost && (
+        <ReactionModal
+          isOpen
+          postName={selectedReactionPost.name}
+          isAnonymous={selectedReactionPost.isAnonymous}
+          likeCount={posts.find(post => post.id === selectedReactionPost.id)?.reactions.likeCount ?? 0}
+          prayingCount={posts.find(post => post.id === selectedReactionPost.id)?.reactions.prayingCount ?? 0}
+          participants={reactionParticipants}
+          loading={reactionLoading}
+          error={reactionError}
+          onClose={closeReactionModal}
+          onRetry={() => void loadReactionParticipants(selectedReactionPost.id)}
+        />
+      )}
     </>
   )
 }

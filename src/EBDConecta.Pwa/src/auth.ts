@@ -2,6 +2,7 @@ export type Membership = {
   churchId: string
   churchName: string
   role: 'Student' | 'Teacher' | 'Admin' | 'SystemAdmin'
+  classId?: string | null
   className?: string | null
 }
 
@@ -78,7 +79,9 @@ export async function apiRequest<T>(path: string, options: RequestInit = {}): Pr
   const mutating = !['GET', 'HEAD'].includes(method.toUpperCase())
   const headers = getRequestHeaders(options.headers)
   if (mutating) headers.set('Idempotency-Key', crypto.randomUUID())
-  if (options.body) headers.set('Content-Type', 'application/json')
+  if (options.body && !(options.body instanceof FormData)) {
+    headers.set('Content-Type', 'application/json')
+  }
 
   const response = await fetch(`${getApiBaseUrl()}${path}`, {
     ...options,

@@ -13,6 +13,8 @@ services:
       Seq__ServerUrl: http://seq:80
     ports:
       - "8080:8080"
+    volumes:
+      - profile-photos:/app/storage/profile-photos
     depends_on:
       postgres:
         condition: service_healthy
@@ -96,3 +98,4 @@ volumes:
   postgres-data:
   redis-data:
   seq-data:
+  profile-photos:

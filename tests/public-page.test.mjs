@@ -18,3 +18,18 @@ test("a página mostra o estado da publicação", async () => {
   assert.match(html, /data-testid="deploy-status"/);
   assert.match(html, /Publicação automática configurada/);
 });
+
+test("envios multipart não recebem Content-Type application/json", async () => {
+  const authPath = new URL("../src/EBDConecta.Pwa/src/auth.ts", import.meta.url);
+  const authSource = await readFile(authPath, "utf8");
+
+  assert.match(authSource, /options\.body\s*&&\s*!\(options\.body\s+instanceof\s+FormData\)/);
+});
+
+test("o ambiente de desenvolvimento persiste fotos em volume dedicado", async () => {
+  const composePath = new URL("../docker-compose.dev.yml", import.meta.url);
+  const compose = await readFile(composePath, "utf8");
+
+  assert.match(compose, /profile-photos:\/app\/storage\/profile-photos/);
+  assert.match(compose, /\n  profile-photos:\s*(?:\n|$)/);
+});
