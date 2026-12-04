@@ -33,3 +33,13 @@ test("o ambiente de desenvolvimento persiste fotos em volume dedicado", async ()
   assert.match(compose, /profile-photos:\/app\/storage\/profile-photos/);
   assert.match(compose, /\n  profile-photos:\s*(?:\n|$)/);
 });
+
+test("todos os GUIDs fixos do seed são válidos", async () => {
+  const seederPath = new URL("../src/EBDConecta.Api/Auth/DatabaseSeeder.cs", import.meta.url);
+  const seeder = await readFile(seederPath, "utf8");
+  const values = [...seeder.matchAll(/Guid\.Parse\("([^"]+)"\)/g)].map(match => match[1]);
+
+  for (const value of values) {
+    assert.equal(value.length, 36, `GUID inválido no seed: ${value}`);
+  }
+});
