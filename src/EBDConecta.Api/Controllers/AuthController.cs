@@ -171,13 +171,48 @@ public sealed class AuthController(
             .Join(db.Churches,
                 membership => membership.ChurchId,
                 church => church.Id,
-                (membership, church) => new MembershipResponse(
-                    church.Id,
-                    church.Name,
-                    membership.Role.ToString(),
-                    null))
+                (membership, church) => new { membership, church })
             .ToListAsync(cancellationToken);
 
-        return new MeResponse(user.Id, user.DisplayName, user.Email, user.PhotoUrl, memberships);
+        var students = await db.Students
+            .Where(x => x.UserId == user.Id && x.IsActive)
+            .Select(x => new { x.Id, x.ChurchId })
+            .ToListAsync(cancellationToken);
+
+        var studentChurchIds = students.Select(x => x.ChurchId).ToHashSet();
+        var studentIds = students.Select(x => x.Id).ToArray();
+        var enrollments = await db.ClassEnrollments
+            .Where(x => x.IsActive && studentChurchIds.Contains(x.ChurchId) && studentIds.Contains(x.StudentId))
+            .Join(db.ChurchClasses,
+                enrollment => enrollment.ClassId,
+                churchClass => churchClass.Id,
+                (enrollment, churchClass) => new
+                {
+                    enrollment.ChurchId,
+                    enrollment.StudentId,
+                    churchClass.Id,
+                    churchClass.Name
+                })
+            .AsNoTracking()
+            .ToListAsync(cancellationToken);
+
+        var enrollmentByChurch = new Dictionary<Guid, (Guid Id, string Name)>();
+        foreach (var enrollment in enrollments)
+        {
+            enrollmentByChurch.TryAdd(enrollment.ChurchId, (enrollment.Id, enrollment.Name));
+        }
+
+        var responses = memberships.Select(item =>
+        {
+            var hasEnrollment = enrollmentByChurch.TryGetValue(item.church.Id, out var enrollment);
+            return new MembershipResponse(
+                item.church.Id,
+                item.church.Name,
+                item.membership.Role.ToString(),
+                hasEnrollment ? enrollment.Id.ToString() : null,
+                hasEnrollment ? enrollment.Name : null);
+        }).ToList();
+
+        return new MeResponse(user.Id, user.DisplayName, user.Email, user.PhotoUrl, responses);
     }
 }

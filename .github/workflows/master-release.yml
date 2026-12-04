@@ -75,6 +75,7 @@ jobs:
         run: |
           npm ci
           npm run build
+          npm run test:coverage
           npm audit
         working-directory: src/EBDConecta.Pwa
 

@@ -68,4 +68,30 @@ public class DomainRulesTests
 
         action.Should().Throw<ArgumentException>();
     }
+
+    [Fact]
+    public void PrayerReaction_ShouldAllowChangingReactionType()
+    {
+        var reaction = new PrayerReaction(Guid.NewGuid(), Guid.NewGuid(), PrayerReactionType.Like);
+
+        reaction.ChangeType(PrayerReactionType.Praying);
+
+        reaction.Type.Should().Be(PrayerReactionType.Praying);
+        reaction.CreatedAt.Should().BeCloseTo(DateTimeOffset.UtcNow, TimeSpan.FromSeconds(5));
+    }
+
+    [Fact]
+    public void PrayerPost_ShouldPreserveAnonymousContentMode()
+    {
+        var post = new PrayerPost(
+            Guid.NewGuid(),
+            Guid.NewGuid(),
+            Guid.NewGuid(),
+            PrayerKind.Prayer,
+            "Pedido privado",
+            true);
+
+        post.IsAnonymous.Should().BeTrue();
+        post.Text.Should().Be("Pedido privado");
+    }
 }

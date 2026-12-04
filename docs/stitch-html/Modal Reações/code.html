@@ -1,0 +1,282 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EBD Viva — Reações do Mural</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3B5BDB',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EDF2FF',
+        'on-primary-container': '#1E3A8A',
+        'primary-dark': '#2B4ACB',
+        'on-primary-dark': '#FFFFFF',
+        'secondary': '#4C6EF5',
+        'on-secondary': '#0C0C0C',
+        'gold': '#F59F00',
+        'on-gold': '#1A1400',
+        'gold-container': '#FFF9DB',
+        'on-gold-container': '#7A4F00',
+        'success': '#2F9E44',
+        'on-success': '#07260D',
+        'success-container': '#EBFBEE',
+        'on-success-container': '#1B6E2D',
+        'pastoral': '#F76707',
+        'on-pastoral': '#1F0B00',
+        'pastoral-container': '#FFF4E6',
+        'on-pastoral-container': '#9C3B00',
+        'whatsapp': '#25D366',
+        'on-whatsapp': '#052B13',
+        'whatsapp-container': '#E7FCEB',
+        'on-whatsapp-container': '#0E6B30',
+        'error': '#E03131',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFF5F5',
+        'on-error-container': '#9B1C1C',
+        'background': '#F8F9FA',
+        'on-background': '#1A1B23',
+        'surface': '#FFFFFF',
+        'surface-container-low': '#F1F3F5',
+        'surface-container': '#E9ECEF',
+        'surface-container-high': '#DEE2E6',
+        'on-surface': '#1A1B23',
+        'on-surface-variant': '#495057',
+        'outline': '#868E96',
+        'outline-variant': '#DEE2E6',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['17px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-container text-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Prévia do Mural de Oração no topo -->
+    <div aria-hidden="true" class="px-page-margin pt-gutter-lg pb-gutter-md flex flex-col gap-gutter-md select-none pointer-events-none">
+      <div class="flex items-center justify-between">
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Turma Jovens</span>
+        <span data-design-text-token="label-md" class="text-label-md text-on-surface-variant">22 membros</span>
+      </div>
+
+      <article class="bg-surface rounded-lg p-gutter-lg border border-outline-variant/60 flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDwRFvZzyfWXKHesRUucHMIEvjT-7RTSKPMaelCotLUw179m7Xzvp7wdobIaKxYM3CbSoRnC0GKdvINc9Pm2KIX_nFrcGbzumq88FabjE7-OPzqwARlAolSmzUfL9BJSvfBwgZXWYqgHhAyL9udcZ-JC6nZ3K_7HLFHzh4II-RV2HbMjp3ySMKtEaYshKmHIp_nHYWxF5SX6TqRYptHeAvIOl1roAghEj_jhOMMdW7s20in" alt class="w-9 h-9 rounded-full object-cover">
+            <span class="text-title-md text-on-surface">Ana Paula • Há 2h</span>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container text-label-md">Pedido</span>
+        </div>
+        <p class="text-body-md text-on-surface">Orem pela cirurgia da minha mãe nesta sexta-feira.</p>
+      </article>
+    </div>
+
+    <!-- Bottom Sheet Modal (Estilo WhatsApp) -->
+    <section role="dialog" aria-modal="true" aria-labelledby="reactionsSheetTitle" class="relative z-20 mt-auto bg-surface rounded-t-xl shadow-lg border-t border-outline-variant/60 flex flex-col">
+      <!-- Alça de arraste -->
+      <div class="pt-3 pb-1 flex justify-center">
+        <span class="w-10 h-1 rounded-full bg-outline-variant"></span>
+      </div>
+
+      <!-- Cabeçalho do Modal -->
+      <header class="px-page-margin pt-gutter-sm pb-gutter-md flex flex-col gap-gutter-md border-b border-outline-variant/60">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-gutter-sm">
+            <h1 id="reactionsSheetTitle" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tabular-nums">
+              12 reações
+            </h1>
+            <span data-design-text-token="label-md" class="text-label-md text-on-surface-variant">• Pedido de Ana Paula</span>
+          </div>
+
+          <a href="../mural-turma/MuralTurma.html" aria-label="Fechar lista de reações" class="w-9 h-9 rounded-full bg-surface-container-low text-on-surface flex items-center justify-center hover:bg-surface-container transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </a>
+        </div>
+
+        <!-- Filtros por Tipo de Reação (estilo WhatsApp) -->
+        <div role="tablist" aria-label="Filtrar por reação" class="flex items-center gap-gutter-sm flex-wrap">
+          <button type="button" role="tab" aria-selected="true" onclick="filterReactions(&#39;all&#39;, this)" class="reaction-filter inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container border border-primary/30 transition-colors tabular-nums">
+            <span data-design-text-token="label-md" class="text-label-md">Todas</span>
+            <span data-design-text-token="label-md" class="text-label-md">12</span>
+          </button>
+
+          <button type="button" role="tab" aria-selected="false" onclick="filterReactions(&#39;oracao&#39;, this)" class="reaction-filter inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant/60 hover:bg-surface-container transition-colors tabular-nums">
+            <span class="material-symbols-outlined text-primary text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">volunteer_activism</span>
+            <span data-design-text-token="label-md" class="text-label-md">9</span>
+          </button>
+
+          <button type="button" role="tab" aria-selected="false" onclick="filterReactions(&#39;curtir&#39;, this)" class="reaction-filter inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant/60 hover:bg-surface-container transition-colors tabular-nums">
+            <span class="material-symbols-outlined text-error text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+            <span data-design-text-token="label-md" class="text-label-md">3</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Lista de Pessoas que Interagiram -->
+      <ul id="reactionsList" class="px-page-margin py-gutter-sm pb-gutter-xl flex flex-col divide-y divide-outline-variant/40">
+        <li data-reaction="oracao" class="py-3 flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBCBzEvKqv92mHvwUURC4Y2ZQKBiQ2JosexQwvlILzBTzmkwU-u4bHMRqgQ_8_TgLvgSERtKoHpxUUj6iuwMiUQzk0MNUytdxh82MDRAvGQ0cI8sMyqzNdG8CUNF3VG_LMWoXBhjAWCDxCfknU5eww354QMhnsoQic-BcUL8DMZHSRgk7VL-Q0JK0fETYsYxhdJ_c1DiAoHkD_3mVDDIGEwRUu16SJnH4laIWWuHgEiYe66pmY" alt="Lucas Silva" class="w-11 h-11 rounded-full object-cover shrink-0 border border-outline-variant/50">
+            <div class="min-w-0">
+              <p data-design-text-token="title-md" class="text-title-md text-on-surface truncate">Lucas Silva</p>
+              <p data-design-text-token="label-md" class="text-label-md text-on-surface-variant">Em oração • Há 12 min</p>
+            </div>
+          </div>
+          <span class="w-9 h-9 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0" aria-label="Em oração">
+            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">volunteer_activism</span>
+          </span>
+        </li>
+
+        <li data-reaction="oracao" class="py-3 flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-11 h-11 rounded-full bg-primary-container text-on-primary-container font-headline text-label-lg flex items-center justify-center shrink-0">MP</div>
+            <div class="min-w-0">
+              <p data-design-text-token="title-md" class="text-title-md text-on-surface truncate">Maria Professora</p>
+              <p data-design-text-token="label-md" class="text-label-md text-on-surface-variant">Em oração • Há 28 min</p>
+            </div>
+          </div>
+          <span class="w-9 h-9 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0" aria-label="Em oração">
+            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">volunteer_activism</span>
+          </span>
+        </li>
+
+        <li data-reaction="curtir" class="py-3 flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrArLK7yddPQKaLx9Af_v1ePYUmaN4qjkMbOUgC6QSq8vWAFUO7XH9x0lkwh3eZoKhHYmpHlqbkDMufP7MBz80ZZFSjNUhvI5Ws-ItsY8u16Fc1Ph7N7HSEPdFjVLzCSC7d6K_QwQIDR6GZZ6JKPt2sQB-YOK_QXwdejB5iZikpigTKkIlagavGOEHtUsYLC8MprcJ2rqEEiDxRebDumyQLH9ZFQiBFZfGWJmEMcBxfE-n9UlSU" alt="Mateus Rocha" class="w-11 h-11 rounded-full object-cover shrink-0 border border-outline-variant/50">
+            <div class="min-w-0">
+              <p data-design-text-token="title-md" class="text-title-md text-on-surface truncate">Mateus Rocha</p>
+              <p data-design-text-token="label-md" class="text-label-md text-on-surface-variant">Amém • Há 45 min</p>
+            </div>
+          </div>
+          <span class="w-9 h-9 rounded-full bg-error-container text-error flex items-center justify-center shrink-0" aria-label="Amém">
+            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+          </span>
+        </li>
+
+        <li data-reaction="oracao" class="py-3 flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-11 h-11 rounded-full bg-gold-container text-on-gold-container font-headline text-label-lg flex items-center justify-center shrink-0">AE</div>
+            <div class="min-w-0">
+              <p data-design-text-token="title-md" class="text-title-md text-on-surface truncate">Administrador EBD</p>
+              <p data-design-text-token="label-md" class="text-label-md text-on-surface-variant">Em oração • Há 1h</p>
+            </div>
+          </div>
+          <span class="w-9 h-9 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0" aria-label="Em oração">
+            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">volunteer_activism</span>
+          </span>
+        </li>
+
+        <li data-reaction="oracao" class="py-3 flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-11 h-11 rounded-full bg-success-container text-on-success-container font-headline text-label-lg flex items-center justify-center shrink-0">BC</div>
+            <div class="min-w-0">
+              <p data-design-text-token="title-md" class="text-title-md text-on-surface truncate">Beatriz Costa</p>
+              <p data-design-text-token="label-md" class="text-label-md text-on-surface-variant">Em oração • Há 1h</p>
+            </div>
+          </div>
+          <span class="w-9 h-9 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0" aria-label="Em oração">
+            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">volunteer_activism</span>
+          </span>
+        </li>
+
+        <li data-reaction="curtir" class="py-3 flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-11 h-11 rounded-full bg-pastoral-container text-on-pastoral-container font-headline text-label-lg flex items-center justify-center shrink-0">GM</div>
+            <div class="min-w-0">
+              <p data-design-text-token="title-md" class="text-title-md text-on-surface truncate">Gabriel Mendes</p>
+              <p data-design-text-token="label-md" class="text-label-md text-on-surface-variant">Amém • Há 2h</p>
+            </div>
+          </div>
+          <span class="w-9 h-9 rounded-full bg-error-container text-error flex items-center justify-center shrink-0" aria-label="Amém">
+            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+          </span>
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    function filterReactions(type, btn) {
+      document.querySelectorAll('.reaction-filter').forEach(b => {
+        b.setAttribute('aria-selected', 'false');
+        b.className = 'reaction-filter inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant/60 hover:bg-surface-container transition-colors tabular-nums';
+      });
+      btn.setAttribute('aria-selected', 'true');
+      btn.className = 'reaction-filter inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container border border-primary/30 transition-colors tabular-nums';
+
+      document.querySelectorAll('#reactionsList li').forEach(li => {
+        if (type === 'all' || li.dataset.reaction === type) {
+          li.classList.remove('hidden');
+          li.classList.add('flex');
+        } else {
+          li.classList.add('hidden');
+          li.classList.remove('flex');
+        }
+      });
+    }
+  </script>
+
+
+</body></html>

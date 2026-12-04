@@ -10,7 +10,7 @@ public sealed record CreatePrayerRequest(Guid ClassId, PrayerKind Kind, string T
 public sealed record PrayerAuthorResponse(string? Name, string? PhotoUrl);
 public sealed record PrayerReactionSummary(int LikeCount, int PrayingCount, PrayerReactionType? CurrentUserReaction);
 public sealed record PrayerResponse(Guid Id, Guid ClassId, PrayerKind Kind, string Text, bool IsAnonymous, DateTimeOffset CreatedAt, PrayerAuthorResponse Author, PrayerReactionSummary Reactions);
-public sealed record PrayerReactionParticipantResponse(Guid UserId, string DisplayName, string? PhotoUrl, PrayerReactionType Type);
+public sealed record PrayerReactionParticipantResponse(Guid UserId, string DisplayName, string? PhotoUrl, PrayerReactionType Type, DateTimeOffset CreatedAt);
 public sealed record PrayerReactionRequest(PrayerReactionType Type);
 public sealed record CreateDoubtRequest(Guid ClassId, Guid? LessonId, string Text, bool IsAnonymous);
 public sealed record RespondDoubtRequest(string Response);
@@ -76,6 +76,14 @@ public sealed class PrayerController(EBDConectaDbContext db) : ControllerBase
         var userId = GetUserId();
         if (string.IsNullOrWhiteSpace(request.Text))
             return Problem(statusCode: 400, title: "Texto obrigatório", detail: "Informe o pedido ou gratidão.");
+        if (!Enum.IsDefined(request.Kind))
+            return Problem(statusCode: 400, title: "Tipo inválido", detail: "Use Pedido ou Gratidão.");
+
+        var classExists = await db.ChurchClasses
+            .AsNoTracking()
+            .AnyAsync(x => x.Id == request.ClassId && x.ChurchId == churchId && x.IsActive, cancellationToken);
+        if (!classExists)
+            return Problem(statusCode: 404, title: "Turma inexistente", detail: "A turma não foi encontrada nesta igreja.");
 
         var post = new PrayerPost(churchId, request.ClassId, userId, request.Kind, request.Text.Trim(), request.IsAnonymous);
         db.PrayerPosts.Add(post);
@@ -99,6 +107,8 @@ public sealed class PrayerController(EBDConectaDbContext db) : ControllerBase
         var post = await db.PrayerPosts.SingleOrDefaultAsync(x => x.Id == postId && x.ChurchId == churchId, cancellationToken);
         if (post is null)
             return Problem(statusCode: 404, title: "Mensagem inexistente", detail: "A mensagem não foi encontrada nesta igreja.");
+        if (!Enum.IsDefined(request.Type))
+            return Problem(statusCode: 400, title: "Reação inválida", detail: "Use Curtir ou Em oração.");
 
         var userIdValue = User.FindFirst("sub")?.Value ?? User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
         if (!Guid.TryParse(userIdValue, out var userId))
@@ -157,8 +167,9 @@ public sealed class PrayerController(EBDConectaDbContext db) : ControllerBase
         var participants = await db.PrayerReactions
             .Where(x => x.PostId == postId)
             .Join(db.Users, reaction => reaction.UserId, user => user.Id,
-                (reaction, user) => new PrayerReactionParticipantResponse(user.Id, user.DisplayName, user.PhotoUrl, reaction.Type))
+                (reaction, user) => new PrayerReactionParticipantResponse(user.Id, user.DisplayName, user.PhotoUrl, reaction.Type, reaction.CreatedAt))
             .AsNoTracking()
+            .OrderByDescending(x => x.CreatedAt)
             .ToListAsync(cancellationToken);
 
         return Ok(participants);
