@@ -19,4 +19,25 @@ public sealed class ChurchClass : TenantEntity
         AgeRange = ageRange?.Trim();
         Theme = theme?.Trim();
     }
+
+    public void UpdateDetails(string name, string? ageRange, string? theme)
+    {
+        if (string.IsNullOrWhiteSpace(name)) throw new ArgumentException("Nome da turma é obrigatório.");
+        Name = name.Trim();
+        AgeRange = ageRange?.Trim();
+        Theme = theme?.Trim();
+        MarkUpdated();
+    }
+
+    public void Deactivate()
+    {
+        IsActive = false;
+        MarkUpdated();
+    }
+
+    public void Activate()
+    {
+        IsActive = true;
+        MarkUpdated();
+    }
 }

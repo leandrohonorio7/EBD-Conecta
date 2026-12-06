@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
-import { Heart, X } from 'lucide-react'
+import { X } from 'lucide-react'
 import { getApiBaseUrl } from './auth'
 import {
   filterParticipants,
@@ -118,7 +118,7 @@ export function ReactionModal({
                 <span aria-hidden="true">🙏</span> <span>{counts.praying}</span>
               </button>
               <button type="button" role="tab" aria-label={`Curtir ${counts.like}`} aria-selected={filter === 'like'} onClick={() => setFilter('like')} className={filterButtonClass('like')}>
-                <Heart size={16} fill="currentColor" aria-hidden="true" /> <span>{counts.like}</span>
+                <span aria-hidden="true">👍</span> <span>{counts.like}</span>
               </button>
             </div>
           )}
@@ -155,7 +155,7 @@ export function ReactionModal({
                   </div>
                 </div>
                 <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${participant.type === 1 ? 'bg-indigo-100 text-indigo-700' : 'bg-rose-100 text-rose-700'}`} aria-label={participant.type === 1 ? 'Em oração' : 'Amém'}>
-                  {participant.type === 1 ? <span aria-hidden="true">🙏</span> : <Heart size={18} fill="currentColor" aria-hidden="true" />}
+                  {participant.type === 1 ? <span aria-hidden="true">🙏</span> : <span aria-hidden="true">👍</span>}
                 </span>
               </li>
             ))}

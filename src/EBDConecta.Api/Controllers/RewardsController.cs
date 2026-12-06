@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 namespace EBDConecta.Api.Controllers;
 
 public sealed record CreateRewardRequest(string Name, string? Description, int XpCost, int Stock);
+public sealed record UpdateRewardRequest(string Name, string? Description, int XpCost, int Stock);
 public sealed record RewardResponse(Guid Id, string Name, string? Description, int XpCost, int Stock, bool IsActive);
 public sealed record RedeemRewardRequest(Guid RewardId);
 
@@ -30,7 +31,7 @@ public sealed class RewardsController(EBDConectaDbContext db) : ControllerBase
     }
 
     [HttpPost]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin,Superintendente")]
     [ProducesResponseType<RewardResponse>(201)]
     [ProducesResponseType<ProblemDetails>(400)]
     public async Task<IActionResult> Create([FromHeader(Name = "X-Church-Id")] Guid churchId,
@@ -48,7 +49,7 @@ public sealed class RewardsController(EBDConectaDbContext db) : ControllerBase
     }
 
     [HttpPost("redeem")]
-    [Authorize(Roles = "Student,Admin,Teacher")]
+    [Authorize(Roles = "Student,Admin,Superintendente,Teacher")]
     [ProducesResponseType<RewardRedemption>(201)]
     [ProducesResponseType<ProblemDetails>(400)]
     [ProducesResponseType<ProblemDetails>(409)]
@@ -86,5 +87,42 @@ public sealed class RewardsController(EBDConectaDbContext db) : ControllerBase
         await transaction.CommitAsync(cancellationToken);
 
         return StatusCode(201, redemption);
+    }
+
+    [HttpPut("{rewardId:guid}")]
+    [Authorize(Roles = "Admin,Superintendente")]
+    public async Task<IActionResult> Update([FromHeader(Name = "X-Church-Id")] Guid churchId,
+        Guid rewardId, [FromBody] UpdateRewardRequest request, CancellationToken cancellationToken)
+    {
+        var reward = await db.Rewards.SingleOrDefaultAsync(
+            x => x.Id == rewardId && x.ChurchId == churchId,
+            cancellationToken);
+        if (reward is null)
+            return Problem(statusCode: 404, title: "Recompensa inexistente", detail: "Recompensa não encontrada nesta igreja.");
+        try
+        {
+            reward.UpdateDetails(request.Name, request.Description, request.XpCost, request.Stock);
+            await db.SaveChangesAsync(cancellationToken);
+            return Ok(new RewardResponse(reward.Id, reward.Name, reward.Description, reward.XpCost, reward.Stock, reward.IsActive));
+        }
+        catch (ArgumentException failure)
+        {
+            return Problem(statusCode: 422, title: "Dados inválidos", detail: failure.Message);
+        }
+    }
+
+    [HttpDelete("{rewardId:guid}")]
+    [Authorize(Roles = "Admin,Superintendente")]
+    public async Task<IActionResult> Deactivate([FromHeader(Name = "X-Church-Id")] Guid churchId,
+        Guid rewardId, CancellationToken cancellationToken)
+    {
+        var reward = await db.Rewards.SingleOrDefaultAsync(
+            x => x.Id == rewardId && x.ChurchId == churchId,
+            cancellationToken);
+        if (reward is null)
+            return Problem(statusCode: 404, title: "Recompensa inexistente", detail: "Recompensa não encontrada nesta igreja.");
+        reward.Deactivate();
+        await db.SaveChangesAsync(cancellationToken);
+        return NoContent();
     }
 }

@@ -38,6 +38,17 @@ public sealed class Quiz
         LessonId = lessonId;
         Title = title;
     }
+
+    public void UpdateTitle(string title)
+    {
+        if (string.IsNullOrWhiteSpace(title)) throw new ArgumentException("Título é obrigatório.");
+        Title = title.Trim();
+    }
+
+    public void Deactivate()
+    {
+        IsActive = false;
+    }
 }
 
 public sealed class QuizAttempt
@@ -108,6 +119,20 @@ public sealed class QuizQuestion
         CorrectOptionIndex = correctOptionIndex;
         Feedback = feedback;
         BibleReference = bibleReference;
+        Points = points;
+        Position = position;
+    }
+
+    public void UpdateDetails(string prompt, string optionsJson, int correctOptionIndex,
+        string feedback, string bibleReference, int points, int position)
+    {
+        if (string.IsNullOrWhiteSpace(prompt)) throw new ArgumentException("Pergunta é obrigatória.");
+        if (correctOptionIndex < 0) throw new ArgumentOutOfRangeException(nameof(correctOptionIndex));
+        Prompt = prompt.Trim();
+        OptionsJson = optionsJson;
+        CorrectOptionIndex = correctOptionIndex;
+        Feedback = feedback.Trim();
+        BibleReference = bibleReference.Trim();
         Points = points;
         Position = position;
     }

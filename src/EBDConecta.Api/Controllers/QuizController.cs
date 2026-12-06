@@ -9,6 +9,8 @@ namespace EBDConecta.Api.Controllers;
 
 public sealed record CreateQuizRequest(Guid LessonId, string Title, IReadOnlyCollection<CreateQuizQuestionRequest> Questions);
 public sealed record CreateQuizQuestionRequest(string Prompt, IReadOnlyCollection<string> Options, int CorrectOptionIndex, string Feedback, string BibleReference, int Points);
+public sealed record UpdateQuizRequest(string Title);
+public sealed record QuizQuestionRequest(string Prompt, IReadOnlyCollection<string> Options, int CorrectOptionIndex, string Feedback, string BibleReference, int Points, int Position);
 public sealed record SubmitQuizRequest(Guid QuizId, string AttemptId, IReadOnlyCollection<int> Answers);
 
 [ApiController]
@@ -17,7 +19,7 @@ public sealed record SubmitQuizRequest(Guid QuizId, string AttemptId, IReadOnlyC
 public sealed class QuizController(EBDConectaDbContext db) : ControllerBase
 {
     [HttpPost]
-    [Authorize(Roles = "Admin,Teacher")]
+    [Authorize(Roles = "Admin,Superintendente,Teacher")]
     [ProducesResponseType(201)]
     public async Task<IActionResult> Create([FromHeader(Name = "X-Church-Id")] Guid churchId,
         [FromBody] CreateQuizRequest request,
@@ -95,7 +97,7 @@ public sealed class QuizController(EBDConectaDbContext db) : ControllerBase
     }
 
     [HttpPost("submit")]
-    [Authorize(Roles = "Student,Admin,Teacher")]
+    [Authorize(Roles = "Student,Admin,Superintendente,Teacher")]
     public async Task<IActionResult> Submit([FromHeader(Name = "X-Church-Id")] Guid churchId,
         [FromBody] SubmitQuizRequest request,
         CancellationToken cancellationToken)
@@ -188,5 +190,111 @@ public sealed class QuizController(EBDConectaDbContext db) : ControllerBase
             .ToListAsync(cancellationToken);
 
         return Ok(history);
+    }
+
+    [HttpPut("{quizId:guid}")]
+    [Authorize(Roles = "Admin,Superintendente,Teacher")]
+    public async Task<IActionResult> Update([FromHeader(Name = "X-Church-Id")] Guid churchId,
+        Guid quizId, [FromBody] UpdateQuizRequest request,
+        CancellationToken cancellationToken)
+    {
+        var quiz = await db.Quizzes.SingleOrDefaultAsync(
+            x => x.Id == quizId && x.ChurchId == churchId,
+            cancellationToken);
+        if (quiz is null)
+            return Problem(statusCode: 404, title: "Quiz inexistente", detail: "Quiz não encontrado nesta igreja.");
+        quiz.UpdateTitle(request.Title);
+        await db.SaveChangesAsync(cancellationToken);
+        return Ok(new { quiz.Id, quiz.Title });
+    }
+
+    [HttpDelete("{quizId:guid}")]
+    [Authorize(Roles = "Admin,Superintendente,Teacher")]
+    public async Task<IActionResult> Deactivate([FromHeader(Name = "X-Church-Id")] Guid churchId,
+        Guid quizId, CancellationToken cancellationToken)
+    {
+        var quiz = await db.Quizzes.SingleOrDefaultAsync(
+            x => x.Id == quizId && x.ChurchId == churchId,
+            cancellationToken);
+        if (quiz is null)
+            return Problem(statusCode: 404, title: "Quiz inexistente", detail: "Quiz não encontrado nesta igreja.");
+        quiz.Deactivate();
+        await db.SaveChangesAsync(cancellationToken);
+        return NoContent();
+    }
+
+    [HttpPost("{quizId:guid}/questions")]
+    [Authorize(Roles = "Admin,Superintendente,Teacher")]
+    public async Task<IActionResult> CreateQuestion([FromHeader(Name = "X-Church-Id")] Guid churchId,
+        Guid quizId, [FromBody] QuizQuestionRequest request, CancellationToken cancellationToken)
+    {
+        var quiz = await db.Quizzes.AsNoTracking().SingleOrDefaultAsync(
+            x => x.Id == quizId && x.ChurchId == churchId,
+            cancellationToken);
+        if (quiz is null)
+            return Problem(statusCode: 404, title: "Quiz inexistente", detail: "Quiz não encontrado nesta igreja.");
+        if (request.Options.Count < 2 || request.CorrectOptionIndex < 0 || request.CorrectOptionIndex >= request.Options.Count)
+            return Problem(statusCode: 422, title: "Questão inválida", detail: "Informe pelo menos duas alternativas válidas.");
+        var question = new QuizQuestion(
+            quizId,
+            request.Prompt,
+            JsonSerializer.Serialize(request.Options),
+            request.CorrectOptionIndex,
+            request.Feedback,
+            request.BibleReference,
+            request.Points,
+            request.Position);
+        db.QuizQuestions.Add(question);
+        await db.SaveChangesAsync(cancellationToken);
+        return StatusCode(201, new { question.Id, question.Position });
+    }
+
+    [HttpPut("{quizId:guid}/questions/{questionId:guid}")]
+    [Authorize(Roles = "Admin,Superintendente,Teacher")]
+    public async Task<IActionResult> UpdateQuestion([FromHeader(Name = "X-Church-Id")] Guid churchId,
+        Guid quizId, Guid questionId, [FromBody] QuizQuestionRequest request, CancellationToken cancellationToken)
+    {
+        var quizExists = await db.Quizzes.AnyAsync(
+            x => x.Id == quizId && x.ChurchId == churchId,
+            cancellationToken);
+        if (!quizExists)
+            return Problem(statusCode: 404, title: "Quiz inexistente", detail: "Quiz não encontrado nesta igreja.");
+        var question = await db.QuizQuestions.SingleOrDefaultAsync(
+            x => x.Id == questionId && x.QuizId == quizId,
+            cancellationToken);
+        if (question is null)
+            return Problem(statusCode: 404, title: "Pergunta inexistente", detail: "Pergunta não encontrada neste quiz.");
+        if (request.Options.Count < 2 || request.CorrectOptionIndex < 0 || request.CorrectOptionIndex >= request.Options.Count)
+            return Problem(statusCode: 422, title: "Questão inválida", detail: "Informe pelo menos duas alternativas válidas.");
+        question.UpdateDetails(
+            request.Prompt,
+            JsonSerializer.Serialize(request.Options),
+            request.CorrectOptionIndex,
+            request.Feedback,
+            request.BibleReference,
+            request.Points,
+            request.Position);
+        await db.SaveChangesAsync(cancellationToken);
+        return Ok(new { question.Id, question.Position });
+    }
+
+    [HttpDelete("{quizId:guid}/questions/{questionId:guid}")]
+    [Authorize(Roles = "Admin,Superintendente,Teacher")]
+    public async Task<IActionResult> DeleteQuestion([FromHeader(Name = "X-Church-Id")] Guid churchId,
+        Guid quizId, Guid questionId, CancellationToken cancellationToken)
+    {
+        var quizExists = await db.Quizzes.AnyAsync(
+            x => x.Id == quizId && x.ChurchId == churchId,
+            cancellationToken);
+        if (!quizExists)
+            return Problem(statusCode: 404, title: "Quiz inexistente", detail: "Quiz não encontrado nesta igreja.");
+        var question = await db.QuizQuestions.SingleOrDefaultAsync(
+            x => x.Id == questionId && x.QuizId == quizId,
+            cancellationToken);
+        if (question is null)
+            return Problem(statusCode: 404, title: "Pergunta inexistente", detail: "Pergunta não encontrada neste quiz.");
+        db.QuizQuestions.Remove(question);
+        await db.SaveChangesAsync(cancellationToken);
+        return NoContent();
     }
 }

@@ -19,4 +19,24 @@ public sealed class Student : TenantEntity
         UserId = userId;
         IsVisitor = isVisitor;
     }
+
+    public void UpdateDetails(string displayName, bool isVisitor)
+    {
+        if (string.IsNullOrWhiteSpace(displayName)) throw new ArgumentException("Nome do aluno é obrigatório.");
+        DisplayName = displayName.Trim();
+        IsVisitor = isVisitor;
+        MarkUpdated();
+    }
+
+    public void Deactivate()
+    {
+        IsActive = false;
+        MarkUpdated();
+    }
+
+    public void Activate()
+    {
+        IsActive = true;
+        MarkUpdated();
+    }
 }

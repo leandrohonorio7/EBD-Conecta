@@ -17,4 +17,10 @@ public sealed class ClassEnrollment : TenantEntity
         ClassId = classId;
         StudentId = studentId;
     }
+
+    public void Deactivate()
+    {
+        IsActive = false;
+        MarkUpdated();
+    }
 }

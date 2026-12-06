@@ -21,7 +21,7 @@ public sealed record PastoralAbsenceResponse(Guid StudentId, string StudentName,
 public sealed class FamilyAndPastoralController(EBDConectaDbContext db) : ControllerBase
 {
     [HttpPost("family/link")]
-    [Authorize(Roles = "Admin,Teacher")]
+    [Authorize(Roles = "Admin,Superintendente,Teacher")]
     [ProducesResponseType(201)]
     public async Task<IActionResult> LinkFamily([FromHeader(Name = "X-Church-Id")]
         Guid churchId, [FromBody] LinkFamilyRequest request,
@@ -84,7 +84,7 @@ public sealed class FamilyAndPastoralController(EBDConectaDbContext db) : Contro
     }
 
     [HttpGet("pastoral/absences")]
-    [Authorize(Roles = "Admin,Teacher,Pastor")]
+    [Authorize(Roles = "Admin,Superintendente,Teacher,Pastor")]
     public async Task<IActionResult> Absences([FromHeader(Name = "X-Church-Id")]
         Guid churchId, [FromQuery] int minimumAbsences = 2,
         CancellationToken cancellationToken = default)
@@ -118,7 +118,7 @@ public sealed class FamilyAndPastoralController(EBDConectaDbContext db) : Contro
     }
 
     [HttpGet("pastoral/follow-ups")]
-    [Authorize(Roles = "Admin,Teacher,Pastor")]
+    [Authorize(Roles = "Admin,Superintendente,Teacher,Pastor")]
     public async Task<IActionResult> FollowUps([FromHeader(Name = "X-Church-Id")]
         Guid churchId, CancellationToken cancellationToken)
     {
@@ -137,7 +137,7 @@ public sealed class FamilyAndPastoralController(EBDConectaDbContext db) : Contro
     }
 
     [HttpPost("pastoral/follow-ups")]
-    [Authorize(Roles = "Admin,Teacher,Pastor")]
+    [Authorize(Roles = "Admin,Superintendente,Teacher,Pastor")]
     [ProducesResponseType(201)]
     public async Task<IActionResult> CreateFollowUp([FromHeader(Name = "X-Church-Id")]
         Guid churchId, [FromBody] CreatePastoralFollowUpRequest request,
@@ -165,7 +165,7 @@ public sealed class FamilyAndPastoralController(EBDConectaDbContext db) : Contro
     }
 
     [HttpPut("pastoral/follow-ups/{followUpId:guid}")]
-    [Authorize(Roles = "Admin,Teacher,Pastor")]
+    [Authorize(Roles = "Admin,Superintendente,Teacher,Pastor")]
     public async Task<IActionResult> UpdateFollowUp([FromHeader(Name = "X-Church-Id")]
         Guid churchId, Guid followUpId, [FromBody] UpdatePastoralFollowUpRequest request,
         CancellationToken cancellationToken)

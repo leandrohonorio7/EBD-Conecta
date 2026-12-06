@@ -26,6 +26,22 @@ public sealed class Reward
         if (Stock <= 0) throw new InvalidOperationException("Não há estoque disponível.");
         Stock--;
     }
+
+    public void UpdateDetails(string name, string? description, int xpCost, int stock)
+    {
+        if (string.IsNullOrWhiteSpace(name)) throw new ArgumentException("Nome é obrigatório.");
+        if (xpCost < 1) throw new ArgumentOutOfRangeException(nameof(xpCost));
+        if (stock < 0) throw new ArgumentOutOfRangeException(nameof(stock));
+        Name = name.Trim();
+        Description = description?.Trim();
+        XpCost = xpCost;
+        Stock = stock;
+    }
+
+    public void Deactivate()
+    {
+        IsActive = false;
+    }
 }
 
 public sealed class RewardRedemption

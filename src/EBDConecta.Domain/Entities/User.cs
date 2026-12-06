@@ -21,4 +21,25 @@ public sealed class User : EntityBase
     {
         PhotoUrl = photoUrl;
     }
+
+    public void UpdateProfile(string displayName, string email)
+    {
+        if (string.IsNullOrWhiteSpace(displayName)) throw new ArgumentException("Nome é obrigatório.");
+        if (string.IsNullOrWhiteSpace(email)) throw new ArgumentException("Email é obrigatório.");
+        DisplayName = displayName.Trim();
+        Email = email.Trim().ToLowerInvariant();
+        MarkUpdated();
+    }
+
+    public void Deactivate()
+    {
+        IsActive = false;
+        MarkUpdated();
+    }
+
+    public void Activate()
+    {
+        IsActive = true;
+        MarkUpdated();
+    }
 }

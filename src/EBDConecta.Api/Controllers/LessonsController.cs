@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 namespace EBDConecta.Api.Controllers;
 
 public sealed record CreateLessonRequest(string Title, DateOnly LessonDate, string BibleReference, string Summary, string PracticalChallenge);
+public sealed record UpdateLessonRequest(string Title, DateOnly LessonDate, string BibleReference, string Summary, string PracticalChallenge);
 public sealed record LessonResponse(Guid Id, string Title, DateOnly LessonDate, string BibleReference, string Summary, string PracticalChallenge);
 public sealed record CreatePillRequest(Guid? LessonId, string Title, string Content, DateOnly PublishDate);
 
@@ -31,7 +32,7 @@ public sealed class LessonsController(EBDConectaDbContext db) : ControllerBase
     }
 
     [HttpPost]
-    [Authorize(Roles = "Admin,Teacher")]
+    [Authorize(Roles = "Admin,Superintendente,Teacher")]
     [ProducesResponseType<LessonResponse>(201)]
     public async Task<IActionResult> Create([FromHeader(Name = "X-Church-Id")] Guid churchId,
         [FromBody] CreateLessonRequest request,
@@ -50,7 +51,7 @@ public sealed class LessonsController(EBDConectaDbContext db) : ControllerBase
     }
 
     [HttpPost("{lessonId:guid}/pills")]
-    [Authorize(Roles = "Admin,Teacher")]
+    [Authorize(Roles = "Admin,Superintendente,Teacher")]
     [ProducesResponseType(201)]
     public async Task<IActionResult> CreatePill([FromHeader(Name = "X-Church-Id")] Guid churchId,
         Guid lessonId,
@@ -66,5 +67,35 @@ public sealed class LessonsController(EBDConectaDbContext db) : ControllerBase
         await db.SaveChangesAsync(cancellationToken);
 
         return StatusCode(201, pill);
+    }
+
+    [HttpPut("{lessonId:guid}")]
+    [Authorize(Roles = "Admin,Superintendente,Teacher")]
+    public async Task<IActionResult> Update([FromHeader(Name = "X-Church-Id")] Guid churchId,
+        Guid lessonId, [FromBody] UpdateLessonRequest request, CancellationToken cancellationToken)
+    {
+        var lesson = await db.Lessons.SingleOrDefaultAsync(
+            x => x.Id == lessonId && x.ChurchId == churchId,
+            cancellationToken);
+        if (lesson is null)
+            return Problem(statusCode: 404, title: "Lição inexistente", detail: "Lição não encontrada nesta igreja.");
+        lesson.UpdateDetails(request.Title, request.LessonDate, request.BibleReference, request.Summary, request.PracticalChallenge);
+        await db.SaveChangesAsync(cancellationToken);
+        return Ok(new LessonResponse(lesson.Id, lesson.Title, lesson.LessonDate, lesson.BibleReference, lesson.Summary, lesson.PracticalChallenge));
+    }
+
+    [HttpDelete("{lessonId:guid}")]
+    [Authorize(Roles = "Admin,Superintendente")]
+    public async Task<IActionResult> Deactivate([FromHeader(Name = "X-Church-Id")] Guid churchId,
+        Guid lessonId, CancellationToken cancellationToken)
+    {
+        var lesson = await db.Lessons.SingleOrDefaultAsync(
+            x => x.Id == lessonId && x.ChurchId == churchId,
+            cancellationToken);
+        if (lesson is null)
+            return Problem(statusCode: 404, title: "Lição inexistente", detail: "Lição não encontrada nesta igreja.");
+        db.Lessons.Remove(lesson);
+        await db.SaveChangesAsync(cancellationToken);
+        return NoContent();
     }
 }

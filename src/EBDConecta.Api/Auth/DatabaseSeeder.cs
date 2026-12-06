@@ -40,7 +40,10 @@ public sealed class DatabaseSeeder(
             new { Id = Guid.Parse("d6a329d1-d1c5-40cf-a2e2-dfd1e9f6d104"), Name = "Beatriz Costa", Email = "beatriz@ebdconecta.local", Password = "EBD@Aluno2026!", Role = MembershipRole.Student },
             new { Id = Guid.Parse("76c9e7af-e3e3-4a18-9612-ebd0a7ebd105"), Name = "Mateus Rocha", Email = "mateus@ebdconecta.local", Password = "EBD@Aluno2026!", Role = MembershipRole.Student },
             new { Id = Guid.Parse("f3eb5f78-0b30-4fd7-af5e-f17898ebd106"), Name = "Ana Paula", Email = "ana@ebdconecta.local", Password = "EBD@Aluno2026!", Role = MembershipRole.Student },
-            new { Id = Guid.Parse("b7c5fc2d-e955-47cb-9bf1-a6b98ebd1070"), Name = "Gabriel Mendes", Email = "gabriel@ebdconecta.local", Password = "EBD@Aluno2026!", Role = MembershipRole.Student }
+            new { Id = Guid.Parse("b7c5fc2d-e955-47cb-9bf1-a6b98ebd1070"), Name = "Gabriel Mendes", Email = "gabriel@ebdconecta.local", Password = "EBD@Aluno2026!", Role = MembershipRole.Student },
+            new { Id = Guid.Parse("6b2d7e21-0dc9-4a9d-b1c5-11eb3d0c4101"), Name = "Leandro Honorio Lima", Email = "leandrohonorio7@gmail.com", Password = "EBD@Super2026!", Role = MembershipRole.Superintendente },
+            new { Id = Guid.Parse("42bb7742-0a5f-4d3a-bf20-77e1b7bb4102"), Name = "Shirley Pereira Vasconcelos Honorio", Email = "shirley177@gmail.com", Password = "EBD@Aluno2026!", Role = MembershipRole.Student },
+            new { Id = Guid.Parse("dce0c64c-fbc6-4d6d-96e5-8a1244bc4103"), Name = "Bruno Brito", Email = "brunodebritosampaio@gmail.com", Password = "EBD@Aluno2026!", Role = MembershipRole.Student }
         };
 
         var usersById = new Dictionary<Guid, User>();
@@ -95,7 +98,9 @@ public sealed class DatabaseSeeder(
             (Id: Guid.Parse("7db8b00b-2001-4abc-9002-000000000003"), UserId: (Guid?)accounts[5].Id, Name: "Mateus Rocha", Class: "Turma Jovens"),
             (Id: Guid.Parse("7db8b00b-2001-4abc-9002-000000000004"), UserId: (Guid?)accounts[6].Id, Name: "Ana Paula", Class: "Turma Jovens"),
             (Id: Guid.Parse("7db8b00b-2001-4abc-9002-000000000005"), UserId: (Guid?)accounts[7].Id, Name: "Gabriel Mendes", Class: "Turma Jovens"),
-            (Id: Guid.Parse("7db8b00b-2001-4abc-9002-000000000006"), UserId: (Guid?)null, Name: "Sofia Almeida", Class: "Turma Adolescentes")
+            (Id: Guid.Parse("7db8b00b-2001-4abc-9002-000000000006"), UserId: (Guid?)null, Name: "Sofia Almeida", Class: "Turma Adolescentes"),
+            (Id: Guid.Parse("7db8b00b-2001-4abc-9002-000000000007"), UserId: (Guid?)accounts[9].Id, Name: "Shirley Pereira Vasconcelos Honorio", Class: "Turma Adultos"),
+            (Id: Guid.Parse("7db8b00b-2001-4abc-9002-000000000008"), UserId: (Guid?)accounts[10].Id, Name: "Bruno Brito", Class: "Turma Jovens")
         };
 
         var studentEntities = new Dictionary<string, Student>();
