@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 namespace EBDConecta.Api.Controllers;
 
 public sealed record CreateStudentRequest(string DisplayName, Guid? UserId, bool IsVisitor = false, Guid? ClassId = null);
+public sealed record UpdateStudentRequest(string DisplayName, bool IsVisitor);
 public sealed record StudentResponse(Guid Id, string DisplayName, Guid? UserId, bool IsVisitor, bool IsActive);
 
 [ApiController]
@@ -42,7 +43,7 @@ public sealed class StudentsController(EBDConectaDbContext db) : ControllerBase
     }
 
     [HttpPost]
-    [Authorize(Roles = "Admin,Teacher")]
+    [Authorize(Roles = "Admin,Superintendente,Teacher")]
     [ProducesResponseType<StudentResponse>(201)]
     [ProducesResponseType<ProblemDetails>(400)]
     public async Task<IActionResult> Create([FromHeader(Name = "X-Church-Id")] Guid churchId,
@@ -69,5 +70,50 @@ public sealed class StudentsController(EBDConectaDbContext db) : ControllerBase
 
         await db.SaveChangesAsync(cancellationToken);
         return StatusCode(201, new StudentResponse(student.Id, student.DisplayName, student.UserId, student.IsVisitor, student.IsActive));
+    }
+
+    [HttpPut("{studentId:guid}")]
+    [Authorize(Roles = "Admin,Superintendente")]
+    public async Task<IActionResult> Update([FromHeader(Name = "X-Church-Id")] Guid churchId,
+        Guid studentId, [FromBody] UpdateStudentRequest request, CancellationToken cancellationToken)
+    {
+        var student = await db.Students.SingleOrDefaultAsync(
+            x => x.Id == studentId && x.ChurchId == churchId,
+            cancellationToken);
+        if (student is null)
+            return Problem(statusCode: 404, title: "Aluno inexistente", detail: "Aluno não encontrado nesta igreja.");
+        student.UpdateDetails(request.DisplayName, request.IsVisitor);
+        await db.SaveChangesAsync(cancellationToken);
+        return Ok(new StudentResponse(student.Id, student.DisplayName, student.UserId, student.IsVisitor, student.IsActive));
+    }
+
+    [HttpDelete("{studentId:guid}")]
+    [Authorize(Roles = "Admin,Superintendente")]
+    public async Task<IActionResult> Deactivate([FromHeader(Name = "X-Church-Id")] Guid churchId,
+        Guid studentId, CancellationToken cancellationToken)
+    {
+        var student = await db.Students.SingleOrDefaultAsync(
+            x => x.Id == studentId && x.ChurchId == churchId,
+            cancellationToken);
+        if (student is null)
+            return Problem(statusCode: 404, title: "Aluno inexistente", detail: "Aluno não encontrado nesta igreja.");
+        student.Deactivate();
+        await db.SaveChangesAsync(cancellationToken);
+        return NoContent();
+    }
+
+    [HttpDelete("{studentId:guid}/classes/{classId:guid}")]
+    [Authorize(Roles = "Admin,Superintendente")]
+    public async Task<IActionResult> Unenroll([FromHeader(Name = "X-Church-Id")] Guid churchId,
+        Guid studentId, Guid classId, CancellationToken cancellationToken)
+    {
+        var enrollment = await db.ClassEnrollments.SingleOrDefaultAsync(
+            x => x.ChurchId == churchId && x.StudentId == studentId && x.ClassId == classId,
+            cancellationToken);
+        if (enrollment is null)
+            return Problem(statusCode: 404, title: "Matrícula inexistente", detail: "O aluno não está vinculado a esta turma.");
+        enrollment.Deactivate();
+        await db.SaveChangesAsync(cancellationToken);
+        return NoContent();
     }
 }

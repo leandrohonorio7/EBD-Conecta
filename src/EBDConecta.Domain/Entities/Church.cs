@@ -17,4 +17,15 @@ public sealed class Church : EntityBase
         Slug = slug;
         InviteCode = inviteCode;
     }
+
+    public void UpdateDetails(string name, string slug, string inviteCode)
+    {
+        if (string.IsNullOrWhiteSpace(name)) throw new ArgumentException("Nome é obrigatório.");
+        if (string.IsNullOrWhiteSpace(slug)) throw new ArgumentException("Slug é obrigatório.");
+        if (string.IsNullOrWhiteSpace(inviteCode)) throw new ArgumentException("Código de convite é obrigatório.");
+        Name = name.Trim();
+        Slug = slug.Trim();
+        InviteCode = inviteCode.Trim().ToUpperInvariant();
+        MarkUpdated();
+    }
 }

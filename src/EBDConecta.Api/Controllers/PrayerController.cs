@@ -199,8 +199,28 @@ public sealed class PrayerController(EBDConectaDbContext db) : ControllerBase
         return Ok(participants);
     }
 
+    [HttpDelete("{postId:guid}")]
+    [Authorize(Roles = "Admin,Superintendente")]
+    public async Task<IActionResult> DeletePost(Guid postId,
+        [FromHeader(Name = "X-Church-Id")] Guid churchId,
+        CancellationToken cancellationToken)
+    {
+        var post = await db.PrayerPosts.SingleOrDefaultAsync(
+            x => x.Id == postId && x.ChurchId == churchId,
+            cancellationToken);
+        if (post is null)
+            return Problem(statusCode: 404, title: "Mensagem inexistente", detail: "Mensagem não encontrada nesta igreja.");
+        var reactions = await db.PrayerReactions
+            .Where(x => x.PostId == postId)
+            .ToListAsync(cancellationToken);
+        db.PrayerReactions.RemoveRange(reactions);
+        db.PrayerPosts.Remove(post);
+        await db.SaveChangesAsync(cancellationToken);
+        return NoContent();
+    }
+
     [HttpGet("/api/v1/doubts")]
-    [Authorize(Roles = "Admin,Teacher")]
+    [Authorize(Roles = "Admin,Superintendente,Teacher")]
     public async Task<IActionResult> ListDoubts([FromHeader(Name = "X-Church-Id")] Guid churchId,
         [FromQuery] Guid? classId,
         CancellationToken cancellationToken)
@@ -244,7 +264,7 @@ public sealed class PrayerController(EBDConectaDbContext db) : ControllerBase
     }
 
     [HttpPost("/api/v1/doubts/{doubtId:guid}/respond")]
-    [Authorize(Roles = "Admin,Teacher")]
+    [Authorize(Roles = "Admin,Superintendente,Teacher")]
     public async Task<IActionResult> RespondDoubt(Guid doubtId,
         [FromHeader(Name = "X-Church-Id")] Guid churchId,
         [FromBody] RespondDoubtRequest request,

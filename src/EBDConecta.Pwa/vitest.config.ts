@@ -8,7 +8,7 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'html', 'json-summary'],
-      include: ['src/reactionInteractions.ts', 'src/ReactionModal.tsx'],
+      include: ['src/reactionInteractions.ts', 'src/ReactionModal.tsx', 'src/roleAccess.ts'],
       thresholds: {
         statements: 80,
         branches: 80,

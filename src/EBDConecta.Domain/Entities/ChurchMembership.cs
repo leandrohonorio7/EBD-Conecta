@@ -5,7 +5,8 @@ public enum MembershipRole
     Student = 0,
     Teacher = 1,
     Admin = 2,
-    Pastor = 3
+    Pastor = 3,
+    Superintendente = 4
 }
 
 public sealed class ChurchMembership : TenantEntity
@@ -24,5 +25,23 @@ public sealed class ChurchMembership : TenantEntity
         ChurchId = churchId;
         UserId = userId;
         Role = role;
+    }
+
+    public void UpdateRole(MembershipRole role)
+    {
+        Role = role;
+        MarkUpdated();
+    }
+
+    public void Activate()
+    {
+        IsActive = true;
+        MarkUpdated();
+    }
+
+    public void Deactivate()
+    {
+        IsActive = false;
+        MarkUpdated();
     }
 }

@@ -25,7 +25,7 @@ public sealed record AttendanceResponse(Guid Id, Guid StudentId, bool Present, b
 public sealed class AttendanceController(EBDConectaDbContext db) : ControllerBase
 {
     [HttpPost("sync")]
-    [Authorize(Roles = "Admin,Teacher")]
+    [Authorize(Roles = "Admin,Superintendente,Teacher")]
     [ProducesResponseType<IReadOnlyCollection<AttendanceResponse>>(200)]
     [ProducesResponseType<ProblemDetails>(400)]
     public async Task<IActionResult> Sync([FromHeader(Name = "X-Church-Id")] Guid churchId,

@@ -43,3 +43,26 @@ test("todos os GUIDs fixos do seed são válidos", async () => {
     assert.equal(value.length, 36, `GUID inválido no seed: ${value}`);
   }
 });
+
+test("seed inclui os usuários solicitados e o perfil Superintendente", async () => {
+  const seederPath = new URL("../src/EBDConecta.Api/Auth/DatabaseSeeder.cs", import.meta.url);
+  const seeder = await readFile(seederPath, "utf8");
+
+  assert.match(seeder, /MembershipRole\.Superintendente/);
+  assert.match(seeder, /leandrohonorio7@gmail\.com/);
+  assert.match(seeder, /shirley177@gmail\.com/);
+  assert.match(seeder, /brunodebritosampaio@gmail\.com/);
+});
+
+test("PWA possui prompt de instalação e ícones distintos", async () => {
+  const appPath = new URL("../src/EBDConecta.Pwa/src/App.tsx", import.meta.url);
+  const appSource = await readFile(appPath, "utf8");
+  const modalPath = new URL("../src/EBDConecta.Pwa/src/ReactionModal.tsx", import.meta.url);
+  const modalSource = await readFile(modalPath, "utf8");
+
+  assert.match(appSource, /beforeinstallprompt/);
+  assert.match(appSource, /👍/);
+  assert.match(appSource, /🙏/);
+  assert.match(modalSource, /👍/);
+  assert.match(modalSource, /🙏/);
+});

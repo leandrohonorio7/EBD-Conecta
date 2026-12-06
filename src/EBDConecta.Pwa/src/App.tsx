@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
-import { ArrowRight, BookOpen, Heart, House, LogOut, MessageCircle, ThumbsUp, UserRound, Users } from 'lucide-react'
+import { ArrowRight, BookOpen, House, LogOut, MessageCircle, UserRound, Users } from 'lucide-react'
 import { apiRequest, clearSession, getApiBaseUrl, getSession, saveSession, type AuthSession } from './auth'
 import { queueAttendance, syncPendingAttendance, type OfflineAttendanceItem } from './offlineAttendance'
 import { ReactionModal } from './ReactionModal'
 import type { ReactionParticipant } from './reactionInteractions'
+import { AdminAreaPage } from './AdminArea'
+import { getPostLoginRoute } from './roleAccess'
 
 const navItems = [
   { path: '/inicio-aluno', label: 'Início', icon: House },
@@ -12,6 +14,50 @@ const navItems = [
   { path: '/mural-da-turma', label: 'Turma', icon: Users },
   { path: '/perfil-e-loja', label: 'Perfil', icon: UserRound }
 ]
+
+type BeforeInstallPromptEvent = Event & {
+  prompt: () => Promise<void>
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>
+}
+
+function InstallPwaButton() {
+  const [promptEvent, setPromptEvent] = useState<BeforeInstallPromptEvent | null>(null)
+  const [showIosHint, setShowIosHint] = useState(false)
+
+  useEffect(() => {
+    const standalone = window.matchMedia('(display-mode: standalone)').matches
+      || ('standalone' in window.navigator && (window.navigator as Navigator & { standalone?: boolean }).standalone)
+    if (standalone) return
+    const isIos = /iphone|ipad|ipod/i.test(window.navigator.userAgent)
+    setShowIosHint(isIos)
+    const handlePrompt = (event: Event) => {
+      event.preventDefault()
+      setPromptEvent(event as BeforeInstallPromptEvent)
+    }
+    window.addEventListener('beforeinstallprompt', handlePrompt)
+    return () => window.removeEventListener('beforeinstallprompt', handlePrompt)
+  }, [])
+
+  async function install() {
+    if (!promptEvent) return
+    await promptEvent.prompt()
+    await promptEvent.userChoice
+    setPromptEvent(null)
+  }
+
+  if (!promptEvent && !showIosHint) return null
+  return (
+    <div className="mt-4 rounded-lg border border-indigo-100 bg-indigo-50 p-3 text-sm">
+      {promptEvent ? (
+        <button type="button" onClick={() => void install()} className="h-11 w-full rounded-md bg-indigo-700 px-4 font-semibold text-white">
+          Instalar aplicativo
+        </button>
+      ) : (
+        <p>Para instalar no iPhone/iPad, toque em <strong>Compartilhar</strong> e escolha <strong>Adicionar à Tela de Início</strong>.</p>
+      )}
+    </div>
+  )
+}
 
 function BottomNavigation() {
   const location = useLocation()
@@ -86,7 +132,7 @@ function ConnectionPage() {
         : { displayName, email, password, churchInviteCode: inviteCode, role: 'Student' }
       const session = await apiRequest<AuthSession>(path, { method: 'POST', body: JSON.stringify(body) })
       saveSession(session)
-      navigate('/inicio-aluno', { replace: true })
+      navigate(getPostLoginRoute(session.user.memberships[0]?.role), { replace: true })
     } catch (failure) {
       setError(failure instanceof Error ? failure.message : 'Não foi possível entrar.')
     } finally {
@@ -131,6 +177,8 @@ function ConnectionPage() {
         </button>
       </form>
 
+      <InstallPwaButton />
+
       <footer className="flex justify-center pb-2">
         <Link to="/chamada-professor" className="text-sm font-semibold text-indigo-700">Acesso professor</Link>
       </footer>
@@ -143,7 +191,14 @@ function StudentHome() {
   if (!session) return <Navigate to="/login" replace />
 
   const membership = session.user.memberships[0]
-  const roleLabel = membership.role === 'Teacher' ? 'Modo Professor' : membership.role === 'Admin' ? 'Modo Administrador' : 'Aluno'
+  if (membership.role === 'Admin' || membership.role === 'Superintendente') {
+    return <Navigate to="/admin" replace />
+  }
+  const roleLabel = membership.role === 'Teacher'
+    ? 'Modo Professor'
+    : membership.role === 'Pastor'
+      ? 'Modo Pastor'
+      : 'Aluno'
 
   return (
     <>
@@ -406,17 +461,28 @@ function LessonPage() {
     apiRequest<Array<{ id: string; title: string; lessonDate: string; bibleReference: string; summary: string; practicalChallenge: string }>>('/api/v1/lessons').then(setLessons).catch(failure => setMessage(failure instanceof Error ? failure.message : 'Erro ao carregar lições'))
   }, [])
 
+  function formatLessonDate(value: string) {
+    const date = new Date(`${value.slice(0, 10)}T12:00:00`)
+    return Number.isNaN(date.getTime())
+      ? value
+      : date.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long' })
+  }
+
   return (
     <>
       <PageShell title="Lição da semana" eyebrow="Estudo bíblico">
         {message && <p className="mb-3 rounded-md bg-red-50 p-3 text-sm text-red-700">{message}</p>}
         {lessons.length === 0 ? <p className="rounded-lg border border-slate-200 bg-white p-4 text-sm text-slate-500">Nenhuma lição publicada pela igreja.</p> : lessons.map(lesson => (
-          <article key={lesson.id} className="mb-3 rounded-lg border border-slate-200 bg-white p-4">
-            <p className="text-xs font-semibold text-indigo-700">{lesson.lessonDate}</p>
-            <h2 className="mt-1 text-lg font-bold">{lesson.title}</h2>
-            <p className="mt-2 text-sm text-slate-600">{lesson.summary}</p>
-            <p className="mt-3 text-xs font-semibold text-slate-500">Referência: {lesson.bibleReference}</p>
-            <p className="mt-3 rounded-md bg-amber-50 p-3 text-sm">Desafio: {lesson.practicalChallenge}</p>
+          <article key={lesson.id} className="mb-3 overflow-hidden rounded-lg border border-slate-200 bg-white">
+            <div className="bg-indigo-700 px-4 py-3 text-white">
+              <p className="text-xs font-semibold uppercase">{formatLessonDate(lesson.lessonDate)}</p>
+              <h2 className="mt-1 text-lg font-bold">{lesson.title}</h2>
+            </div>
+            <div className="p-4">
+              <p className="text-sm leading-6 text-slate-600">{lesson.summary}</p>
+              <p className="mt-3 text-xs font-semibold text-indigo-700">Referência bíblica: {lesson.bibleReference}</p>
+              <p className="mt-3 rounded-md bg-amber-50 p-3 text-sm"><strong>Desafio:</strong> {lesson.practicalChallenge}</p>
+            </div>
           </article>
         ))}
       </PageShell>
@@ -539,10 +605,10 @@ function PrayerPage() {
               <p className="mt-3 text-sm leading-6">{post.text}</p>
               <div className="mt-4 flex items-center gap-2 border-t border-slate-100 pt-3">
                 <button type="button" onClick={() => post.reactions.currentUserReaction === 0 ? removeReaction(post.id) : setReaction(post.id, 0)} className={`flex h-10 items-center gap-2 rounded-md px-3 text-sm font-semibold ${post.reactions.currentUserReaction === 0 ? 'bg-indigo-700 text-white' : 'bg-slate-100 text-slate-700'}`}>
-                  <ThumbsUp size={17} /> Curtir <span>{post.reactions.likeCount}</span>
+                  <span aria-hidden="true" className="text-base">👍</span> Curtir <span>{post.reactions.likeCount}</span>
                 </button>
                 <button type="button" onClick={() => post.reactions.currentUserReaction === 1 ? removeReaction(post.id) : setReaction(post.id, 1)} className={`flex h-10 items-center gap-2 rounded-md px-3 text-sm font-semibold ${post.reactions.currentUserReaction === 1 ? 'bg-rose-600 text-white' : 'bg-slate-100 text-slate-700'}`}>
-                  <Heart size={17} /> Em oração <span>{post.reactions.prayingCount}</span>
+                  <span aria-hidden="true" className="text-base">🙏</span> Em oração <span>{post.reactions.prayingCount}</span>
                 </button>
               </div>
               {(post.reactions.likeCount + post.reactions.prayingCount) > 0 && (
@@ -694,6 +760,7 @@ function QuizPage() {
   const [result, setResult] = useState<{ correct: number; total: number; points: number; alreadySubmitted: boolean } | null>(null)
   const [message, setMessage] = useState('')
   const [loading, setLoading] = useState(false)
+  const [currentIndex, setCurrentIndex] = useState(0)
 
   useEffect(() => {
     apiRequest<Array<{ id: string; title: string; lessonId: string }>>('/api/v1/quizzes')
@@ -709,6 +776,7 @@ function QuizPage() {
     setQuiz(null)
     setAnswers({})
     setResult(null)
+    setCurrentIndex(0)
     apiRequest<{ id: string; title: string; questions: Array<{ id: string; prompt: string; options: string[]; bibleReference: string; points: number }> }>(`/api/v1/quizzes/${selectedId}`)
       .then(setQuiz)
       .catch(failure => setMessage(failure instanceof Error ? failure.message : 'Erro ao carregar quiz'))
@@ -735,6 +803,21 @@ function QuizPage() {
     }
   }
 
+  function nextQuestion() {
+    if (!quiz) return
+    const question = quiz.questions[currentIndex]
+    if (answers[question.id] === undefined) {
+      setMessage('Selecione uma resposta antes de continuar.')
+      return
+    }
+    setMessage('')
+    if (currentIndex < quiz.questions.length - 1) {
+      setCurrentIndex(value => value + 1)
+    } else {
+      void submit()
+    }
+  }
+
   return (
     <>
       <PageShell title="Quiz da lição" eyebrow="Aprendizagem bíblica">
@@ -748,21 +831,38 @@ function QuizPage() {
         )}
         {quiz && !result && (
           <div className="mt-4 grid gap-4">
-            {quiz.questions.map((question, questionIndex) => (
-              <section key={question.id} className="rounded-lg border border-slate-200 bg-white p-4">
-                <p className="text-xs font-semibold text-indigo-700">Pergunta {questionIndex + 1}</p>
-                <h2 className="mt-1 font-bold">{question.prompt}</h2>
-                <div className="mt-3 grid gap-2">
-                  {question.options.map((option, optionIndex) => (
-                    <label key={optionIndex} className={`flex min-h-11 items-center gap-3 rounded-md border px-3 text-sm ${answers[question.id] === optionIndex ? 'border-indigo-700 bg-indigo-50' : 'border-slate-200'}`}>
-                      <input type="radio" name={question.id} checked={answers[question.id] === optionIndex} onChange={() => setAnswers(current => ({ ...current, [question.id]: optionIndex }))} />
-                      {option}
-                    </label>
-                  ))}
-                </div>
-              </section>
-            ))}
-            <button type="button" disabled={loading} onClick={submit} className="h-12 rounded-md bg-indigo-700 font-semibold text-white disabled:opacity-60">{loading ? 'Aguarde...' : 'Enviar respostas'}</button>
+            {(() => {
+              const question = quiz.questions[currentIndex]
+              if (!question) return null
+              const progress = quiz.questions.length ? ((currentIndex + 1) / quiz.questions.length) * 100 : 0
+              return (
+                <>
+                  <div>
+                    <div className="mb-2 flex items-center justify-between text-xs font-semibold text-slate-500">
+                      <span>Pergunta {currentIndex + 1} de {quiz.questions.length}</span>
+                      <span className="text-amber-700">+{question.points} XP</span>
+                    </div>
+                    <div className="h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full rounded-full bg-indigo-700 transition-all" style={{ width: `${progress}%` }} /></div>
+                  </div>
+                  <section className="rounded-lg border border-slate-200 bg-white p-4">
+                    <h2 className="text-lg font-bold">{question.prompt}</h2>
+                    <div className="mt-4 grid gap-2">
+                      {question.options.map((option, optionIndex) => (
+                        <label key={optionIndex} className={`flex min-h-12 items-center gap-3 rounded-md border px-3 text-sm ${answers[question.id] === optionIndex ? 'border-indigo-700 bg-indigo-50' : 'border-slate-200'}`}>
+                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 font-bold">{String.fromCharCode(65 + optionIndex)}</span>
+                          <input type="radio" name={question.id} checked={answers[question.id] === optionIndex} onChange={() => setAnswers(current => ({ ...current, [question.id]: optionIndex }))} />
+                          {option}
+                        </label>
+                      ))}
+                    </div>
+                    <p className="mt-3 text-xs text-slate-500">Referência: {question.bibleReference}</p>
+                  </section>
+                  <button type="button" disabled={loading} onClick={nextQuestion} className="h-12 rounded-md bg-indigo-700 font-semibold text-white disabled:opacity-60">
+                    {loading ? 'Aguarde...' : currentIndex < quiz.questions.length - 1 ? 'Próxima pergunta' : 'Enviar respostas'}
+                  </button>
+                </>
+              )
+            })()}
           </div>
         )}
         {result && (
@@ -913,6 +1013,7 @@ function App() {
         <Route path="/chamada-professor" element={<TeacherAttendancePage />} />
         <Route path="/cuidado-pastoral" element={<PastoralPage />} />
         <Route path="/admin/turmas" element={<AdminClassesPage />} />
+        <Route path="/admin" element={<AdminAreaPage />} />
         <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
     </BrowserRouter>

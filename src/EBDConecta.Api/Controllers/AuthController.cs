@@ -45,7 +45,8 @@ public sealed class AuthController(
         if (church is null)
             return Problem(statusCode: 400, title: "Igreja não encontrada", detail: "Informe um código de convite ou igreja válido.");
 
-        if (!Enum.TryParse<MembershipRole>(request.Role, ignoreCase: true, out var role) || role is MembershipRole.Admin)
+        if (!Enum.TryParse<MembershipRole>(request.Role, ignoreCase: true, out var role)
+            || role is MembershipRole.Admin or MembershipRole.Superintendente or MembershipRole.Teacher or MembershipRole.Pastor)
             role = MembershipRole.Student;
 
         var user = new User(displayName, email, passwordHasher.Hash(request.Password));

@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 namespace EBDConecta.Api.Controllers;
 
 public sealed record CreateClassRequest(string Name, string? AgeRange, string? Theme);
+public sealed record UpdateClassRequest(string Name, string? AgeRange, string? Theme);
 public sealed record ClassResponse(Guid Id, string Name, string? AgeRange, string? Theme, bool IsActive);
 public sealed record EnrollStudentRequest(Guid StudentId);
 
@@ -29,7 +30,7 @@ public sealed class ClassesController(EBDConectaDbContext db) : ControllerBase
     }
 
     [HttpPost]
-    [Authorize(Roles = "Admin,Teacher")]
+    [Authorize(Roles = "Admin,Superintendente,Teacher")]
     [ProducesResponseType<ClassResponse>(201)]
     [ProducesResponseType<ProblemDetails>(400)]
     public async Task<IActionResult> Create([FromHeader(Name = "X-Church-Id")] Guid churchId,
@@ -53,7 +54,7 @@ public sealed class ClassesController(EBDConectaDbContext db) : ControllerBase
     }
 
     [HttpPost("{classId:guid}/students")]
-    [Authorize(Roles = "Admin,Teacher")]
+    [Authorize(Roles = "Admin,Superintendente,Teacher")]
     [ProducesResponseType(204)]
     [ProducesResponseType<ProblemDetails>(404)]
     public async Task<IActionResult> Enroll([FromHeader(Name = "X-Church-Id")] Guid churchId,
@@ -79,6 +80,43 @@ public sealed class ClassesController(EBDConectaDbContext db) : ControllerBase
             await db.SaveChangesAsync(cancellationToken);
         }
 
+        return NoContent();
+    }
+
+    [HttpPut("{classId:guid}")]
+    [Authorize(Roles = "Admin,Superintendente")]
+    public async Task<IActionResult> Update([FromHeader(Name = "X-Church-Id")] Guid churchId,
+        Guid classId, [FromBody] UpdateClassRequest request, CancellationToken cancellationToken)
+    {
+        var churchClass = await db.ChurchClasses.SingleOrDefaultAsync(
+            x => x.Id == classId && x.ChurchId == churchId,
+            cancellationToken);
+        if (churchClass is null)
+            return Problem(statusCode: 404, title: "Turma inexistente", detail: "Turma não encontrada nesta igreja.");
+        try
+        {
+            churchClass.UpdateDetails(request.Name, request.AgeRange, request.Theme);
+            await db.SaveChangesAsync(cancellationToken);
+            return Ok(new ClassResponse(churchClass.Id, churchClass.Name, churchClass.AgeRange, churchClass.Theme, churchClass.IsActive));
+        }
+        catch (ArgumentException failure)
+        {
+            return Problem(statusCode: 422, title: "Dados inválidos", detail: failure.Message);
+        }
+    }
+
+    [HttpDelete("{classId:guid}")]
+    [Authorize(Roles = "Admin,Superintendente")]
+    public async Task<IActionResult> Deactivate([FromHeader(Name = "X-Church-Id")] Guid churchId,
+        Guid classId, CancellationToken cancellationToken)
+    {
+        var churchClass = await db.ChurchClasses.SingleOrDefaultAsync(
+            x => x.Id == classId && x.ChurchId == churchId,
+            cancellationToken);
+        if (churchClass is null)
+            return Problem(statusCode: 404, title: "Turma inexistente", detail: "Turma não encontrada nesta igreja.");
+        churchClass.Deactivate();
+        await db.SaveChangesAsync(cancellationToken);
         return NoContent();
     }
 }
